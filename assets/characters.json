@@ -1,0 +1,1014 @@
+{
+  "package_name": "RingRacers Championship Pilots",
+  "pilot_count": 26,
+  "teams_count": 13,
+  "pilots": [
+    {
+      "slug": "espio",
+      "display_name": "Espio",
+      "team": "Chaotix",
+      "internal_folder": "espio",
+      "internal_name": "espio",
+      "realname_from_skin": "Espio",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/espio.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "violet",
+      "note": null,
+      "portraits_file": "characters/portraits/espio.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/espio.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/espio.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "vector",
+      "display_name": "Vector",
+      "team": "Chaotix",
+      "internal_folder": "vector",
+      "internal_name": "vector",
+      "realname_from_skin": "Vector",
+      "source_archive": "DC_Vector-v1.pk3",
+      "minimap_file": "characters/minimap/vector.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "turtle",
+      "note": null,
+      "portraits_file": "characters/portraits/vector.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/vector.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/vector.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "sonic",
+      "display_name": "Sonic",
+      "team": "Akcell",
+      "internal_folder": "sonic",
+      "internal_name": "sonic",
+      "realname_from_skin": "Sonic",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/sonic.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "sapphire",
+      "note": null,
+      "portraits_file": "characters/portraits/sonic.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/sonic.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/sonic.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "shadow",
+      "display_name": "Shadow",
+      "team": "Akcell",
+      "internal_folder": "shadow",
+      "internal_name": "shadow",
+      "realname_from_skin": "Shadow",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/shadow.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Maroon",
+      "note": null,
+      "portraits_file": "characters/portraits/shadow.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/shadow.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/shadow.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "tails",
+      "display_name": "Tails",
+      "team": "Xtreme Tech",
+      "internal_folder": "tails",
+      "internal_name": "tails",
+      "realname_from_skin": "Tails",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/tails.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "tangerine",
+      "note": null,
+      "portraits_file": "characters/portraits/tails.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/tails.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/tails.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "dr-robotnik",
+      "display_name": "Dr. Robotnik",
+      "team": "Xtreme Tech",
+      "internal_folder": "eggman",
+      "internal_name": "eggman",
+      "realname_from_skin": "Dr. Eggman",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/dr-robotnik.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Red",
+      "note": null,
+      "portraits_file": "characters/portraits/dr-robotnik.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/dr-robotnik.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/dr-robotnik.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "silver",
+      "display_name": "Silver",
+      "team": "Futtur",
+      "internal_folder": "silver",
+      "internal_name": "silver",
+      "realname_from_skin": "Silver",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/silver.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Silver",
+      "note": null,
+      "portraits_file": "characters/portraits/silver.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/silver.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/silver.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "blaze",
+      "display_name": "Blaze",
+      "team": "Futtur",
+      "internal_folder": "blaze",
+      "internal_name": "blaze",
+      "realname_from_skin": "Blaze",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/blaze.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Thistle",
+      "note": null,
+      "portraits_file": "characters/portraits/blaze.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/blaze.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/blaze.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "metal-sonic",
+      "display_name": "Metal Sonic",
+      "team": "Hi-Spec Robo",
+      "internal_folder": "metalsonic",
+      "internal_name": "metalsonic",
+      "realname_from_skin": "Metal Sonic",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/metal-sonic.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Jet",
+      "note": null,
+      "portraits_file": "characters/portraits/metal-sonic.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/metal-sonic.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/metal-sonic.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "mecha-sonic",
+      "display_name": "Mecha Sonic",
+      "team": "Hi-Spec Robo",
+      "internal_folder": "mechasonic",
+      "internal_name": "mechasonic",
+      "realname_from_skin": "Mecha Sonic",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/mecha-sonic.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "blueberry",
+      "note": null,
+      "portraits_file": "characters/portraits/mecha-sonic.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/mecha-sonic.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/mecha-sonic.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "knuckles",
+      "display_name": "Knuckles",
+      "team": "Hunters Snatch",
+      "internal_folder": "knuckles",
+      "internal_name": "knuckles",
+      "realname_from_skin": "Knuckles",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/knuckles.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "red",
+      "note": null,
+      "portraits_file": "characters/portraits/knuckles.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/knuckles.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/knuckles.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "fang",
+      "display_name": "Fang",
+      "team": "Hunters Snatch",
+      "internal_folder": "Fang",
+      "internal_name": "Fang",
+      "realname_from_skin": "Fang",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/fang.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "blueberry",
+      "note": null,
+      "portraits_file": "characters/portraits/fang.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/fang.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/fang.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "jet",
+      "display_name": "Jet",
+      "team": "Babylon",
+      "internal_folder": "jet",
+      "internal_name": "Jet",
+      "realname_from_skin": "Jet",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/jet.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Mint",
+      "note": null,
+      "portraits_file": "characters/portraits/jet.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/jet.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/jet.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "mighty",
+      "display_name": "Mighty",
+      "team": "Babylon",
+      "internal_folder": "mighty",
+      "internal_name": "mighty",
+      "realname_from_skin": "Mighty",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/mighty.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Red",
+      "note": null,
+      "portraits_file": "characters/portraits/mighty.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/mighty.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/mighty.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "emerl",
+      "display_name": "Emerl",
+      "team": "Gizoid",
+      "internal_folder": "emerl",
+      "internal_name": "emerl",
+      "realname_from_skin": "Emerl",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/emerl.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Tangerine",
+      "note": null,
+      "portraits_file": "characters/portraits/emerl.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/emerl.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/emerl.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "rouge",
+      "display_name": "Rouge",
+      "team": "Gizoid",
+      "internal_folder": "rouge",
+      "internal_name": "rouge",
+      "realname_from_skin": "Rouge",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/rouge.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "white",
+      "note": null,
+      "portraits_file": "characters/portraits/rouge.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/rouge.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/rouge.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "maruyama",
+      "display_name": "Maruyama",
+      "team": "Treasure",
+      "internal_folder": "troublebruin",
+      "internal_name": "troublebruin",
+      "realname_from_skin": "Trouble Bruin",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/maruyama.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "purple",
+      "note": "Extracted from folder/internal skin troublebruin; renamed to Maruyama according to the user championship sheet.",
+      "portraits_file": "characters/portraits/maruyama.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/maruyama.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/maruyama.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "headdy",
+      "display_name": "Headdy",
+      "team": "Treasure",
+      "internal_folder": "headdy",
+      "internal_name": "headdy",
+      "realname_from_skin": "Headdy",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/headdy.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "tangerine",
+      "note": null,
+      "portraits_file": "characters/portraits/headdy.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/headdy.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/headdy.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "bean",
+      "display_name": "Bean",
+      "team": "Hooligans",
+      "internal_folder": "bean",
+      "internal_name": "bean",
+      "realname_from_skin": "Bean",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/bean.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "turtle",
+      "note": null,
+      "portraits_file": "characters/portraits/bean.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/bean.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/bean.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "bark",
+      "display_name": "Bark",
+      "team": "Hooligans",
+      "internal_folder": "bark",
+      "internal_name": "bark",
+      "realname_from_skin": "Bark",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/bark.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "cream",
+      "note": null,
+      "portraits_file": "characters/portraits/bark.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/bark.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/bark.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "whisper",
+      "display_name": "Whisper",
+      "team": "Silent Surge",
+      "internal_folder": "whisper",
+      "internal_name": "whisper",
+      "realname_from_skin": "Whisper",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/whisper.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "gold",
+      "note": null,
+      "portraits_file": "characters/portraits/whisper.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/whisper.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/whisper.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "surge",
+      "display_name": "Surge",
+      "team": "Silent Surge",
+      "internal_folder": "surge",
+      "internal_name": "surge",
+      "realname_from_skin": "Surge",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/surge.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "lime",
+      "note": null,
+      "portraits_file": "characters/portraits/surge.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/surge.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/surge.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "tikal",
+      "display_name": "Tikal",
+      "team": "Ancient Tide",
+      "internal_folder": "tikal",
+      "internal_name": "tikal",
+      "realname_from_skin": "Tikal",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/tikal.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Orange",
+      "note": null,
+      "portraits_file": "characters/portraits/tikal.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/tikal.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/tikal.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "chaos-zero",
+      "display_name": "Chaos Zero",
+      "team": "Ancient Tide",
+      "internal_folder": "chaos",
+      "internal_name": "Chaos",
+      "realname_from_skin": "Chaos Zero",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/chaos-zero.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "jawz",
+      "note": null,
+      "portraits_file": "characters/portraits/chaos-zero.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/chaos-zero.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/chaos-zero.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "vectorman",
+      "display_name": "Vectorman",
+      "team": "Bitstream",
+      "internal_folder": "vectorman",
+      "internal_name": "Vectorman",
+      "realname_from_skin": "Vectorman",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/vectorman.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Peridot",
+      "note": null,
+      "portraits_file": "characters/portraits/vectorman.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/vectorman.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/vectorman.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    },
+    {
+      "slug": "pulseman",
+      "display_name": "Pulseman",
+      "team": "Bitstream",
+      "internal_folder": "Pulseman",
+      "internal_name": "Pulseman",
+      "realname_from_skin": "Pulseman",
+      "source_archive": "chars.pk3",
+      "minimap_file": "characters/minimap/pulseman.png",
+      "minimap_variant": "XTRAC0",
+      "minimap_size": {
+        "width": 12,
+        "height": 12
+      },
+      "prefcolor": "Red",
+      "note": null,
+      "portraits_file": "characters/portraits/pulseman.png",
+      "portraits_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portraits_variant": "XTRAB0",
+      "ranking_file": "characters/ranking/pulseman.png",
+      "ranking_size": {
+        "width": 16,
+        "height": 16
+      },
+      "ranking_variant": "XTRAA0",
+      "portrait_file": "characters/portraits/pulseman.png",
+      "portrait_size": {
+        "width": 32,
+        "height": 32
+      },
+      "portrait_variant": "XTRAB0"
+    }
+  ],
+  "teams": [
+    {
+      "team": "Chaotix",
+      "pilots": [
+        "espio",
+        "vector"
+      ]
+    },
+    {
+      "team": "Akcell",
+      "pilots": [
+        "sonic",
+        "shadow"
+      ]
+    },
+    {
+      "team": "Xtreme Tech",
+      "pilots": [
+        "tails",
+        "dr-robotnik"
+      ]
+    },
+    {
+      "team": "Futtur",
+      "pilots": [
+        "silver",
+        "blaze"
+      ]
+    },
+    {
+      "team": "Hi-Spec Robo",
+      "pilots": [
+        "metal-sonic",
+        "mecha-sonic"
+      ]
+    },
+    {
+      "team": "Hunters Snatch",
+      "pilots": [
+        "knuckles",
+        "fang"
+      ]
+    },
+    {
+      "team": "Babylon",
+      "pilots": [
+        "jet",
+        "mighty"
+      ]
+    },
+    {
+      "team": "Gizoid",
+      "pilots": [
+        "emerl",
+        "rouge"
+      ]
+    },
+    {
+      "team": "Treasure",
+      "pilots": [
+        "maruyama",
+        "headdy"
+      ]
+    },
+    {
+      "team": "Hooligans",
+      "pilots": [
+        "bean",
+        "bark"
+      ]
+    },
+    {
+      "team": "Silent Surge",
+      "pilots": [
+        "whisper",
+        "surge"
+      ]
+    },
+    {
+      "team": "Ancient Tide",
+      "pilots": [
+        "tikal",
+        "chaos-zero"
+      ]
+    },
+    {
+      "team": "Bitstream",
+      "pilots": [
+        "vectorman",
+        "pulseman"
+      ]
+    }
+  ],
+  "disclosures": [
+    "XTRAB0 32x32 portrait; XTRAC0 12x12 minimap; XTRAA0 16x16 ranking.",
+    "Color ramps approximated with PLAYPAL; exact engine translations not verified."
+  ]
+}

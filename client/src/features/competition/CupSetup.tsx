@@ -1,81 +1,90 @@
 import { useState } from 'react';
 import type { CompetitionView, CupInput, CupView } from '@ring-racers/shared';
-import { roundsPerCup } from '@ring-racers/shared';
+import { driversPerCup, driversPerTeam, roundsPerCup, teamsPerCup } from '@ring-racers/shared';
 import { useNavigate } from 'react-router';
 import { Section } from '../../components/Section';
 import { useCompetitionCommand } from './api';
+import { CupCalendar } from './CupCalendar';
+import { activeLineup, lineupNeedsReview } from './cup-lineups';
 import { person } from './labels';
+import { TeamSelectionCard } from './TeamSelectionCard';
 import styles from './Competition.module.scss';
+import setupStyles from './CupSetup.module.scss';
 
-function initialSetup(view: CompetitionView, cup?: CupView): CupInput {
+type Draft = Pick<CupInput, 'name' | 'rounds'> & { teamIds: string[] };
+
+function initialSetup(view: CompetitionView, cup?: CupView): Draft {
+  const rounds = Array.from({ length: roundsPerCup }, (_, index) => ({
+    gameCupId: cup
+      ? (cup.rounds.find(({ number }) => number === index + 1)?.gameCupId ?? '')
+      : (view.nextCup.gameCupIds[index] ?? ''),
+  }));
   if (cup)
     return {
       name: cup.name,
-      teams: [...new Set(cup.entries.map((entry) => entry.teamId))].map((teamId) => ({
-        teamId,
-        driverIds: cup.entries
-          .filter((entry) => entry.teamId === teamId)
-          .map((entry) => entry.driverId),
-      })),
-      rounds: cup.rounds.map((round) => ({
-        gameCupId: round.gameCupId ?? '',
-        trackIds: round.races.map((race) => race.trackId),
-      })),
+      teamIds: [...new Set(cup.entries.map(({ teamId }) => teamId))],
+      rounds,
     };
   const previous = view.cups.find((edition) => edition.status === 'FINISHED');
-  const previousIds = new Set(previous?.entries.map((entry) => entry.teamId));
+  const previousIds = new Set(previous?.entries.map(({ teamId }) => teamId));
   const candidates = view.teams
-    .filter(
-      (team) =>
-        team.active && view.drivers.some((driver) => driver.active && driver.teamId === team.id),
-    )
+    .filter((team) => team.active && activeLineup(view, team.id).length === driversPerTeam)
     .sort(
       (first, second) => Number(previousIds.has(second.id)) - Number(previousIds.has(first.id)),
     );
   return {
     name: `Copa ${view.nextCup.number}`,
-    teams: candidates.slice(0, 7).map((team) => ({
-      teamId: team.id,
-      driverIds: view.drivers
-        .filter((driver) => driver.active && driver.teamId === team.id)
-        .map((driver) => driver.id),
-    })),
-    rounds: view.nextCup.gameCupIds.map((gameCupId) => ({ gameCupId, trackIds: [] })),
+    teamIds: candidates.slice(0, teamsPerCup).map(({ id }) => id),
+    rounds,
   };
 }
 
 export function CupSetup({ view, cup }: { view: CompetitionView; cup?: CupView }) {
   const [draft, setDraft] = useState(() => initialSetup(view, cup));
+  const [reviewed, setReviewed] = useState('');
   const navigate = useNavigate();
   const command = useCompetitionCommand();
-  const assigned = new Set(draft.teams.flatMap((team) => team.driverIds));
+  const teams = draft.teamIds.map((teamId) => ({
+    teamId,
+    driverIds: activeLineup(view, teamId).map(({ id }) => id),
+  }));
+  const count = new Set(teams.flatMap(({ driverIds }) => driverIds)).size;
+  const validTeams = teams.filter(
+    ({ teamId, driverIds }) =>
+      driverIds.length === driversPerTeam &&
+      view.teams.some((team) => team.id === teamId && team.active),
+  ).length;
+  const needsReview = cup && lineupNeedsReview(view, cup);
+  const signature = JSON.stringify(teams);
+  const vacancies = teamsPerCup - teams.length;
   const number = cup?.number ?? view.nextCup.number;
+  const participantCount = `${teams.length}/${teamsPerCup} escuderías · ${count}/${driversPerCup} pilotos`;
+  const options = view.gameCups.filter(({ trackIds }) => trackIds.length > 0);
+  const suggested = draft.rounds.map(({ gameCupId }) =>
+    view.gameCups.find(({ id }) => id === gameCupId),
+  );
+  const calendarReady = suggested.every((gameCup) => gameCup?.trackIds.length);
+  const needsRegeneration = cup && cup.calendarState !== 'READY' && cup.stats.totalRaces > 0;
   const canSave =
     draft.name.trim() &&
-    draft.teams.length > 0 &&
-    draft.teams.every(({ driverIds }) => driverIds.length > 0) &&
-    draft.rounds.length === roundsPerCup &&
-    draft.rounds.every((round) => round.gameCupId && round.trackIds.every(Boolean));
-
-  function editRound(index: number, patch: Partial<CupInput['rounds'][number]>) {
-    setDraft((current) => ({
-      ...current,
-      rounds: current.rounds.map((round, position) =>
-        position === index ? { ...round, ...patch } : round,
-      ),
-    }));
-  }
+    teams.length === teamsPerCup &&
+    validTeams === teamsPerCup &&
+    count === driversPerCup &&
+    (!needsReview || reviewed === signature) &&
+    calendarReady &&
+    !needsRegeneration;
 
   return (
     <form
       className={styles.stack}
       onSubmit={(event) => {
         event.preventDefault();
+        if (!canSave || command.isPending) return;
         command.mutate(
           {
             path: cup ? `/cups/${cup.id}` : '/cups',
             method: cup ? 'PUT' : 'POST',
-            body: draft,
+            body: { name: draft.name, teams, rounds: draft.rounds },
           },
           {
             onSuccess: ({ number: savedNumber }) =>
@@ -93,176 +102,120 @@ export function CupSetup({ view, cup }: { view: CompetitionView; cup?: CupView }
           onChange={(event) => setDraft({ ...draft, name: event.target.value })}
         />
       </label>
-      <Section
-        title={`Participantes · ${draft.teams.length} escuderías y ${assigned.size} pilotos`}
-      >
-        <div className={styles.cards}>
-          {view.teams
-            .filter((team) => team.active || draft.teams.some((entry) => entry.teamId === team.id))
-            .map((team) => {
-              const selected = draft.teams.find((entry) => entry.teamId === team.id);
-              function updateDrivers(driverIds: string[]) {
-                setDraft((current) => ({
-                  ...current,
-                  teams: current.teams.map((entry) =>
-                    entry.teamId === team.id ? { ...entry, driverIds } : entry,
-                  ),
-                }));
-              }
-              return (
-                <div className={styles.panel} key={team.id}>
-                  <label className={styles.compact}>
-                    <input
-                      type="checkbox"
-                      checked={Boolean(selected)}
-                      disabled={!team.active && !selected}
-                      onChange={(event) => {
-                        const enabled = event.target.checked;
-                        setDraft((current) => ({
-                          ...current,
-                          teams: enabled
-                            ? [
-                                ...current.teams,
-                                {
-                                  teamId: team.id,
-                                  driverIds: view.drivers
-                                    .filter(
-                                      (driver) =>
-                                        driver.active &&
-                                        driver.teamId === team.id &&
-                                        !assigned.has(driver.id),
-                                    )
-                                    .map((driver) => driver.id),
-                                },
-                              ]
-                            : current.teams.filter((entry) => entry.teamId !== team.id),
-                        }));
-                      }}
-                    />
-                    {team.name}
-                    {!team.active && ' · Inactiva'}
-                  </label>
-                  {selected && (
-                    <ul className={styles.people}>
-                      {selected.driverIds.map((driverId) => (
-                        <li className={styles.bar} key={driverId}>
-                          {person(view, driverId).name}
-                          <button
-                            className={styles.button}
-                            type="button"
-                            aria-label={`Quitar a ${person(view, driverId).name} de ${team.name}`}
-                            onClick={() =>
-                              updateDrivers(selected.driverIds.filter((id) => id !== driverId))
-                            }
-                          >
-                            Quitar
-                          </button>
-                        </li>
-                      ))}
-                      <li>
-                        <label className={styles.field}>
-                          Añadir piloto a {team.name}
-                          <select
-                            value=""
-                            onChange={(event) =>
-                              event.target.value &&
-                              updateDrivers([...selected.driverIds, event.target.value])
-                            }
-                          >
-                            <option value="">Seleccionar</option>
-                            {view.drivers
-                              .filter((driver) => driver.active && !assigned.has(driver.id))
-                              .map((driver) => (
-                                <option key={driver.id} value={driver.id}>
-                                  {driver.name}
-                                </option>
-                              ))}
-                          </select>
-                        </label>
-                      </li>
-                    </ul>
-                  )}
-                </div>
-              );
+      <Section title="Participantes">
+        <p className={setupStyles.summary} aria-live="polite">
+          <strong>{participantCount}</strong>
+          {vacancies > 0 &&
+            ` · ${vacancies} ${vacancies === 1 ? 'plaza disponible' : 'plazas disponibles'}`}
+          {validTeams !== teams.length && ' · Revisá las alineaciones seleccionadas.'}
+        </p>
+        <div className={setupStyles.teamGrid}>
+          {view.teams.map((team) => {
+            const selected = draft.teamIds.includes(team.id);
+            const roster = view.drivers.filter((driver) => driver.teamId === team.id);
+            const reason = !team.active
+              ? 'Escudería inactiva'
+              : roster.filter(({ active }) => active).length !== driversPerTeam
+                ? 'Requiere dos pilotos activos'
+                : !selected && vacancies <= 0
+                  ? 'Las siete plazas están ocupadas'
+                  : undefined;
+            return (
+              <TeamSelectionCard
+                key={team.id}
+                team={team}
+                roster={roster}
+                selected={selected}
+                unavailable={reason}
+                onChange={(enabled) =>
+                  setDraft((current) => ({
+                    ...current,
+                    teamIds: enabled
+                      ? current.teamIds.length < teamsPerCup && !reason
+                        ? [...current.teamIds, team.id]
+                        : current.teamIds
+                      : current.teamIds.filter((id) => id !== team.id),
+                  }))
+                }
+              />
+            );
+          })}
+        </div>
+      </Section>
+      {needsReview && (
+        <div className={setupStyles.review}>
+          <p>Revisá los cambios en los participantes guardados antes de iniciar la Copa.</p>
+          <ul>
+            {view.teams.flatMap((team) => {
+              const saved = cup.entries.filter((entry) => entry.teamId === team.id);
+              const current = activeLineup(view, team.id);
+              if (
+                !saved.length ||
+                (team.active &&
+                  saved.length === current.length &&
+                  current.every((driver) => saved.some(({ driverId }) => driverId === driver.id)))
+              )
+                return [];
+              return [
+                <li key={team.id}>
+                  {team.name} · Alineación guardada:{' '}
+                  {saved.map(({ driverId }) => person(view, driverId).name).join(', ')}
+                </li>,
+              ];
             })}
+          </ul>
+          <label className={styles.compact}>
+            <input
+              type="checkbox"
+              checked={reviewed === signature}
+              onChange={(event) => setReviewed(event.target.checked ? signature : '')}
+            />
+            Revisé las alineaciones vigentes para guardar esta Copa.
+          </label>
         </div>
-      </Section>
-      <Section title="Calendario">
-        <div className={styles.panel}>
-          <p className={styles.muted}>
-            Elegí las Cups del juego y configurá las carreras en orden. Podés guardar rondas sin
-            carreras y completarlas antes de iniciar.
+      )}
+      <CupCalendar
+        rounds={suggested}
+        options={options}
+        tracks={view.tracks}
+        participants={participantCount}
+        onChange={(index, gameCupId) =>
+          setDraft((current) => ({
+            ...current,
+            rounds: current.rounds.map((round, position) =>
+              position === index ? { gameCupId } : round,
+            ),
+          }))
+        }
+      />
+      {needsRegeneration && (
+        <div className={setupStyles.review}>
+          <p>
+            El calendario guardado difiere del catálogo. Podés regenerarlo con las cinco Cups
+            elegidas y las inscripciones ya guardadas.
           </p>
-          <div className={styles.stack}>
-            {draft.rounds.map((round, index) => (
-              <fieldset className={styles.panel} key={index}>
-                <legend>Ronda {index + 1}</legend>
-                <div className={styles.stack}>
-                  <label className={styles.field}>
-                    Cup del juego
-                    <select
-                      value={round.gameCupId}
-                      onChange={(event) => editRound(index, { gameCupId: event.target.value })}
-                    >
-                      <option value="">Seleccionar</option>
-                      {view.gameCups.map((gameCup) => (
-                        <option key={gameCup.id} value={gameCup.id}>
-                          {gameCup.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  {round.trackIds.map((trackId, race) => (
-                    <div className={styles.bar} key={race}>
-                      <label className={styles.field}>
-                        Circuito de la carrera {race + 1}
-                        <select
-                          required
-                          value={trackId}
-                          onChange={(event) =>
-                            editRound(index, {
-                              trackIds: round.trackIds.map((id, slot) =>
-                                slot === race ? event.target.value : id,
-                              ),
-                            })
-                          }
-                        >
-                          <option value="">Seleccionar</option>
-                          {view.tracks.map((track) => (
-                            <option key={track.id} value={track.id}>
-                              {track.name}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <button
-                        className={styles.button}
-                        type="button"
-                        onClick={() =>
-                          editRound(index, {
-                            trackIds: round.trackIds.filter((_, slot) => slot !== race),
-                          })
-                        }
-                      >
-                        Quitar carrera {race + 1}
-                      </button>
-                    </div>
-                  ))}
-                  <div className={styles.actions}>
-                    <button
-                      className={styles.button}
-                      type="button"
-                      onClick={() => editRound(index, { trackIds: [...round.trackIds, ''] })}
-                    >
-                      Añadir carrera
-                    </button>
-                  </div>
-                </div>
-              </fieldset>
-            ))}
-          </div>
+          <button
+            type="button"
+            className={styles.button}
+            disabled={!calendarReady || command.isPending}
+            onClick={() => {
+              if (
+                window.confirm(
+                  '¿Regenerar las carreras de la Copa pendiente? Se conservarán las inscripciones guardadas.',
+                )
+              ) {
+                command.mutate({
+                  path: `/cups/${cup.id}/regenerate-calendar`,
+                  method: 'POST',
+                  body: { rounds: draft.rounds },
+                });
+              }
+            }}
+          >
+            Regenerar calendario
+          </button>
         </div>
-      </Section>
+      )}
       {command.error && (
         <p role="alert" className={styles.notice}>
           {command.error.message}

@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, rmdir } from 'node:fs/promises';
+import { mkdtemp, rm, rmdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -10,19 +10,7 @@ import { createApp } from '../src/app.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { seedDriverAssets } from '../src/services/seed-driver-assets.js';
 import { seedFoundation } from '../src/services/seed-foundation.js';
-
-const migration = new URL(
-  '../prisma/migrations/20261209000000_initial/migration.sql',
-  import.meta.url,
-);
-const imageMigration = new URL(
-  '../prisma/migrations/20261210000000_driver_image_variants/migration.sql',
-  import.meta.url,
-);
-const competitionMigration = new URL(
-  '../prisma/migrations/20261210010000_competition/migration.sql',
-  import.meta.url,
-);
+import { applyMigrations } from './apply-migrations.js';
 
 let directory: string;
 let file: string;
@@ -33,12 +21,11 @@ beforeAll(async () => {
   file = join(directory, 'test.db');
   const sqlite = new DatabaseSync(file);
   try {
-    sqlite.exec(await readFile(migration, 'utf8'));
-    sqlite
-      .prepare('INSERT INTO "Driver" ("id", "name", "iconPath") VALUES (?, ?, ?)')
-      .run('legacy-robotnik', 'Dr. Eggman', '/assets/legacy-robotnik.png');
-    sqlite.exec(await readFile(imageMigration, 'utf8'));
-    sqlite.exec(await readFile(competitionMigration, 'utf8'));
+    await applyMigrations(sqlite, () => {
+      sqlite
+        .prepare('INSERT INTO "Driver" ("id", "name", "iconPath") VALUES (?, ?, ?)')
+        .run('legacy-robotnik', 'Dr. Eggman', '/assets/legacy-robotnik.png');
+    });
   } finally {
     sqlite.close();
   }

@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import { emblematicTracks } from '../seed-foundation.js';
+import { seedGameCupCatalog } from './seed-game-cup-catalog.js';
 
 export const rotation = [
   ['Ring Cup', 'Sneaker Cup', 'Spring Cup', 'Barrier Cup', 'Invincible Cup'],
@@ -49,16 +50,6 @@ export async function seedCompetitionCatalog(database: PrismaClient) {
         }
       }
 
-      for (const [index, name] of rotation.flat().entries()) {
-        const rotationOrder = index + 1;
-        if (await transaction.gameCup.findUnique({ where: { rotationOrder } })) continue;
-        await transaction.gameCup.upsert({
-          where: { name },
-          update: { rotationOrder },
-          create: { name, rotationOrder },
-        });
-      }
-
       for (const { name, catalogKey } of emblematicTracks) {
         const track = await transaction.track.findUniqueOrThrow({ where: { catalogKey } });
         if (track.awardTypeId) continue;
@@ -75,4 +66,5 @@ export async function seedCompetitionCatalog(database: PrismaClient) {
     },
     { timeout: 15_000 },
   );
+  await seedGameCupCatalog(database, rotation.flat());
 }

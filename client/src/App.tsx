@@ -1,7 +1,7 @@
+import { lazy, Suspense } from 'react';
 import { Route as RouteIcon } from 'lucide-react';
 import { Route, Routes } from 'react-router';
 import { Section } from './components/Section';
-import { AdminPage } from './features/competition/AdminPage';
 import { AwardsPage, CircuitAwards, HistoryPage } from './features/competition/ArchivePages';
 import { CompetitionData } from './features/competition/CompetitionData';
 import { CupPage, CupsPage } from './features/competition/CupPages';
@@ -12,6 +12,9 @@ import { AppLayout } from './layouts/AppLayout';
 import { Home } from './pages/Home';
 import { SectionPage } from './pages/SectionPage';
 import { NotFound } from './pages/UpcomingSections';
+
+const RulesPage = lazy(() => import('./pages/RulesPage'));
+const AdminPage = lazy(() => import('./features/competition/AdminPage'));
 
 export function App() {
   return (
@@ -37,7 +40,24 @@ export function App() {
             </SectionPage>
           }
         />
-        <Route path="administracion/:section?" element={<AdminPage />} />
+        <Route
+          path="reglamento"
+          element={
+            <Suspense fallback={<SectionPage title="Reglamento">Cargando artículos…</SectionPage>}>
+              <RulesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="administracion/:section?"
+          element={
+            <Suspense
+              fallback={<SectionPage title="Administración">Cargando administración…</SectionPage>}
+            >
+              <AdminPage />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

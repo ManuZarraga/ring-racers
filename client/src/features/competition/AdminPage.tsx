@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import type { CompetitionView, CupView } from '@ring-racers/shared';
 import { ActionLink } from '../../components/ActionLink';
 import { EmptyState } from '../../components/EmptyState';
@@ -9,6 +9,8 @@ import { useCompetitionCommand } from './api';
 import { CatalogEditor } from './CatalogEditor';
 import { CompetitionData } from './CompetitionData';
 import { CupSetup } from './CupSetup';
+import { lineupNeedsReview } from './cup-lineups';
+import { DeleteCupDialog } from './DeleteCupDialog';
 import { statusText, track } from './labels';
 import { RaceEditor } from './RaceEditor';
 import { StandingsTables } from './StandingsTables';
@@ -70,6 +72,10 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
             race={race}
             cup={cup}
             view={view}
+            onFirstSave={() => {
+              setSelectedRound(undefined);
+              setSelectedRace(undefined);
+            }}
           />
         )}
       </div>
@@ -80,13 +86,22 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
 function ManageCup({ cup, view }: { cup: CupView; view: CompetitionView }) {
   const command = useCompetitionCommand();
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const [showClosure, setShowClosure] = useState(false);
   const [confirmTies, setConfirmTies] = useState(false);
   const tiedPodium = [...cup.standings.drivers, ...cup.standings.teams].some(
     (row) => row.position <= 3 && row.tied,
   );
   const canFinish = cup.rounds.length > 0 && cup.rounds.every((round) => round.completed);
-  const canStart = cup.rounds.length > 0 && cup.rounds.every((round) => round.races.length > 0);
+  const anotherCup = view.cups.find(
+    (entry) => entry.status === 'IN_PROGRESS' && entry.id !== cup.id,
+  );
+  const canStart = cup.calendarState === 'READY' && !anotherCup;
+  const needsReview = cup.status === 'PENDING' && lineupNeedsReview(view, cup);
+
+  useEffect(() => {
+    if (hash === '#cierre') document.getElementById('cierre')?.scrollIntoView();
+  }, [hash]);
 
   return (
     <SectionPage title={cup.name}>
@@ -102,23 +117,28 @@ function ManageCup({ cup, view }: { cup: CupView; view: CompetitionView }) {
             {command.error.message}
           </p>
         )}
-        {cup.status === 'PENDING' && (
+        {!cup.archive && cup.status === 'PENDING' && (
           <>
             <Section title="Inicio de la Copa">
               <div className={styles.panel}>
                 <p className={styles.muted}>
-                  {canStart
-                    ? 'Al iniciar se conservarán la alineación y el calendario guardados.'
-                    : 'Guardá al menos una carrera por ronda antes de iniciar.'}
+                  {needsReview
+                    ? 'Revisá y guardá las alineaciones vigentes antes de iniciar.'
+                    : anotherCup
+                      ? `${anotherCup.name} está en curso. Debe finalizarse antes de iniciar otra Copa.`
+                      : canStart
+                        ? `Se conservarán los ${cup.entries.length} pilotos y las ${cup.stats.totalRaces} carreras del calendario guardado.`
+                        : 'Revisá el calendario en la configuración de las Cups.'}
                 </p>
                 <button
                   className={styles.button}
                   type="button"
                   data-primary="true"
-                  disabled={!canStart || command.isPending}
+                  disabled={!canStart || needsReview || command.isPending}
                   onClick={() =>
-                    window.confirm(`¿Iniciar ${cup.name} con la configuración guardada?`) &&
-                    command.mutate({ path: `/cups/${cup.id}/start`, method: 'POST' })
+                    window.confirm(
+                      `¿Iniciar ${cup.name} con sus ${cup.entries.length} pilotos y ${cup.stats.totalRaces} carreras?\n\n${cup.rounds.map((round) => `Ronda ${round.number} · ${round.name}`).join('\n')}`,
+                    ) && command.mutate({ path: `/cups/${cup.id}/start`, method: 'POST' })
                   }
                 >
                   Iniciar Copa
@@ -131,7 +151,7 @@ function ManageCup({ cup, view }: { cup: CupView; view: CompetitionView }) {
                 JSON.stringify([
                   cup.name,
                   cup.entries,
-                  cup.rounds.map((round) => round.races.map((race) => race.id)),
+                  cup.rounds.map((round) => [round.gameCupId, round.races.map((race) => race.id)]),
                 ])
               }
               view={view}
@@ -139,29 +159,31 @@ function ManageCup({ cup, view }: { cup: CupView; view: CompetitionView }) {
             />
           </>
         )}
-        {cup.status === 'IN_PROGRESS' && (
+        {!cup.archive && cup.status === 'IN_PROGRESS' && (
           <>
             <RaceManagement view={view} cup={cup} />
-            <Section title="Finalización">
-              <div className={styles.panel}>
-                <p className={styles.muted}>
-                  {cup.stats.completedRaces} de {cup.stats.totalRaces} carreras con resultado ·{' '}
-                  {cup.rounds.filter((round) => round.completed).length} de {cup.rounds.length}{' '}
-                  rondas completas.
-                </p>
-                {canFinish ? (
-                  <button
-                    className={styles.button}
-                    type="button"
-                    onClick={() => setShowClosure(!showClosure)}
-                  >
-                    {showClosure ? 'Ocultar resumen' : 'Revisar cierre de Copa'}
-                  </button>
-                ) : (
-                  <p className={styles.muted}>Completá todas las carreras para finalizar.</p>
-                )}
-              </div>
-            </Section>
+            <div id="cierre">
+              <Section title="Finalización">
+                <div className={styles.panel}>
+                  <p className={styles.muted}>
+                    {cup.stats.completedRaces} de {cup.stats.totalRaces} carreras con resultado ·{' '}
+                    {cup.rounds.filter((round) => round.completed).length} de {cup.rounds.length}{' '}
+                    rondas completas.
+                  </p>
+                  {canFinish ? (
+                    <button
+                      className={styles.button}
+                      type="button"
+                      onClick={() => setShowClosure(!showClosure)}
+                    >
+                      {showClosure ? 'Ocultar resumen' : 'Revisar cierre de Copa'}
+                    </button>
+                  ) : (
+                    <p className={styles.muted}>Completá todas las carreras para finalizar.</p>
+                  )}
+                </div>
+              </Section>
+            </div>
             {canFinish && showClosure && (
               <>
                 <StandingsTables standings={cup.standings} view={view} />
@@ -206,12 +228,13 @@ function ManageCup({ cup, view }: { cup: CupView; view: CompetitionView }) {
             description="La clasificación está disponible en el archivo de Copas."
           />
         )}
+        {!cup.archive && <DeleteCupDialog cup={cup} />}
       </div>
     </SectionPage>
   );
 }
 
-export function AdminPage() {
+export default function AdminPage() {
   const { section } = useParams();
   return (
     <CompetitionData>
@@ -242,7 +265,7 @@ export function AdminPage() {
                 <ActionLink to="/administracion/nueva">Crear Copa {view.nextCup.number}</ActionLink>
               </div>
               {view.cups
-                .filter((cup) => cup.status !== 'FINISHED')
+                .filter((cup) => !cup.archive)
                 .map((cup) => (
                   <div key={cup.id} className={`${styles.bar} ${styles.panel}`}>
                     <strong>{cup.name}</strong>
@@ -250,7 +273,11 @@ export function AdminPage() {
                       {statusText[cup.status]}
                     </span>
                     <ActionLink to={`/administracion/${cup.number}`}>
-                      {cup.status === 'IN_PROGRESS' ? 'Cargar resultados' : 'Configurar Copa'}
+                      {cup.status === 'IN_PROGRESS'
+                        ? 'Cargar resultados'
+                        : cup.status === 'PENDING'
+                          ? 'Configurar Copa'
+                          : 'Administrar Copa'}
                     </ActionLink>
                   </div>
                 ))}

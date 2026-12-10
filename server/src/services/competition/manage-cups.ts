@@ -1,5 +1,13 @@
 import type { CupInput } from '@ring-racers/shared';
+import { driversPerCup, driversPerTeam, teamsPerCup } from '@ring-racers/shared';
 import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
+import {
+  calendarRounds,
+  checkPendingCalendar,
+  resolveCalendar,
+  verifySavedCalendar,
+  writeCalendar,
+} from './cup-calendar.js';
 import { buildCupView, cupViewInclude } from './cup-view.js';
 import { CompetitionError, verify } from './errors.js';
 import { hasPodiumTie } from './standings.js';
@@ -8,52 +16,58 @@ function unique(ids: string[]) {
   return [...new Set(ids)];
 }
 
-async function checkSchedule(tx: Prisma.TransactionClient, input: CupInput) {
-  const teamIds = input.teams.map((team) => team.teamId);
-  const driverIds = input.teams.flatMap((team) => team.driverIds);
-  const gameCupIds = unique(input.rounds.map((round) => round.gameCupId));
-  const trackIds = unique(input.rounds.flatMap((round) => round.trackIds));
-  verify(unique(teamIds).length === teamIds.length, 'Hay escuderías repetidas.');
+async function checkLineups(
+  tx: Prisma.TransactionClient,
+  entries: CupInput['teams'],
+  status = 400,
+) {
+  const teamIds = entries.map((entry) => entry.teamId);
+  const driverIds = entries.flatMap((entry) => entry.driverIds);
   verify(
-    unique(driverIds).length === driverIds.length,
-    'Un piloto sólo puede representar una escudería por Copa.',
+    teamIds.length === teamsPerCup && unique(teamIds).length === teamsPerCup,
+    'La Copa requiere siete escuderías distintas.',
+    status,
   );
-  const [teams, drivers, gameCups, tracks] = await Promise.all([
-    tx.team.count({ where: { id: { in: teamIds }, active: true } }),
-    tx.driver.count({ where: { id: { in: driverIds }, active: true } }),
-    tx.gameCup.findMany({ where: { id: { in: gameCupIds } } }),
-    tx.track.count({ where: { id: { in: trackIds } } }),
-  ]);
   verify(
-    teams === teamIds.length &&
-      drivers === driverIds.length &&
-      gameCups.length === gameCupIds.length &&
-      tracks === trackIds.length,
-    'La configuración incluye participantes inactivos o elementos inexistentes.',
+    unique(driverIds).length === driversPerCup &&
+      entries.every((entry) => entry.driverIds.length === driversPerTeam),
+    'Cada escudería debe inscribir a dos pilotos activos distintos.',
+    status,
   );
-  return new Map(gameCups.map(({ id, name }) => [id, name]));
+  const teams = await tx.team.findMany({
+    where: { id: { in: teamIds }, active: true },
+    include: { lineup: { where: { driver: { active: true } } } },
+  });
+  for (const entry of entries) {
+    const team = teams.find(({ id }) => id === entry.teamId);
+    verify(
+      team?.lineup.length === driversPerTeam &&
+        team.lineup.every(({ driverId }) => entry.driverIds.includes(driverId)),
+      'Las inscripciones deben coincidir con las alineaciones vigentes de las escuderías activas. Revisá y guardá los participantes.',
+      status,
+    );
+  }
 }
 
 export async function saveCup(database: PrismaClient, input: CupInput, id?: string) {
   return database.$transaction(async (tx) => {
-    const gameCupNames = await checkSchedule(tx, input);
+    const saved = id ? await checkPendingCalendar(tx, id) : undefined;
+    await checkLineups(tx, input.teams);
+    const schedule = await resolveCalendar(tx, input.rounds);
     let cupId: string;
     let number: number;
-    if (id) {
-      const old = await tx.cup.findUnique({ where: { id } });
-      verify(old, 'Copa inexistente.', 404);
+    if (saved) {
+      cupId = saved.id;
+      number = saved.number;
       verify(
-        old.status === 'PENDING' && old.standingsSource === 'RESULTS',
-        'Sólo se puede configurar una Copa pendiente.',
+        !saved.rounds.some(({ races }) => races.length) ||
+          (await verifySavedCalendar(tx, saved.rounds)) === 'READY',
+        'El calendario guardado requiere una regeneración antes de guardar los cambios.',
         409,
       );
-      await tx.race.deleteMany({ where: { cupId: id } });
-      await tx.round.deleteMany({ where: { cupId: id } });
-      await tx.cupEntry.deleteMany({ where: { cupId: id } });
-      await tx.cupTeam.deleteMany({ where: { cupId: id } });
-      await tx.cup.update({ where: { id }, data: { name: input.name } });
-      cupId = id;
-      number = old.number;
+      await tx.cupEntry.deleteMany({ where: { cupId } });
+      await tx.cupTeam.deleteMany({ where: { cupId } });
+      await tx.cup.update({ where: { id: cupId }, data: { name: input.name } });
     } else {
       const scoring = await tx.scoringSystem.findUniqueOrThrow({
         where: { code: 'ring-racers-v1' },
@@ -75,23 +89,7 @@ export async function saveCup(database: PrismaClient, input: CupInput, id?: stri
         driverIds.map((driverId) => ({ cupId, teamId, driverId })),
       ),
     });
-    await tx.round.createMany({
-      data: input.rounds.map(({ gameCupId }, index) => ({
-        cupId,
-        number: index + 1,
-        gameCupId,
-        name: gameCupNames.get(gameCupId)!,
-      })),
-    });
-    const races = input.rounds.flatMap(({ trackIds }, index) =>
-      trackIds.map((trackId, race) => ({
-        cupId,
-        roundNumber: index + 1,
-        number: race + 1,
-        trackId,
-      })),
-    );
-    if (races.length) await tx.race.createMany({ data: races });
+    await writeCalendar(tx, cupId, schedule, saved?.rounds ?? []);
     return { id: cupId, number };
   });
 }
@@ -100,18 +98,28 @@ export async function startCup(database: PrismaClient, id: string) {
   return database.$transaction(async (tx) => {
     const cup = await tx.cup.findUnique({
       where: { id },
-      include: { rounds: { include: { _count: { select: { races: true } } } } },
+      include: {
+        ...calendarRounds,
+        teams: { include: { drivers: { select: { driverId: true } } } },
+      },
     });
     verify(cup, 'Copa inexistente.', 404);
-    verify(cup.status === 'PENDING', 'La Copa ya se inició o se finalizó.', 409);
     verify(
-      cup.rounds.length && cup.rounds.every((round) => round._count.races > 0),
-      'Configura al menos una carrera en cada ronda antes de iniciar.',
+      cup.status === 'PENDING' && cup.standingsSource === 'RESULTS',
+      'La Copa debe estar pendiente y ser editable.',
       409,
     );
     verify(
-      await tx.cupEntry.count({ where: { cupId: id } }),
-      'Selecciona al menos un piloto.',
+      (await verifySavedCalendar(tx, cup.rounds)) === 'READY',
+      'El calendario guardado difiere del catálogo. Revisá la configuración de las Cups.',
+      409,
+    );
+    await checkLineups(
+      tx,
+      cup.teams.map(({ teamId, drivers }) => ({
+        teamId,
+        driverIds: drivers.map(({ driverId }) => driverId),
+      })),
       409,
     );
     verify(

@@ -58,6 +58,7 @@ export function buildCupView(
   const doubles: Record<string, number> = {};
   let completedRaces = 0;
   let totalRaces = 0;
+  let previousRoundsComplete = true;
   const rounds = cup.rounds.map((round) => {
     const winners = new Map<number, Winner>();
     const scores = new Map<string, number>();
@@ -117,7 +118,17 @@ export function buildCupView(
       driverWins[driverId] = (driverWins[driverId] ?? 0) + 1;
       teamWins[teamId] = (teamWins[teamId] ?? 0) + 1;
     }
-    cuts.push({ round: round.number, race: null, ...standings() });
+    const completed =
+      archive || (races.length > 0 && races.every((race) => race.results.length > 0));
+    previousRoundsComplete &&= completed;
+    if (archive || scores.size > 0) {
+      cuts.push({
+        round: round.number,
+        race: null,
+        partial: !previousRoundsComplete,
+        ...standings(),
+      });
+    }
     return {
       number: round.number,
       name: round.name,
@@ -125,7 +136,7 @@ export function buildCupView(
       races,
       winners: [...winners.values()].sort((first, second) => first.number - second.number),
       scores: [...scores].map(([driverId, points]) => ({ driverId, points })),
-      completed: archive || (races.length > 0 && races.every((race) => race.results.length > 0)),
+      completed,
     };
   });
 

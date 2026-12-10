@@ -1,6 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
 import type { CompetitionView, CupView } from '@ring-racers/shared';
 import { Link } from 'react-router';
+import { AssetMark } from '../../components/AssetMark';
+import { DriverImage } from '../../components/DriverImage';
 import { Section } from '../../components/Section';
 import { person, team } from './labels';
 import styles from './Competition.module.scss';
@@ -20,7 +22,15 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
     .filter(({ race }) => race === null)
     .flatMap((cut) => {
       const row = cut[category].find(({ id }) => id === selectedId);
-      return row ? [{ label: `R${cut.round}`, points: row.points, position: row.position }] : [];
+      return row
+        ? [
+            {
+              label: `R${cut.round}${cut.partial ? ' (parcial)' : ''}`,
+              points: row.points,
+              position: row.position,
+            },
+          ]
+        : [];
     });
   return (
     <div className={styles.stack}>
@@ -33,7 +43,7 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
       <div className={styles.columns}>
         <Section title="Pilotos">
           <div className={styles.scroll}>
-            <table className={styles.table}>
+            <table className={`${styles.table} ${styles.statisticsTable}`}>
               <thead>
                 <tr>
                   <th>Piloto</th>
@@ -43,23 +53,34 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
                 </tr>
               </thead>
               <tbody>
-                {cup.standings.drivers.map((row) => (
-                  <tr key={row.id}>
-                    <td>
-                      <Link to={`/pilotos/${row.id}`}>{person(view, row.id).name}</Link>
-                    </td>
-                    <td>{cup.stats.driverWins[row.id] ?? (cup.archive ? '—' : 0)}</td>
-                    <td>{cup.stats.driverRacePodiums[row.id] ?? (cup.archive ? '—' : 0)}</td>
-                    <td>{row.points}</td>
-                  </tr>
-                ))}
+                {cup.standings.drivers.map((row) => {
+                  const driver = person(view, row.id);
+                  return (
+                    <tr key={row.id}>
+                      <td>
+                        <Link className={styles.statisticsIdentity} to={`/pilotos/${row.id}`}>
+                          <DriverImage
+                            driver={driver}
+                            variant="minimap"
+                            alt=""
+                            fallbackToOtherVariants={false}
+                          />
+                          {driver.name}
+                        </Link>
+                      </td>
+                      <td>{cup.stats.driverWins[row.id] ?? (cup.archive ? '—' : 0)}</td>
+                      <td>{cup.stats.driverRacePodiums[row.id] ?? (cup.archive ? '—' : 0)}</td>
+                      <td>{row.points}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         </Section>
         <Section title="Constructores">
           <div className={styles.scroll}>
-            <table className={styles.table}>
+            <table className={`${styles.table} ${styles.statisticsTable}`}>
               <thead>
                 <tr>
                   <th>Escudería</th>
@@ -69,16 +90,25 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
                 </tr>
               </thead>
               <tbody>
-                {cup.standings.teams.map((row) => (
-                  <tr key={row.id}>
-                    <td>
-                      <Link to={`/escuderias/${row.id}`}>{team(view, row.id)?.name}</Link>
-                    </td>
-                    <td>{cup.stats.teamWins[row.id] ?? (cup.archive ? '—' : 0)}</td>
-                    <td>{cup.stats.doubles[row.id] ?? (cup.archive ? '—' : 0)}</td>
-                    <td>{row.points}</td>
-                  </tr>
-                ))}
+                {cup.standings.teams.map((row) => {
+                  const constructor = team(view, row.id);
+                  const name = constructor?.name ?? 'Escudería';
+                  return (
+                    <tr key={row.id}>
+                      <td>
+                        <Link className={styles.statisticsIdentity} to={`/escuderias/${row.id}`}>
+                          <span aria-hidden="true">
+                            <AssetMark kind="team" src={constructor?.logoPath} label={name} />
+                          </span>
+                          {name}
+                        </Link>
+                      </td>
+                      <td>{cup.stats.teamWins[row.id] ?? (cup.archive ? '—' : 0)}</td>
+                      <td>{cup.stats.doubles[row.id] ?? (cup.archive ? '—' : 0)}</td>
+                      <td>{row.points}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -110,9 +140,13 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
             </select>
           </label>
         </div>
-        <Suspense fallback={<p className={styles.muted}>Cargando gráfico…</p>}>
-          <EvolutionChart data={evolution} />
-        </Suspense>
+        {evolution.length ? (
+          <Suspense fallback={<p className={styles.muted}>Cargando gráfico…</p>}>
+            <EvolutionChart data={evolution} />
+          </Suspense>
+        ) : (
+          <p className={styles.panel}>Aún no hay resultados para graficar.</p>
+        )}
       </Section>
       {view.awards.some(({ cupId }) => cupId === cup.id) && (
         <Section title="Galardones en esta Copa">

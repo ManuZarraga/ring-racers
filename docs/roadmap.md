@@ -23,3 +23,13 @@
 ## Campeonato funcional
 
 El catálogo y los perfiles, la creación de Copas, la carga de resultados y la consulta de Historia y Palmarés están conectados a SQLite. La base principal tiene ocho Copas de archivo y ofrece crear la Copa 9 desde Administración. Las pruebas de la Copa 9 usan una base temporal. [Reporte de importación](import-report.md).
+
+## Administración y seguimiento
+
+La aplicación incorpora la eliminación segura de Copas propias, la selección de siete escuderías con sus alineaciones vigentes, variaciones de standings y el seguimiento deportivo de una Copa activa. El Reglamento está disponible en el portal. [Pruebas y capturas](validation/README.md).
+
+La automatización de rotación ordinaria, reserva, sorteos y dinastía queda para un requerimiento específico. Los empates siguen compartiendo posición a la espera de un criterio deportivo oficial.
+
+## Calendario automático
+
+El calendario queda definido desde Ring Racers 2.4, con 30 Cups, 149 circuitos Race y sus headers locales. Administración configura las cinco Cups y el backend guarda sus carreras. Las Copas pendientes anteriores con calendario vacío se completan con respaldo previo y conservan sus inscripciones. [Catálogo](game-cup-catalog.md) · [Pruebas y capturas](validation/calendar.md).

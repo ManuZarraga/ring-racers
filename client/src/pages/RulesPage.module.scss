@@ -1,0 +1,44 @@
+.articles {
+  display: grid;
+  gap: 1rem;
+  max-width: 55rem;
+}
+
+.copy {
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.92rem;
+
+  > :first-child {
+    margin-top: 0;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.points {
+  width: min(100%, 23rem);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 0.36rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  tr > :last-child {
+    text-align: right;
+  }
+  thead {
+    color: var(--accent);
+  }
+  tbody th {
+    font-weight: 500;
+  }
+  td {
+    color: var(--text);
+  }
+}

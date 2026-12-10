@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   CalendarDays,
   Flag,
   House,
@@ -19,5 +20,6 @@ export const navigation = [
   { path: '/historia', title: 'Historia', icon: Landmark },
   { path: '/copas', title: 'Copas', icon: CalendarDays },
   { path: '/circuitos', title: 'Circuitos', icon: Route },
+  { path: '/reglamento', title: 'Reglamento', icon: BookOpen },
   { path: '/administracion', title: 'Administración', icon: Settings2 },
 ];

@@ -94,17 +94,19 @@ export function RaceEditor({
   race,
   cup,
   view,
+  onFirstSave,
 }: {
   race: RaceView;
   cup: CupView;
   view: CompetitionView;
+  onFirstSave: () => void;
 }) {
   const [order, setOrder] = useState(
     race.results.length
       ? race.results.map(({ driverId }) => driverId)
       : cup.entries.map(({ driverId }) => driverId),
   );
-  const command = useCompetitionCommand();
+  const command = useCompetitionCommand(race.results.length ? undefined : onFirstSave);
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),

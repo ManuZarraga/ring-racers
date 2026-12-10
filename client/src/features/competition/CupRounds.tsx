@@ -1,9 +1,11 @@
 import type { CompetitionView, CupView } from '@ring-racers/shared';
 import { Link } from 'react-router';
 import { DriverImage } from '../../components/DriverImage';
+import { GameCupHeader } from '../../components/GameCupHeader';
 import { Section } from '../../components/Section';
 import { person, track } from './labels';
 import { RaceResults } from './RaceResults';
+import { standingComparison } from './standing-cuts';
 import { StandingsTables } from './StandingsTables';
 import styles from './Competition.module.scss';
 
@@ -17,18 +19,23 @@ export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }
         </p>
       )}
       {cup.rounds.map((round) => {
-        const image = view.gameCups.find(({ id }) => id === round.gameCupId)?.imagePath;
+        const gameCup = view.gameCups.find(({ id }) => id === round.gameCupId);
         const cut = cup.cuts.find((entry) => entry.round === round.number && entry.race === null);
         return (
           <Section
             key={round.number}
             title={`Ronda ${round.number} · ${round.name}`}
             action={
-              <span className={styles.badge}>{round.completed ? 'Completada' : 'Pendiente'}</span>
+              <span className={styles.badge}>
+                {round.completed ? 'Completada' : cut ? 'Parcial' : 'Pendiente'}
+              </span>
             }
           >
             <div className={`${styles.panel} ${styles.stack}`}>
-              {image && <img className={styles.trackImage} src={image} alt="" />}
+              {gameCup && <GameCupHeader gameCup={gameCup} />}
+              {gameCup?.imagePath && (
+                <img className={styles.trackImage} src={gameCup.imagePath} alt="" />
+              )}
               {round.winners.length > 0 && (
                 <div>
                   <h3>Ganadores P1</h3>
@@ -91,8 +98,12 @@ export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }
               )}
               {cut && (
                 <details>
-                  <summary>Clasificación acumulada</summary>
-                  <StandingsTables view={view} standings={cut} />
+                  <summary>Clasificación acumulada{cut.partial ? ' (parcial)' : ''}</summary>
+                  <StandingsTables
+                    view={view}
+                    standings={cut}
+                    comparison={standingComparison(cup, cut)}
+                  />
                 </details>
               )}
             </div>

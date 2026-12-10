@@ -3,6 +3,9 @@ import type { Driver } from './index.js';
 
 export const cupStatus = z.enum(['PENDING', 'IN_PROGRESS', 'FINISHED']);
 export const roundsPerCup = 5;
+export const teamsPerCup = 7;
+export const driversPerTeam = 2;
+export const driversPerCup = teamsPerCup * driversPerTeam;
 export const catalogKind = z.enum(['drivers', 'teams', 'game-cups', 'tracks']);
 const id = z.string().min(1);
 const name = z.string().trim().min(1).max(100);
@@ -21,18 +24,27 @@ export const catalogInput = z.object({
   active: z.boolean().optional(),
   isEmblematic: z.boolean().optional(),
 });
-export const cupInput = z.object({
+export const calendarInput = z.object({
+  rounds: z.array(z.strictObject({ gameCupId: id })).length(roundsPerCup),
+});
+export const cupInput = calendarInput.extend({
   name,
-  teams: z.array(z.object({ teamId: id, driverIds: z.array(id).min(1) })).min(1),
-  rounds: z.array(z.object({ gameCupId: id, trackIds: z.array(id) })).length(roundsPerCup),
+  teams: z
+    .array(z.object({ teamId: id, driverIds: z.array(id).length(driversPerTeam) }))
+    .length(teamsPerCup),
 });
 export const resultInput = z.object({ driverIds: z.array(id).min(1) });
 export const finishInput = z.object({ confirmTies: z.boolean() });
+export const deleteCupInput = z.object({
+  name: z.string().min(1).max(100),
+  confirmFinished: z.boolean().optional(),
+});
 
 export type CupInput = z.infer<typeof cupInput>;
 export type CatalogInput = z.infer<typeof catalogInput>;
 export type CatalogKind = z.infer<typeof catalogKind>;
 export type CupStatus = z.infer<typeof cupStatus>;
+export type DeleteCupInput = z.infer<typeof deleteCupInput>;
 
 export type CatalogDriver = Driver & { active: boolean; teamId: string | null };
 export type CatalogTeam = { id: string; name: string; logoPath: string | null; active: boolean };
@@ -40,13 +52,21 @@ export type CatalogTrack = {
   id: string;
   name: string;
   imagePath: string | null;
+  mapId: string | null;
   isEmblematic: boolean;
 };
-export type GameCup = { id: string; name: string; imagePath: string | null };
+export type GameCup = {
+  id: string;
+  name: string;
+  imagePath: string | null;
+  headerPath: string | null;
+  trackIds: string[];
+};
+export type CalendarState = 'READY' | 'OUTDATED' | 'UNAVAILABLE';
 export type Ranked = { id: string; points: number; position: number; tied: boolean };
 export type DriverStanding = Ranked & { teamId: string };
 export type Standings = { drivers: DriverStanding[]; teams: Ranked[] };
-export type StandingCut = Standings & { round: number; race: number | null };
+export type StandingCut = Standings & { round: number; race: number | null; partial?: boolean };
 export type RaceResult = { driverId: string; position: number; points: number };
 export type RaceView = { id: string; number: number; trackId: string; results: RaceResult[] };
 export type Winner = { number: number; driverId: string; teamId: string; trackId: string | null };
@@ -73,6 +93,7 @@ export type CupView = {
   name: string;
   status: CupStatus;
   archive: boolean;
+  calendarState?: CalendarState;
   entries: { driverId: string; teamId: string }[];
   rounds: RoundView[];
   standings: Standings;

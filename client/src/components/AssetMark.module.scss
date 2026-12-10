@@ -2,8 +2,8 @@
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: var(--asset-mark-size, 2.6rem);
+  height: var(--asset-mark-size, 2.6rem);
   color: var(--muted);
   background: var(--surface-hover);
   border: 1px solid var(--border);

@@ -1,0 +1,71 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.125rem), 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem;
+}
+
+.lineup {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.2rem;
+  border: 1px solid var(--border);
+  --asset-mark-size: clamp(2.55rem, 3vw, 3rem);
+  --driver-image-size: 1.4rem;
+}
+
+.drivers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+
+  > a,
+  > a > span {
+    display: grid;
+    place-items: center;
+  }
+
+  > a {
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+  }
+
+  &:has(.tooltip) {
+    z-index: 2;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  translate: -50%;
+  inline-size: max-content;
+  max-inline-size: min(8rem, 30vw);
+  padding: 0.22rem 0.42rem;
+  background: var(--background);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font-size: 0.73rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  padding: 0.65rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}

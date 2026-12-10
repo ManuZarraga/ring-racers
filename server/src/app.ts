@@ -4,12 +4,12 @@ import { assetDirectory } from './config/assets.js';
 import { handleError, notFound } from './middlewares/errors.js';
 import { createApiRouter } from './routes/api.js';
 
-export function createApp(database: PrismaClient) {
+export function createApp(database: PrismaClient, backupDirectory?: string) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json());
   app.use('/assets', express.static(assetDirectory, { index: false }));
-  app.use('/api', createApiRouter(database));
+  app.use('/api', createApiRouter(database, backupDirectory));
   app.use(notFound);
   app.use(handleError);
   return app;

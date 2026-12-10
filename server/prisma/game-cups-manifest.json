@@ -1,0 +1,1123 @@
+{
+  "gameVersion": "2.4",
+  "source": {
+    "url": "https://mail.wiki.srb2.org/wiki/Dr._Robotnik%27s_Ring_Racers/Levels",
+    "revision": 118015,
+    "checkedOn": "2026-12-10"
+  },
+  "nonCalendarHeader": "Lost&Found_Header.png",
+  "cups": [
+    {
+      "key": "ring",
+      "name": "Ring Cup",
+      "header": "RingCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_RobotnikCoaster",
+          "name": "Robotnik Coaster Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_NorthernDistrict",
+          "name": "Northern District Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_PanicCity",
+          "name": "Panic City Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SonicSpeedway",
+          "name": "Sonic Speedway Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_GreenHills",
+          "name": "Green Hills Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "sneaker",
+      "name": "Sneaker Cup",
+      "header": "SneakerCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_EmeraldCoast",
+          "name": "Emerald Coast",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_StormRig",
+          "name": "Storm Rig Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LucidPass",
+          "name": "Lucid Pass Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AutumnRing",
+          "name": "Autumn Ring Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_WitheringChateau",
+          "name": "Withering Chateau Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "spring",
+      "name": "Spring Cup",
+      "header": "SpringCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_PopcornWorkshop",
+          "name": "Popcorn Workshop Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SundaeDrive",
+          "name": "Sundae Drive Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CadillacCascade",
+          "name": "Cadillac Cascade Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_RumbleRidge",
+          "name": "Rumble Ridge Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Opulence",
+          "name": "Opulence Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "barrier",
+      "name": "Barrier Cup",
+      "header": "BarrierCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_AngelIsland",
+          "name": "Angel Island Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_RoastedRuins",
+          "name": "Roasted Ruins Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ObsidianOasis",
+          "name": "Obsidian Oasis Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MirageSaloon",
+          "name": "Mirage Saloon Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_RegalRuin",
+          "name": "Regal Ruin",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "invincible",
+      "name": "Invincible Cup",
+      "header": "InvincibleCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_IsolatedIsland",
+          "name": "Isolated Island Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Gigapolis",
+          "name": "Gigapolis Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DarkvileCastle1",
+          "name": "Darkvile Castle Zone 1",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BronzeLake",
+          "name": "Bronze Lake Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CollisionChaos",
+          "name": "Collision Chaos Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "emerald",
+      "name": "Emerald Cup",
+      "header": "EmeraldCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_EmeraldHill",
+          "name": "Emerald Hill Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AzureCity",
+          "name": "Azure City Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_GustPlanet",
+          "name": "Gust Planet Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MysticCave",
+          "name": "Mystic Cave Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Joypolis",
+          "name": "Joypolis Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "extra",
+      "name": "Extra Cup",
+      "header": "ExtraCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_HillTop",
+          "name": "Hill Top Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MarbleGarden",
+          "name": "Marble Garden Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SilvercloudIsland",
+          "name": "Silvercloud Island Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SubZeroPeak",
+          "name": "Sub-Zero Peak Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LaunchBase",
+          "name": "Launch Base Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "spb",
+      "name": "SPB Cup",
+      "header": "SPBCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_AzureLake",
+          "name": "Azure Lake Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BalloonPark",
+          "name": "Balloon Park Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ChromeGadget",
+          "name": "Chrome Gadget Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DesertPalace",
+          "name": "Desert Palace Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_EndlessMine",
+          "name": "Endless Mine Zone 1",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "rocket",
+      "name": "Rocket Cup",
+      "header": "RocketCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_HardboiledStadium",
+          "name": "Hard-Boiled Stadium Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_HardhatHavoc",
+          "name": "Hardhat Havoc Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_PressGarden",
+          "name": "Press Garden Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_PicoPark",
+          "name": "Pico Park Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CityEscape",
+          "name": "City Escape",
+          "position": 5,
+          "mode": "Race",
+          "existingCatalogKey": "city-scape",
+          "imagePath": "/assets/tracks/RR_CityEscape_PICTURE.png"
+        }
+      ]
+    },
+    {
+      "key": "aqua",
+      "name": "Aqua Cup",
+      "header": "AquaCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_PalmtreePanic",
+          "name": "Palmtree Panic Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DarkvileCastle2",
+          "name": "Darkvile Castle Zone 2",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ScarletGardens",
+          "name": "Scarlet Gardens Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MotobugMotorway",
+          "name": "Motobug Motorway Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_StarLight",
+          "name": "Star Light Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "lightning",
+      "name": "Lightning Cup",
+      "header": "LightningCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_Metropolis",
+          "name": "Metropolis Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_FrozenProduction",
+          "name": "Frozen Production Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AqueductCrystal",
+          "name": "Aqueduct Crystal Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_NovaShore",
+          "name": "Nova Shore Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Hydrocity",
+          "name": "Hydro City Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "flame",
+      "name": "Flame Cup",
+      "header": "FlameCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_TrapTower",
+          "name": "Trap Tower",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DiamondDust",
+          "name": "Diamond Dust Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BlueMountain1",
+          "name": "Blue Mountain Zone 1",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BlueMountain2",
+          "name": "Blue Mountain Zone 2",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SpeedHighway",
+          "name": "Speed Highway",
+          "position": 5,
+          "mode": "Race",
+          "existingCatalogKey": "speed-highway",
+          "imagePath": "/assets/tracks/RR_SpeedHighway_PICTURE.png"
+        }
+      ]
+    },
+    {
+      "key": "super",
+      "name": "Super Cup",
+      "header": "SuperCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_CarnivalNight",
+          "name": "Carnival Night Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_VirtualHighway",
+          "name": "Virtual Highway Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DarkFortress",
+          "name": "Dark Fortress Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SpringYard",
+          "name": "Spring Yard Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Labyrinth",
+          "name": "Labyrinth Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "egg",
+      "name": "Egg Cup",
+      "header": "EggCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_HotShelter",
+          "name": "Hot Shelter",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SkySanctuary",
+          "name": "Sky Sanctuary Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LostColony",
+          "name": "Lost Colony",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DeathEgg",
+          "name": "Death Egg Zone",
+          "position": 4,
+          "mode": "Race",
+          "existingCatalogKey": "death-egg",
+          "imagePath": "/assets/tracks/RR_DeathEgg_PICTURE.png"
+        }
+      ]
+    },
+    {
+      "key": "goggles",
+      "name": "Goggles Cup",
+      "header": "GogglesCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_765Stadium",
+          "name": "765 Stadium Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SkyscraperLeaps",
+          "name": "Skyscraper Leaps Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_GreenTriangle",
+          "name": "Green Triangle Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ZonedCity",
+          "name": "Zoned City",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SunsetHill",
+          "name": "Sunset Hill Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "timer",
+      "name": "Timer Cup",
+      "header": "TimerCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_SavannahCitadel",
+          "name": "Savannah Citadel",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_UmbrellaRushwinds",
+          "name": "Umbrella Rushwinds Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AvantGarden",
+          "name": "Avant Garden Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BigtimeBreakdown",
+          "name": "Bigtime Breakdown Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_VantablackViolet",
+          "name": "Vantablack Violet Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "grow",
+      "name": "Grow Cup",
+      "header": "GrowCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_ChaosTube",
+          "name": "Chaos Chute Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DimensionDisaster",
+          "name": "Dimension Disaster Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AuroraAtoll",
+          "name": "Aurora Atoll Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DaytonaSpeedway",
+          "name": "Daytona Speedway Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_TurquoiseHill",
+          "name": "Turquoise Hill Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "chao",
+      "name": "Chao Cup",
+      "header": "ChaoCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_WeissWaterway",
+          "name": "Weiss Waterway Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_IceParadise",
+          "name": "Ice Paradise Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_SunsplashedGetaway",
+          "name": "Sunsplashed Getaway Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_FaeFalls",
+          "name": "Fae Falls Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AzureAxiom",
+          "name": "Azure Axiom Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "wing",
+      "name": "Wing Cup",
+      "header": "WingCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_HanagumiHall",
+          "name": "Hanagumi Hall Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AerialHighlands",
+          "name": "Aerial Highlands Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CrispyCanyon",
+          "name": "Crispy Canyon Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_TechnologyTundra",
+          "name": "Technology Tundra",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_OperatorsOverspace",
+          "name": "Operator's Overspace",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "mega",
+      "name": "Mega Cup",
+      "header": "MegaCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_MegaGreenHill",
+          "name": "Mega Green Hill Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaBridge",
+          "name": "Mega Bridge Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaLavaReef",
+          "name": "Mega Lava Reef Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaIceCap",
+          "name": "Mega Ice Cap Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaScrapBrain",
+          "name": "Mega Scrap Brain Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "phantom",
+      "name": "Phantom Cup",
+      "header": "PhantomCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_WavecrashDimension",
+          "name": "Wavecrash Dimension 1",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_NightfallDimension",
+          "name": "Nightfall Dimension 2",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_VoiddanceDimension",
+          "name": "Voiddance Dimension 3",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CloudtopDimension",
+          "name": "Cloudtop Dimension 4",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_GravtechDimension",
+          "name": "Gravtech Dimension 5",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "flash",
+      "name": "Flash Cup",
+      "header": "FlashCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_EspressoLane",
+          "name": "Espresso Lane Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MeltyManor",
+          "name": "Melty Manor Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LeafStorm",
+          "name": "Leaf Storm Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LakeMargorite",
+          "name": "Lake Margorite Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_EndlessMine2",
+          "name": "Endless Mine Zone 2",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "swap",
+      "name": "Swap Cup",
+      "header": "SwapCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_CyanBelltower",
+          "name": "Cyan Belltower Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_QuartzQuadrant",
+          "name": "Quartz Quadrant Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AquaTunnel",
+          "name": "Aqua Tunnel",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_WaterPalace",
+          "name": "Water Palace Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_FinalFall",
+          "name": "Final Fall Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "shrink",
+      "name": "Shrink Cup",
+      "header": "ShrinkCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_HauntedShip",
+          "name": "Haunted Ship Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_RobotnikWinter",
+          "name": "Robotnik Winter Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DragonspireSewer1",
+          "name": "Dragonspire Sewer Zone 1",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AbyssGarden",
+          "name": "Abyss Garden Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BlizzardPeaks",
+          "name": "Blizzard Peaks Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "bomb",
+      "name": "Bomb Cup",
+      "header": "BombCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_VermilionVessel",
+          "name": "Vermilion Vessel Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DragonspireSewer2",
+          "name": "Dragonspire Sewer Zone 2",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ChemicalFacility",
+          "name": "Chemical Facility Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CoastalTemple",
+          "name": "Coastal Temple Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MonkeyMall",
+          "name": "Monkey Mall",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "power",
+      "name": "Power Cup",
+      "header": "PowerCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_RampPark",
+          "name": "Ramp Park Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AdventAngel",
+          "name": "Advent Angel Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_Pestilence",
+          "name": "Pestilence Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_CrimsonCore",
+          "name": "Crimson Core Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LasVegas",
+          "name": "Las Vegas",
+          "position": 5,
+          "mode": "Race",
+          "existingCatalogKey": "las-vegas",
+          "imagePath": "/assets/tracks/RR_LasVegas_PICTURE.png"
+        }
+      ]
+    },
+    {
+      "key": "genesis",
+      "name": "Genesis Cup",
+      "header": "GenesisCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_MegaCollisionChaos",
+          "name": "Mega Collision Chaos Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaStarLight",
+          "name": "Mega Star Light Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaSandopolis",
+          "name": "Mega Sandopolis Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaAquaLake",
+          "name": "Mega Aqua Lake Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_MegaFlyingBattery",
+          "name": "Mega Flying Battery Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "skate",
+      "name": "Skate Cup",
+      "header": "SkateCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_SkyBabylon",
+          "name": "Sky Babylon Zone",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_KodachromeVoid",
+          "name": "Kodachrome Void Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LavenderShrine",
+          "name": "Lavender Shrine Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_HotCrater",
+          "name": "Hot Crater Zone",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ThunderPiston",
+          "name": "Thunder Piston Zone",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "recycle-a",
+      "name": "Recycle Cup A",
+      "header": "RecycleACup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_SRB2FrozenNight",
+          "name": "SRB2 Frozen Night",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BarrenBadlands",
+          "name": "Barren Badlands Zone",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_ShuffleSquare",
+          "name": "Shuffle Square Zone",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BlueMountainClassic",
+          "name": "Blue Mountain Classic",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_AngelArrowClassic",
+          "name": "Angel Arrow Classic",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    },
+    {
+      "key": "recycle-b",
+      "name": "Recycle Cup B",
+      "header": "RecycleBCup_Header.png",
+      "tracks": [
+        {
+          "mapId": "RR_CadillacCanyonClassic",
+          "name": "Cadillac Canyon Classic",
+          "position": 1,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_DiamondDustClassic",
+          "name": "Diamond Dust Classic",
+          "position": 2,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_BlizzardPeaksClassic",
+          "name": "Blizzard Peaks Classic",
+          "position": 3,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LaunchBaseClassic",
+          "name": "Launch Base Classic",
+          "position": 4,
+          "mode": "Race"
+        },
+        {
+          "mapId": "RR_LavenderShrineClassic",
+          "name": "Lavender Shrine Classic",
+          "position": 5,
+          "mode": "Race"
+        }
+      ]
+    }
+  ]
+}

@@ -15,11 +15,18 @@ type DriverImageProps = {
   driver: Pick<Driver, 'name'> & Partial<Pick<Driver, ImagePathField>>;
   variant: keyof typeof sourcesByVariant;
   alt?: string;
+  fallbackToOtherVariants?: boolean;
 };
 
-export function DriverImage({ driver, variant, alt = driver.name }: DriverImageProps) {
+export function DriverImage({
+  driver,
+  variant,
+  alt = driver.name,
+  fallbackToOtherVariants = true,
+}: DriverImageProps) {
   const [failedSources, setFailedSources] = useState<string[]>([]);
-  const source = sourcesByVariant[variant]
+  const fields = sourcesByVariant[variant];
+  const source = (fallbackToOtherVariants ? fields : [fields[0]])
     .map((field) => driver[field])
     .find((path) => path && !failedSources.includes(path));
 

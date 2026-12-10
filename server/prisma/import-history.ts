@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import type { PrismaClient } from '../src/generated/prisma/client.js';
 import { officialTeams, rotation } from '../src/services/competition/catalog.js';
 import { readDriverAssetCatalog } from '../src/services/driver-asset-catalog.js';
 import { emblematicTracks } from '../src/services/seed-foundation.js';
+import { backUpSqlite } from '../src/services/sqlite-backup.js';
 import { readHistoryManifest, summarizeImport } from './history-manifest.js';
 import type { HistoryManifest } from './history-manifest.js';
 
@@ -164,12 +164,7 @@ async function run() {
 
   const { database } = await import('../src/config/database.js');
   try {
-    const folder = new URL('../../backups/', import.meta.url);
-    await mkdir(folder, { recursive: true });
-    const file = fileURLToPath(
-      new URL(`before-history-${new Date().toISOString().replace(/[:.]/g, '-')}.db`, folder),
-    );
-    await database.$executeRaw`VACUUM INTO ${file}`;
+    const file = await backUpSqlite(database, 'before-history');
     console.log(`Copia SQLite: ${file}`);
     console.log(await importHistorical(database, manifest));
   } finally {

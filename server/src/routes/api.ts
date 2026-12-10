@@ -10,7 +10,7 @@ import { findActiveCup, listEmblematicTracks } from '../repositories/championshi
 import { listDrivers } from '../repositories/drivers.js';
 import { createCompetitionRouter } from './competition.js';
 
-export function createApiRouter(database: PrismaClient) {
+export function createApiRouter(database: PrismaClient, backupDirectory?: string) {
   const router = Router();
 
   router.get('/health', async (_request, response) => {
@@ -32,5 +32,5 @@ export function createApiRouter(database: PrismaClient) {
     response.json(driversSchema.parse(await listDrivers(database)));
   });
 
-  return router.use(createCompetitionRouter(database));
+  return router.use(createCompetitionRouter(database, backupDirectory));
 }

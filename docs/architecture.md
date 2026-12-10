@@ -18,6 +18,8 @@ El cliente usa una ruta relativa `/api`. Vite redirige `/api` y `/assets` a Expr
 
 El router de competición expone `POST /api/cups` y `PUT /api/cups/:id` para configurar Copas pendientes, `POST /api/cups/:id/start` y `POST /api/cups/:id/finish` para cambiar de estado, y `PUT` y `DELETE /api/races/:id/results` para guardar o retirar el orden de llegada. Administración usa `POST /api/catalog/:kind` y `PUT /api/catalog/lineup/:id`.
 
+`DELETE /api/cups/:id` recibe el nombre exacto en `name` y exige `confirmFinished: true` para una Copa finalizada. Devuelve el ID eliminado. El servidor rechaza las Copas de `OFFICIAL_ARCHIVE` con HTTP 403, crea un respaldo SQLite con `VACUUM INTO` y elimina la edición con sus dependencias en una transacción. Si el respaldo falla, la base conserva la Copa. Las mutaciones invalidan las consultas de competición, dashboard, pilotos y circuitos.
+
 ## Entidades e integridad
 
 | Entidades                                                                    | Relaciones                                                                                                                                                                                   |
@@ -35,6 +37,26 @@ Los campos `recordedName` admiten la denominación histórica del participante e
 En `RESULTS`, el backend calcula las clasificaciones al leer resultados y deriva las victorias emblemáticas y los dobletes. En `OFFICIAL_ARCHIVE`, los puntos por ronda permiten reconstruir los cortes. Los resultados finales usan los standings oficiales. `HistoricalRaceWinner` conserva ganadores parciales con procedencia y circuito opcional. `HistoricalTeamDoubleFinish` conserva recuentos por Copa.
 
 `TeamLineup` vincula el catálogo actual y `CupEntry` conserva la participación histórica. `GameCup` guarda el orden de la rotación y `Round` conserva el nombre que tenía cada Cup al programarla. El índice parcial de SQLite admite una Copa en curso. Las posiciones empatadas comparten rango.
+
+La validación de Copas nuevas exige siete escuderías activas y catorce pilotos activos de sus alineaciones actuales. El servidor verifica estas condiciones al guardar y al iniciar. El número deportivo se obtiene con `MAX(number) + 1` y determina el bloque de Cups sugerido. El ID interno es independiente.
+
+## Catálogo y calendario
+
+`GameCupTrack` relaciona las Cups del juego y sus circuitos con posición única dentro de cada Cup. `Track.mapId` conserva la identidad del juego. `GameCup.catalogKey` identifica la entrada del manifiesto y `headerPath` conserva el PNG original como recurso separado de `imagePath`.
+
+`POST /api/cups` y `PUT /api/cups/:id` reciben cinco objetos `{ gameCupId }`. El servidor valida el catálogo y materializa los `Round` y `Race` efectivos en la misma transacción que guarda la Copa. Las rondas cuyo calendario sigue igual conservan sus carreras. La fecha de inicio y los resultados quedan asociados al calendario materializado.
+
+`GET /api/competition` devuelve la lista ordenada de `trackIds` por Cup y el estado de calendario de cada Copa pendiente. El seed completa únicamente las pendientes con cinco Cups válidas y sin carreras. `POST /api/cups/:id/regenerate-calendar` recibe cinco Cups y reemplaza el calendario de una pendiente previa confirmación, con respaldo SQLite y sin reescribir sus inscripciones.
+
+`CupCalendar` muestra la configuración en cinco tarjetas, con un selector visual y un listado informativo. `GameCupHeader` se comparte con el selector, el progreso, la pestaña Rondas y el anexo histórico. [Catálogo de Cups y circuitos](game-cup-catalog.md).
+
+## Seguimiento de la competición
+
+`GET /api/competition` presenta cortes de carrera en orden de calendario y cortes de ronda cuando hay datos. Un corte de ronda lleva `partial` si falta alguna carrera de esa ronda o de una anterior. Las clasificaciones finales del archivo conservan sus puntuaciones oficiales.
+
+`standingComparison` busca la referencia anterior por tipo de corte. `PositionChangeIndicator` muestra la diferencia de posiciones por ID para pilotos y escuderías. `DriverStandings` y `TeamStandings` comparten esa lógica en tablas completas y compactas. `ActiveCupDashboard` compone Inicio y Resumen de la Copa activa con el calendario, el progreso y los ganadores de la API. Las tablas se apilan en pantallas estrechas.
+
+`TeamSelectionCard` reutiliza los logos y los minimapas para mostrar las alineaciones. `DeleteCupDialog` concentra las confirmaciones y los recuentos de la edición. `RulesPage` compila [el Reglamento](reglamento.md) como contenido local de la aplicación.
 
 ## Gráficos de pilotos
 

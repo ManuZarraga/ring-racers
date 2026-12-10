@@ -108,6 +108,18 @@
   }
 }
 
+.statisticsTable tbody td {
+  padding-block: 0.27rem;
+}
+
+.statisticsIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  --driver-image-size: 1.375rem;
+  --asset-mark-size: 1.5rem;
+}
+
 .people,
 .medals {
   margin: 0;
@@ -157,6 +169,28 @@
   border: 1px solid var(--border);
   font-size: 0.82rem;
 }
+
+.cupRoundHeaders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.62rem;
+  list-style: none;
+  color: var(--muted);
+
+  li {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-width: 0;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.75rem;
+  }
+}
 .trackImage {
   width: min(100%, 320px);
   aspect-ratio: 8 / 5;
@@ -194,6 +228,12 @@
     opacity: 0.55;
     cursor: default;
   }
+}
+
+.cupTab[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
 }
 
 .field {

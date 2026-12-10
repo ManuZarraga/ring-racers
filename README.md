@@ -45,14 +45,19 @@ Para abrir un respaldo, detené los procesos, copiá el archivo a un nombre de t
 
 ## Operar el campeonato
 
-- En **Copas**, abrí una edición para consultar su resumen, standings por ronda o carrera registrada, ganadores y estadísticas.
-- En **Administración**, elegí **Crear Copa 9**, confirmá los participantes, revisá las cinco Cups sugeridas y configurá las carreras. Guardá la Copa como pendiente e iniciá la competición cuando su calendario esté completo.
-- En la Copa en curso, ordená los pilotos por llegada con arrastre, teclado o botones. Los puntos, clasificaciones y estadísticas se calculan al guardar. Podés corregir o retirar un resultado mientras la Copa esté en curso.
+- En **Copas**, abrí una edición para consultar su resumen, standings por ronda o carrera registrada, variaciones, ganadores y estadísticas. Los empates comparten posición.
+- En **Administración**, elegí **Crear Copa 9**, seleccioná siete escuderías con dos pilotos activos cada una y confirmá las cinco Cups del calendario. Podés cambiarlas desde sus headers. Al guardar, el servidor incorpora automáticamente sus carreras en el orden del juego. La Copa 9 con Lightning, Flame, Super, Egg y Goggles queda lista para iniciar con 24 carreras. Si cambian las alineaciones antes de iniciar, revisá y guardá las inscripciones.
+- Al preparar SQLite, el seed completa las Copas pendientes con cinco Cups válidas y calendario vacío. Si una Copa pendiente conserva carreras incompatibles, su administración ofrece **Regenerar calendario**. Ambas reparaciones guardan un respaldo local. [Catálogo de Cups y circuitos](docs/game-cup-catalog.md).
+- Desde **Inicio** y **Copa en curso** podés seguir el progreso y abrir la carga de resultados. Ordená los pilotos por llegada con arrastre, teclado o botones. Los puntos, clasificaciones y estadísticas se calculan al guardar. Podés corregir o retirar un resultado mientras la Copa esté en curso.
 - Cuando todas las carreras estén completas, revisá los standings y confirmá el cierre. Si hay empate en el podio, confirmá que se conserve. Las posiciones empatadas siguen visibles en Historia.
+- Para eliminar una Copa creada en el portal, abrí su administración y escribí el nombre exacto en **Eliminar Copa**. Si está finalizada, confirmá también la pérdida de sus datos históricos. El servidor guarda un respaldo en `backups/` antes de borrar. Las ocho Copas oficiales están protegidas. El número de la próxima Copa se calcula a partir de la mayor edición que siga registrada.
+- En **Reglamento**, consultá la puntuación, la estructura de las Copas y las reglas deportivas de rotación y reserva que se gestionan manualmente. [Reglamento vigente](docs/reglamento.md).
 
 - [Descripción del proyecto](docs/project-overview.md)
 - [Arquitectura y modelo](docs/architecture.md)
 - [Auditoría del Excel](docs/excel-analysis.md)
 - [Hoja de ruta](docs/roadmap.md)
 - [Decisiones](docs/decisions.md)
+- [Validación del panel y Administración](docs/validation/README.md)
+- [Validación del calendario automático](docs/validation/calendar.md)
 - [Contexto para futuras sesiones](AGENTS.md)

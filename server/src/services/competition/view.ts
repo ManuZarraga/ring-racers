@@ -2,10 +2,11 @@ import type { CompetitionView } from '@ring-racers/shared';
 import { roundsPerCup } from '@ring-racers/shared';
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import { rotation } from './catalog.js';
+import { calendarState, gameCupTracks, toGameCup } from './cup-calendar.js';
 import { buildCupView, cupViewInclude } from './cup-view.js';
 
 export async function getCompetition(database: PrismaClient): Promise<CompetitionView> {
-  const [driverRows, teams, tracks, gameCups, cupRows, recordedAwards] =
+  const [driverRows, teams, tracks, gameCupRows, cupRows, recordedAwards] =
     await database.$transaction([
       database.driver.findMany({ orderBy: { name: 'asc' }, include: { lineup: true } }),
       database.team.findMany({
@@ -14,9 +15,9 @@ export async function getCompetition(database: PrismaClient): Promise<Competitio
       }),
       database.track.findMany({
         orderBy: { name: 'asc' },
-        select: { id: true, name: true, imagePath: true, isEmblematic: true },
+        select: { id: true, name: true, imagePath: true, mapId: true, isEmblematic: true },
       }),
-      database.gameCup.findMany({ orderBy: { name: 'asc' } }),
+      database.gameCup.findMany({ orderBy: { name: 'asc' }, include: gameCupTracks }),
       database.cup.findMany({ orderBy: { number: 'desc' }, include: cupViewInclude }),
       database.historicalAward.findMany({ include: { awardType: { include: { track: true } } } }),
     ]);
@@ -34,13 +35,17 @@ export async function getCompetition(database: PrismaClient): Promise<Competitio
   );
   const driverNames = new Map(drivers.map(({ id, name }) => [id, name]));
   const teamNames = new Map(teams.map(({ id, name }) => [id, name]));
-  const cups = cupRows.map((row) =>
-    buildCupView(
+  const gameCups = gameCupRows.map(toGameCup);
+  const cups = cupRows.map((row) => {
+    const view = buildCupView(
       row,
       (id) => driverNames.get(id) ?? id,
       (id) => teamNames.get(id) ?? id,
-    ),
-  );
+    );
+    if (view.status === 'PENDING' && !view.archive)
+      view.calendarState = calendarState(view.rounds, gameCups);
+    return view;
+  });
   const emblematic = new Set(tracks.filter((track) => track.isEmblematic).map((track) => track.id));
   const awards: CompetitionView['awards'] = recordedAwards.flatMap(
     ({ id, driverId, awardType, cupId }) =>

@@ -17,7 +17,7 @@ export const competitionQuery = queryOptions({
 
 type Command = { path: string; method: 'POST' | 'PUT' | 'DELETE'; body?: unknown };
 
-export function useCompetitionCommand() {
+export function useCompetitionCommand(onSaved?: () => void) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ path, method, body }: Command) =>
@@ -26,11 +26,13 @@ export function useCompetitionCommand() {
         headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body),
       }),
-    onSuccess: () =>
-      Promise.all(
+    onSuccess: () => {
+      onSaved?.();
+      return Promise.all(
         ['competition', 'dashboard', 'drivers', 'tracks'].map((key) =>
           client.invalidateQueries({ queryKey: [key] }),
         ),
-      ),
+      );
+    },
   });
 }

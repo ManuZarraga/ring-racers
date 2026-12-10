@@ -4,15 +4,48 @@ import { ActionLink } from '../../components/ActionLink';
 import { AssetMark } from '../../components/AssetMark';
 import { DriverImage } from '../../components/DriverImage';
 import { EmptyState } from '../../components/EmptyState';
+import { GameCupHeader } from '../../components/GameCupHeader';
 import { Section } from '../../components/Section';
 import { SectionPage } from '../../pages/SectionPage';
+import { ActiveCupDashboard, currentRound } from './ActiveCupDashboard';
 import { CompetitionData } from './CompetitionData';
+import { CupParticipants } from './CupParticipants';
 import { CupRounds } from './CupRounds';
 import { CupStatistics } from './CupStatistics';
 import { person, statusText, team } from './labels';
 import { Podiums } from './Podiums';
+import { standingComparison, standingCutKey } from './standing-cuts';
 import { StandingsTables } from './StandingsTables';
 import styles from './Competition.module.scss';
+
+function CupRoundHeaders({
+  cup,
+  view,
+  showStatus = false,
+}: {
+  cup: CupView;
+  view: CompetitionView;
+  showStatus?: boolean;
+}) {
+  return (
+    <ol className={styles.cupRoundHeaders} aria-label="Cups de esta edición">
+      {cup.rounds.map((round) => {
+        const gameCup = view.gameCups.find(({ id }) => id === round.gameCupId);
+        return (
+          <li key={round.number}>
+            <small>Ronda {round.number}</small>
+            {gameCup ? (
+              <GameCupHeader gameCup={gameCup} variant="compact" />
+            ) : (
+              <span>{round.name}</span>
+            )}
+            {showStatus && <small>{round.completed ? 'Completada' : 'Pendiente'}</small>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export function CupsPage() {
   return (
@@ -74,11 +107,7 @@ export function CupsPage() {
                         )}
                       </ul>
                     )}
-                    <ol className={`${styles.list} ${styles.muted}`}>
-                      {cup.rounds.map((round) => (
-                        <li key={round.number}>{round.name}</li>
-                      ))}
-                    </ol>
+                    <CupRoundHeaders cup={cup} view={view} />
                     <div>
                       <ActionLink to={`/copas/${cup.number}`}>Ver Copa</ActionLink>
                     </div>
@@ -102,19 +131,19 @@ const tabs = {
 
 function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
   const [params, setParams] = useSearchParams();
-  const activeTab = params.get('tab') ?? 'summary';
-  const cutIndex = Number(params.get('cut') ?? '-1');
-  const cut = cutIndex >= 0 ? cup.cuts[cutIndex] : undefined;
-  const raceCuts = cup.cuts.filter((row) => row.race !== null);
-  const before = cut?.race
-    ? cup.cuts
-        .slice(0, cutIndex)
-        .filter((row) => row.race !== null)
-        .at(-1)
-    : raceCuts.at(-2);
+  const requestedTab = params.get('tab') ?? 'summary';
+  const activeTab = Object.hasOwn(tabs, requestedTab) ? requestedTab : 'summary';
+  const requestedCut = params.get('cut');
+  const cut =
+    cup.cuts.find((row) => standingCutKey(row) === requestedCut) ??
+    (requestedCut && /^\d+$/.test(requestedCut) ? cup.cuts[Number(requestedCut)] : undefined);
+  const round = currentRound(cup);
+  const live = cup.status === 'IN_PROGRESS';
+  const title =
+    live && cup.name !== `Copa ${cup.number}` ? `Copa ${cup.number} · ${cup.name}` : cup.name;
 
   return (
-    <SectionPage title={cup.name}>
+    <SectionPage title={title}>
       <div className={styles.stack}>
         <div className={styles.bar}>
           <div className={styles.actions} aria-label="Secciones de la Copa">
@@ -122,7 +151,7 @@ function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
               <button
                 key={id}
                 type="button"
-                className={styles.button}
+                className={`${styles.button} ${styles.cupTab}`}
                 aria-pressed={activeTab === id}
                 onClick={() => setParams({ tab: id })}
               >
@@ -134,7 +163,12 @@ function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
             <span className={styles.badge} data-status={cup.status}>
               {statusText[cup.status]}
             </span>
-            {cup.status !== 'FINISHED' && (
+            {live && (
+              <span className={styles.muted}>
+                {round ? `Ronda ${round.number} · ${round.name}` : 'Calendario completado'}
+              </span>
+            )}
+            {!cup.archive && (
               <ActionLink to={`/administracion/${cup.number}`}>Gestionar Copa</ActionLink>
             )}
           </div>
@@ -144,16 +178,17 @@ function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
             <label className={styles.field}>
               Corte de la clasificación
               <select
-                value={cutIndex}
+                value={cut ? standingCutKey(cut) : 'current'}
                 onChange={(event) => setParams({ tab: 'standings', cut: event.target.value })}
               >
-                <option value="-1">
+                <option value="current">
                   {cup.status === 'FINISHED' ? 'Clasificación final' : 'Clasificación actual'}
                 </option>
-                {cup.cuts.map((row, index) => (
-                  <option key={`${row.round}:${row.race}`} value={index}>
+                {cup.cuts.map((row) => (
+                  <option key={standingCutKey(row)} value={standingCutKey(row)}>
                     Ronda {row.round}
                     {row.race ? ` · Carrera ${row.race}` : ' · Acumulada'}
+                    {row.partial ? ' (parcial)' : ''}
                   </option>
                 ))}
               </select>
@@ -161,43 +196,23 @@ function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
             <StandingsTables
               view={view}
               standings={cut ?? cup.standings}
-              previous={cup.archive || (cut && cut.race === null) ? undefined : before}
+              comparison={standingComparison(cup, cut)}
             />
           </>
         ) : activeTab === 'rounds' ? (
           <CupRounds cup={cup} view={view} />
         ) : activeTab === 'stats' ? (
           <CupStatistics cup={cup} view={view} />
+        ) : live ? (
+          <ActiveCupDashboard view={view} cup={cup} />
         ) : (
           <>
             {cup.status === 'FINISHED' && <Podiums view={view} cup={cup} />}
             <div className={styles.columns}>
               <Section title="Rondas">
-                <ol className={styles.list}>
-                  {cup.rounds.map((round) => (
-                    <li key={round.number}>
-                      {round.name} · {round.completed ? 'Completada' : 'Pendiente'}
-                    </li>
-                  ))}
-                </ol>
+                <CupRoundHeaders cup={cup} view={view} showStatus />
               </Section>
-              <Section title="Participantes">
-                <ul className={styles.list}>
-                  {cup.standings.teams.map(({ id }) => (
-                    <li key={id}>
-                      <Link to={`/escuderias/${id}`}>{team(view, id)?.name}</Link>
-                      <span className={styles.muted}>
-                        {' '}
-                        ·{' '}
-                        {cup.entries
-                          .filter((entry) => entry.teamId === id)
-                          .map((entry) => person(view, entry.driverId).name)
-                          .join(', ')}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </Section>
+              <CupParticipants cup={cup} view={view} />
             </div>
             <div>
               {cup.archive ? (

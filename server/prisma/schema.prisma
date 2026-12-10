@@ -60,9 +60,24 @@ model TeamLineup {
 model GameCup {
   id            String  @id @default(cuid())
   name          String  @unique
+  catalogKey    String? @unique
   imagePath     String?
+  headerPath    String?
   rotationOrder Int?    @unique
   rounds        Round[]
+  tracks        GameCupTrack[]
+}
+
+model GameCupTrack {
+  gameCupId String
+  trackId   String
+  position  Int
+  gameCup   GameCup @relation(fields: [gameCupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  track     Track   @relation(fields: [trackId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([gameCupId, trackId])
+  @@unique([gameCupId, position])
+  @@index([trackId])
 }
 
 model ScoringSystem {
@@ -150,11 +165,13 @@ model Track {
   id           String     @id @default(cuid())
   name         String     @unique
   catalogKey   String?    @unique
+  mapId        String?    @unique
   imagePath    String?
   isEmblematic Boolean    @default(false)
   awardTypeId  String?    @unique
   awardType    AwardType? @relation(fields: [awardTypeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   races        Race[]
+  gameCups     GameCupTrack[]
   historicalWinners HistoricalRaceWinner[]
 }
 

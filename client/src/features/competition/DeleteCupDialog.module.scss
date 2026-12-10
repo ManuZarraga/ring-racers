@@ -1,0 +1,48 @@
+.actions {
+  padding: 1rem;
+  border: 1px solid #793e3c;
+  background: var(--surface);
+  h2 {
+    margin: 0 0 0.75rem;
+    color: var(--danger);
+    font: 700 1.55rem/1 var(--display-font);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #a65e58;
+  background: #391f20;
+  color: #ffd0cb;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #54292a;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.2rem;
+  border: 1px solid #a65e58;
+  background: var(--surface);
+  color: var(--text);
+
+  &::backdrop {
+    background: #000b;
+  }
+  h2,
+  p {
+    margin: 0;
+  }
+}

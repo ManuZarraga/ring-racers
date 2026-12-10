@@ -1,0 +1,5 @@
+package-lock.json
+server/prisma/migrations/
+server/src/generated/
+assets/
+reference/

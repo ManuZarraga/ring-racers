@@ -1,0 +1,40 @@
+.state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  background: #28271f;
+  color: var(--accent);
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.copy {
+  flex: 1 1 12rem;
+}
+.title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.description {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.79rem;
+}
+.action {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 460px) {
+  .action {
+    margin-inline-start: 0;
+  }
+}

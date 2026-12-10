@@ -1,0 +1,30 @@
+{
+  "name": "@ring-racers/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --import tsx src/index.ts",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "db:generate": "prisma generate",
+    "db:setup": "prisma generate && tsx prisma/prepare-database.ts && prisma migrate deploy && tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@ring-racers/shared": "0.1.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/supertest": "^6.0.0",
+    "prisma": "7.10.1",
+    "supertest": "^7.1.0",
+    "tsx": "^4.20.0",
+    "vitest": "^5.1.2"
+  }
+}

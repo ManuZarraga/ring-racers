@@ -1,0 +1,27 @@
+.section {
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.66rem 1rem;
+  min-height: 3.1rem;
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    flex: 1;
+    margin: 0;
+    font: 700 1.28rem/1 var(--display-font);
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+  }
+}
+
+.icon {
+  display: grid;
+  color: var(--accent);
+}

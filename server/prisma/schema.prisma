@@ -1,0 +1,221 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum CupStatus {
+  PENDING
+  IN_PROGRESS
+  FINISHED
+}
+
+enum StandingsSource {
+  RESULTS
+  OFFICIAL_ARCHIVE
+}
+
+model Driver {
+  id               String            @id @default(cuid())
+  name             String            @unique
+  iconPath         String?
+  color            String?
+  active           Boolean           @default(true)
+  notes            String?
+  entries          CupEntry[]
+  historicalAwards HistoricalAward[]
+}
+
+model Team {
+  id               String            @id @default(cuid())
+  name             String            @unique
+  logoPath         String?
+  primaryColor     String?
+  secondaryColor   String?
+  active           Boolean           @default(true)
+  entries          CupTeam[]
+  historicalAwards HistoricalAward[]
+}
+
+model ScoringSystem {
+  id        String            @id @default(cuid())
+  code      String            @unique
+  name      String
+  positions ScoringPosition[]
+  cups      Cup[]
+}
+
+model ScoringPosition {
+  scoringSystemId String
+  position        Int
+  points          Int
+  scoringSystem   ScoringSystem @relation(fields: [scoringSystemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([scoringSystemId, position])
+}
+
+model Cup {
+  id               String            @id @default(cuid())
+  number           Int               @unique
+  name             String
+  status           CupStatus         @default(PENDING)
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  scoringSystemId  String
+  standingsSource  StandingsSource   @default(RESULTS)
+  scoringSystem    ScoringSystem     @relation(fields: [scoringSystemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  teams            CupTeam[]
+  rounds           Round[]
+  historicalAwards HistoricalAward[]
+
+  @@index([status, number])
+}
+
+model CupTeam {
+  cupId        String
+  teamId       String
+  recordedName String?
+  cup          Cup                    @relation(fields: [cupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  team         Team                   @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  drivers      CupEntry[]
+  standing     HistoricalTeamStanding?
+
+  @@id([cupId, teamId])
+  @@index([teamId])
+}
+
+model CupEntry {
+  cupId        String
+  driverId     String
+  teamId       String
+  recordedName String?
+  cupTeam      CupTeam                   @relation(fields: [cupId, teamId], references: [cupId, teamId], onDelete: Restrict, onUpdate: Restrict)
+  driver       Driver                    @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  results      Result[]
+  standing     HistoricalDriverStanding?
+  roundScores  HistoricalRoundScore[]
+
+  @@id([cupId, driverId])
+  @@unique([cupId, driverId, teamId])
+  @@index([cupId, teamId])
+  @@index([driverId])
+}
+
+model Round {
+  cupId        String
+  number       Int
+  name         String
+  cup          Cup                    @relation(fields: [cupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  races        Race[]
+  roundScores  HistoricalRoundScore[]
+
+  @@id([cupId, number])
+}
+
+model Track {
+  id           String     @id @default(cuid())
+  name         String     @unique
+  imagePath    String?
+  isEmblematic Boolean    @default(false)
+  awardTypeId  String?    @unique
+  awardType    AwardType? @relation(fields: [awardTypeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  races        Race[]
+}
+
+model Race {
+  id           String    @id @default(cuid())
+  cupId        String
+  roundNumber  Int
+  number       Int
+  trackId      String
+  scheduledAt  DateTime?
+  completedAt  DateTime?
+  round        Round     @relation(fields: [cupId, roundNumber], references: [cupId, number], onDelete: Restrict, onUpdate: Restrict)
+  track        Track     @relation(fields: [trackId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  results      Result[]
+
+  @@unique([cupId, roundNumber, number])
+  @@unique([id, cupId])
+  @@index([trackId])
+}
+
+model Result {
+  id       String   @id @default(cuid())
+  raceId   String
+  cupId    String
+  driverId String
+  teamId   String
+  position Int
+  points   Int
+  race     Race     @relation(fields: [raceId, cupId], references: [id, cupId], onDelete: Restrict, onUpdate: Restrict)
+  entry    CupEntry @relation(fields: [cupId, driverId, teamId], references: [cupId, driverId, teamId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([raceId, driverId])
+  @@unique([raceId, position])
+  @@index([cupId, driverId, teamId])
+}
+
+model HistoricalDriverStanding {
+  cupId    String
+  driverId String
+  position Int
+  points   Int
+  source   String
+  entry    CupEntry @relation(fields: [cupId, driverId], references: [cupId, driverId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([cupId, driverId])
+}
+
+model HistoricalTeamStanding {
+  cupId    String
+  teamId   String
+  position Int
+  points   Int
+  source   String
+  entry    CupTeam @relation(fields: [cupId, teamId], references: [cupId, teamId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([cupId, teamId])
+}
+
+model HistoricalRoundScore {
+  cupId       String
+  roundNumber Int
+  driverId    String
+  points      Int
+  source      String
+  round       Round    @relation(fields: [cupId, roundNumber], references: [cupId, number], onDelete: Restrict, onUpdate: Restrict)
+  entry       CupEntry @relation(fields: [cupId, driverId], references: [cupId, driverId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([cupId, roundNumber, driverId])
+  @@index([cupId, driverId])
+}
+
+model AwardType {
+  id               String            @id @default(cuid())
+  name             String            @unique
+  imagePath        String?
+  track            Track?
+  historicalAwards HistoricalAward[]
+}
+
+model HistoricalAward {
+  id          String    @id @default(cuid())
+  awardTypeId String
+  driverId    String?
+  teamId      String?
+  cupId       String?
+  quantity    Int       @default(1)
+  sourceKey   String    @unique
+  awardType   AwardType @relation(fields: [awardTypeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  driver      Driver?   @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  team        Team?     @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  cup         Cup?      @relation(fields: [cupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([driverId])
+  @@index([teamId])
+  @@index([cupId])
+}

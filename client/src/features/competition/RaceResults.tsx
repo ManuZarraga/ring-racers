@@ -28,15 +28,21 @@ export function RaceResults({
           </tr>
         </thead>
         <tbody>
-          {race.results.map((row) => {
+          {race.results.map((row, index) => {
+            const tied =
+              race.results[index - 1]?.position === row.position ||
+              race.results[index + 1]?.position === row.position;
             const driver = person(view, row.driverId);
             const constructor = team(
               view,
               cup.entries.find((entry) => entry.driverId === row.driverId)?.teamId ?? '',
             );
             return (
-              <tr key={row.driverId}>
-                <td>{row.position}</td>
+              <tr key={row.driverId} className={tied ? styles.sharedRacePosition : undefined}>
+                <td title={tied ? 'Posición compartida' : undefined}>
+                  {row.position}
+                  {tied && ' ='}
+                </td>
                 <td>
                   <AssetMark
                     kind="team"
@@ -56,6 +62,9 @@ export function RaceResults({
           })}
         </tbody>
       </table>
+      {Boolean(race.discardedPoints) && (
+        <p className={styles.muted}>Puntos descartados por empate: {race.discardedPoints}.</p>
+      )}
     </div>
   );
 }

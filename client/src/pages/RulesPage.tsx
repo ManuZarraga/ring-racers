@@ -6,6 +6,7 @@ import styles from './RulesPage.module.scss';
 const [, ...articles] = rules.replace(/\r\n/g, '\n').trim().split(/^## /m);
 
 function RuleBlock({ block }: { block: string }) {
+  if (block.startsWith('### ')) return <h3>{block.slice(4)}</h3>;
   if (block.startsWith('|')) {
     const [header = [], , ...rows] = block.split('\n').map((line) =>
       line
@@ -25,10 +26,12 @@ function RuleBlock({ block }: { block: string }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(([position, points]) => (
-            <tr key={position}>
-              <th scope="row">{position}</th>
-              <td>{points}</td>
+          {rows.map(([label, ...values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((value, index) => (
+                <td key={header[index + 1]}>{value}</td>
+              ))}
             </tr>
           ))}
         </tbody>

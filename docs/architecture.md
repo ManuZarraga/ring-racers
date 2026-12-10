@@ -28,7 +28,7 @@ El router de competición expone `POST /api/cups` y `PUT /api/cups/:id` para con
 | `Cup`, `CupTeam`, `CupEntry`                                                 | Una copa inscribe escuderías y vincula cada piloto a una escudería. La misma identidad de piloto puede participar en nuevas copas con equipos distintos.                                     |
 | `ScoringSystem`, `ScoringPosition`                                           | La copa referencia una escala de posiciones configurable por datos. La escala de inicio guarda las diez posiciones con puntos. La ausencia de posición representa cero para el motor futuro. |
 | `Round`, `Race`, `Track`                                                     | Una ronda pertenece a una copa. Cada carrera pertenece a una ronda y tiene circuito. La numeración se acota a su padre.                                                                      |
-| `Result`                                                                     | La clave compuesta vincula carrera y participación de la misma copa y restringe cambios de equipo cuando existen resultados. Se exige un único piloto y una única posición por carrera.      |
+| `Result`                                                                     | La clave compuesta vincula carrera y participación de la misma copa. Cada piloto y cada orden visual `finishOrder` son únicos por carrera. La posición deportiva admite empates.             |
 | `HistoricalDriverStanding`, `HistoricalTeamStanding`, `HistoricalRoundScore` | Clasificaciones oficiales y subtotales de archivo con procedencia. Admiten empates y pueden existir con cobertura parcial o ausente de carreras.                                             |
 | `AwardType`, `HistoricalAward`                                               | Un circuito puede tener un tipo de galardón. El archivo permite atribuir un galardón a un piloto o equipo, con copa opcional y clave de origen única.                                        |
 
@@ -52,9 +52,15 @@ La validación de Copas nuevas exige siete escuderías activas y catorce pilotos
 
 ## Seguimiento de la competición
 
+`PUT /api/races/:id/results` acepta `finishGroups`, un arreglo ordenado de grupos de pilotos consecutivos. Los grupos de un piloto representan puestos individuales. Se conserva la entrada `driverIds` para resultados sin empates. Zod y el servicio validan los catorce pilotos diferentes de la Copa. Sólo el backend persiste `position`, `finishOrder` y `points`. `scoreRace` permite que la previsualización y el guardado usen el mismo `Math.floor` y el mismo cálculo de descartes.
+
+La migración `20261210030000_shared_race_positions` sustituye la unicidad de posición por la de orden visual. Copia cada puesto anterior a `finishOrder` y conserva las demás columnas, claves y puntuaciones enteras. `GET /api/competition` informa si el esquema admite empates. La lectura y las llegadas con puestos únicos siguen disponibles con el esquema anterior.
+
 `GET /api/competition` presenta cortes de carrera en orden de calendario y cortes de ronda cuando hay datos. Un corte de ronda lleva `partial` si falta alguna carrera de esa ronda o de una anterior. Las clasificaciones finales del archivo conservan sus puntuaciones oficiales.
 
 `standingComparison` busca la referencia anterior por tipo de corte. `PositionChangeIndicator` muestra la diferencia de posiciones por ID para pilotos y escuderías. `DriverStandings` y `TeamStandings` comparten esa lógica en tablas completas y compactas. `ActiveCupDashboard` compone Inicio y Resumen de la Copa activa con el calendario, el progreso y los ganadores de la API. Las tablas se apilan en pantallas estrechas.
+
+Las victorias individuales y los galardones se derivan de todos los P1. La victoria de constructores se deduplica por escudería y carrera. Los podios usan la posición deportiva hasta P3. El doblete requiere que ambos pilotos de una escudería ocupen exclusivamente las dos primeras plazas de llegada. [Verificación](validation/race-ties.md).
 
 `TeamSelectionCard` reutiliza los logos y los minimapas para mostrar las alineaciones. `DeleteCupDialog` concentra las confirmaciones y los recuentos de la edición. `RulesPage` compila [el Reglamento](reglamento.md) como contenido local de la aplicación.
 

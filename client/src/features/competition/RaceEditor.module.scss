@@ -1,0 +1,39 @@
+.row[data-tied='true'] {
+  border-inline-start-color: var(--accent);
+  background: color-mix(in srgb, var(--surface), var(--accent) 5%);
+}
+
+.position {
+  min-inline-size: 1.65rem;
+  text-align: end;
+}
+
+.ties {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  min-block-size: 2rem;
+  flex: none;
+
+  > button {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    padding: 0.15rem;
+  }
+}
+
+.summary {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.82rem;
+
+  p {
+    margin: 0;
+  }
+  ul {
+    margin: 0.35rem 0 0;
+  }
+}

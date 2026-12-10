@@ -1,13 +1,18 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { CompetitionView, CupView, Standings } from '@ring-racers/shared';
+import type { CompetitionView, CupView, RaceView, Standings } from '@ring-racers/shared';
+import { scoreRace } from '@ring-racers/shared';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { GameCupHeader } from '../../components/GameCupHeader';
 import { ActiveCupDashboard } from './ActiveCupDashboard';
+import { competitionQuery } from './api';
+import { CupPage } from './CupPages';
 import { CupSetup } from './CupSetup';
 import { CupParticipants } from './CupParticipants';
 import { CupStatistics } from './CupStatistics';
+import { RaceEditor } from './RaceEditor';
+import { RaceResults } from './RaceResults';
 import { standingComparison } from './standing-cuts';
 import { StandingsTables } from './StandingsTables';
 
@@ -341,5 +346,195 @@ describe('Clasificaciones y seguimiento', () => {
       'aria-current',
       'step',
     );
+  });
+});
+
+describe('Ganadores P1 de la ronda', () => {
+  const [first, second, third] = standings.drivers;
+  const namedView = {
+    ...view,
+    drivers: drivers.map((driver) => ({
+      ...driver,
+      name:
+        driver.id === second!.id ? 'Pulseman' : driver.id === third!.id ? 'Vectorman' : driver.name,
+    })),
+  };
+
+  function racingRound(number: number, winners: (string | null)[] = []) {
+    const saved = cup.rounds[number - 1]!;
+    const races = gameCups[number - 1]!.trackIds.map((trackId, index) => {
+      const driverId = winners[index];
+      return {
+        id: trackId,
+        trackId,
+        number: index + 1,
+        results: driverId ? [{ driverId, position: 1, points: 25, finishOrder: index + 1 }] : [],
+      };
+    });
+    return { ...saved, races, completed: races.every(({ results }) => results.length > 0) };
+  }
+
+  function winnerPanel(number: number) {
+    return within(
+      screen.getByRole('region', { name: `Ganadores P1 · Ronda ${number} · Cup ${number}` }),
+    );
+  }
+
+  it('muestra el calendario de la ronda en curso y actualiza las tarjetas al guardar, corregir o retirar una llegada', () => {
+    const renderCup = (rounds: CupView['rounds']) => (
+      <MemoryRouter>
+        <ActiveCupDashboard cup={{ ...cup, rounds }} view={namedView} />
+      </MemoryRouter>
+    );
+    const completeFirst = racingRound(1, Array<string>(5).fill(first!.id));
+    const { rerender } = render(renderCup([racingRound(1), racingRound(2)]));
+    expect(winnerPanel(1).getAllByText('Pendiente')).toHaveLength(5);
+    rerender(renderCup([racingRound(1, [first!.id]), racingRound(2)]));
+    expect(winnerPanel(1).getAllByText('Pendiente')).toHaveLength(4);
+    expect(winnerPanel(1).getByText('P1')).toBeInTheDocument();
+    rerender(renderCup([completeFirst, racingRound(2, [second!.id, third!.id])]));
+    expect(screen.getByText('Ronda 2').closest('li')).toHaveAttribute('aria-current', 'step');
+    expect(winnerPanel(2).getAllByRole('listitem')).toHaveLength(5);
+    expect(winnerPanel(2).getAllByText('Pendiente')).toHaveLength(3);
+    expect(winnerPanel(2).getByRole('link', { name: 'Pulseman' })).toHaveAttribute(
+      'title',
+      'Pulseman',
+    );
+    expect(winnerPanel(2).getByRole('link', { name: 'Vectorman' })).toHaveAttribute(
+      'title',
+      'Vectorman',
+    );
+    expect(winnerPanel(2).queryByText('Piloto 1.1')).not.toBeInTheDocument();
+    rerender(renderCup([completeFirst, racingRound(2, [third!.id])]));
+    expect(winnerPanel(2).queryByText('Pulseman')).not.toBeInTheDocument();
+    expect(winnerPanel(2).getAllByText('Pendiente')).toHaveLength(4);
+    expect(winnerPanel(2).getByRole('link', { name: 'Vectorman' })).toHaveAttribute(
+      'href',
+      `/pilotos/${third!.id}`,
+    );
+  });
+
+  it('muestra cuatro carreras en la ronda que las tiene y conserva los P1 de la quinta ronda al finalizar', () => {
+    const completed = [1, 2, 3, 4, 5].map((number) =>
+      racingRound(number, Array<string>(gameCups[number - 1]!.trackIds.length).fill(first!.id)),
+    );
+    const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
+    const { rerender } = render(
+      <MemoryRouter>
+        <ActiveCupDashboard
+          cup={{ ...cup, rounds: [...completed.slice(0, 3), racingRound(4), racingRound(5)] }}
+          view={namedView}
+        />
+      </MemoryRouter>,
+    );
+    expect(winnerPanel(4).getAllByText('Pendiente')).toHaveLength(4);
+    rerender(
+      <MemoryRouter>
+        <ActiveCupDashboard cup={{ ...cup, rounds: completed }} view={namedView} />
+      </MemoryRouter>,
+    );
+    expect(winnerPanel(5).getAllByText('P1')).toHaveLength(5);
+    client.setQueryData(competitionQuery.queryKey, {
+      ...namedView,
+      cups: [{ ...cup, status: 'FINISHED', rounds: completed }],
+    });
+    rerender(
+      <QueryClientProvider client={client}>
+        <MemoryRouter initialEntries={['/copas/9']}>
+          <Routes>
+            <Route path="/copas/:cupNumber" element={<CupPage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(winnerPanel(5).getAllByText('P1')).toHaveLength(5);
+  });
+});
+
+describe('Empates del editor de resultados', () => {
+  const tiedView = { ...view, raceTiesEnabled: true };
+  const scoredCup = { ...cup, points: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1] };
+  const emptyRace: RaceView = { id: 'test-race', number: 1, trackId: 'circuito', results: [] };
+  const editor = (race = emptyRace) => (
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <RaceEditor race={race} cup={scoredCup} view={tiedView} onFirstSave={() => {}} />
+      </MemoryRouter>
+    </QueryClientProvider>
+  );
+
+  it('une y separa filas, amplía grupos y recalcula el reparto al mover un piloto libre', () => {
+    render(editor());
+    const firstLink = () =>
+      screen.getByRole('button', { name: 'Empate entre Piloto 1.1 y Piloto 1.2' });
+    const secondLink = () =>
+      screen.getByRole('button', { name: 'Empate entre Piloto 1.2 y Piloto 2.1' });
+    const firstRow = () =>
+      within(
+        screen
+          .getAllByRole('listitem')
+          .find((row) => row.querySelector('[aria-label="Arrastrar a Piloto 1.1"]'))!,
+      );
+    expect(screen.getByText('Puntos repartidos: 101')).toBeInTheDocument();
+    fireEvent.click(firstLink());
+    expect(firstLink()).toHaveAttribute('aria-pressed', 'true');
+    expect(firstRow().getByText('1 =')).toBeInTheDocument();
+    expect(firstRow().getByText('21 pts')).toBeInTheDocument();
+    expect(firstRow().getByRole('button', { name: 'Arrastrar a Piloto 1.1' })).toBeDisabled();
+    expect(screen.getByText('Puntos repartidos: 100')).toBeInTheDocument();
+    fireEvent.click(secondLink());
+    expect(firstRow().getByText('19 pts')).toBeInTheDocument();
+    fireEvent.click(secondLink());
+    fireEvent.click(screen.getByRole('button', { name: 'Empate entre Piloto 5.1 y Piloto 5.2' }));
+    expect(screen.getByText('Puntos repartidos: 99')).toBeInTheDocument();
+    expect(screen.getByText(/Puntos descartados por empate: 2/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Subir a Piloto 2.1' }));
+    expect(firstLink()).toHaveAttribute('aria-pressed', 'true');
+    expect(firstRow().getByText('2 =')).toBeInTheDocument();
+    expect(firstRow().getByText('16 pts')).toBeInTheDocument();
+    fireEvent.click(firstLink());
+    expect(firstRow().getByRole('button', { name: 'Arrastrar a Piloto 1.1' })).toBeEnabled();
+    expect(firstRow().getByText('18 pts')).toBeInTheDocument();
+  });
+
+  it('recupera el empate guardado y muestra ambos ganadores en una sola tarjeta', () => {
+    const ids = scoredCup.entries.map(({ driverId }) => driverId);
+    const { results } = scoreRace(
+      [ids.slice(0, 2), ...ids.slice(2).map((id) => [id])],
+      scoredCup.points,
+    );
+    const race = { ...emptyRace, results, discardedPoints: 1 };
+    const { rerender } = render(editor(race));
+    expect(
+      screen.getByRole('button', { name: 'Empate entre Piloto 1.1 y Piloto 1.2' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByText('21 pts')).toHaveLength(2);
+    const updated = {
+      ...scoredCup,
+      rounds: [{ ...scoredCup.rounds[0]!, completed: false, races: [race] }],
+    };
+    rerender(
+      <MemoryRouter>
+        <ActiveCupDashboard cup={updated} view={tiedView} />
+      </MemoryRouter>,
+    );
+    const panel = within(screen.getByRole('region', { name: /Ganadores P1/ }));
+    expect(panel.getAllByRole('listitem')).toHaveLength(1);
+    expect(panel.getByText('P1 compartido')).toBeInTheDocument();
+    expect(panel.getAllByRole('img')).toHaveLength(2);
+    expect(panel.getByRole('link', { name: 'Piloto 1.2' })).toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <ActiveCupDashboard cup={updated} view={tiedView} compact />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Victoria compartida')).toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <RaceResults race={race} cup={updated} view={tiedView} />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByText('1 =')).toHaveLength(2);
+    expect(screen.getByText('Puntos descartados por empate: 1.')).toBeInTheDocument();
   });
 });

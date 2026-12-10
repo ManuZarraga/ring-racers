@@ -4,8 +4,10 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { rotation } from './catalog.js';
 import { calendarState, gameCupTracks, toGameCup } from './cup-calendar.js';
 import { buildCupView, cupViewInclude } from './cup-view.js';
+import { hasRaceTieSchema } from './race-ties-schema.js';
 
 export async function getCompetition(database: PrismaClient): Promise<CompetitionView> {
+  const raceTiesEnabled = await hasRaceTieSchema(database);
   const [driverRows, teams, tracks, gameCupRows, cupRows, recordedAwards] =
     await database.$transaction([
       database.driver.findMany({ orderBy: { name: 'asc' }, include: { lineup: true } }),
@@ -18,7 +20,10 @@ export async function getCompetition(database: PrismaClient): Promise<Competitio
         select: { id: true, name: true, imagePath: true, mapId: true, isEmblematic: true },
       }),
       database.gameCup.findMany({ orderBy: { name: 'asc' }, include: gameCupTracks }),
-      database.cup.findMany({ orderBy: { number: 'desc' }, include: cupViewInclude }),
+      database.cup.findMany({
+        orderBy: { number: 'desc' },
+        include: cupViewInclude(raceTiesEnabled),
+      }),
       database.historicalAward.findMany({ include: { awardType: { include: { track: true } } } }),
     ]);
   const drivers = driverRows.map(
@@ -54,14 +59,17 @@ export async function getCompetition(database: PrismaClient): Promise<Competitio
   for (const cup of cups) {
     if (cup.archive) continue;
     for (const round of cup.rounds) {
+      const awardedRaces = new Set<number>();
       for (const winner of round.winners) {
         if (winner.trackId && emblematic.has(winner.trackId)) {
+          const key = `${cup.id}:${round.number}:${winner.number}`;
           awards.push({
-            id: `${cup.id}:${round.number}:${winner.number}`,
+            id: awardedRaces.has(winner.number) ? `${key}:${winner.driverId}` : key,
             driverId: winner.driverId,
             trackId: winner.trackId,
             cupId: cup.id,
           });
+          awardedRaces.add(winner.number);
         }
       }
     }
@@ -74,5 +82,14 @@ export async function getCompetition(database: PrismaClient): Promise<Competitio
     )
     .sort((first, second) => (first.rotationOrder ?? 0) - (second.rotationOrder ?? 0))
     .map((cup) => cup.id);
-  return { drivers, teams, tracks, gameCups, cups, awards, nextCup: { number, gameCupIds } };
+  return {
+    drivers,
+    teams,
+    tracks,
+    gameCups,
+    cups,
+    awards,
+    raceTiesEnabled,
+    nextCup: { number, gameCupIds },
+  };
 }

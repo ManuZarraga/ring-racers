@@ -49,9 +49,14 @@ Para abrir un respaldo, detené los procesos, copiá el archivo a un nombre de t
 - En **Administración**, elegí **Crear Copa 9**, seleccioná siete escuderías con dos pilotos activos cada una y confirmá las cinco Cups del calendario. Podés cambiarlas desde sus headers. Al guardar, el servidor incorpora automáticamente sus carreras en el orden del juego. La Copa 9 con Lightning, Flame, Super, Egg y Goggles queda lista para iniciar con 24 carreras. Si cambian las alineaciones antes de iniciar, revisá y guardá las inscripciones.
 - Al preparar SQLite, el seed completa las Copas pendientes con cinco Cups válidas y calendario vacío. Si una Copa pendiente conserva carreras incompatibles, su administración ofrece **Regenerar calendario**. Ambas reparaciones guardan un respaldo local. [Catálogo de Cups y circuitos](docs/game-cup-catalog.md).
 - Desde **Inicio** y **Copa en curso** podés seguir el progreso y abrir la carga de resultados. Ordená los pilotos por llegada con arrastre, teclado o botones. Los puntos, clasificaciones y estadísticas se calculan al guardar. Podés corregir o retirar un resultado mientras la Copa esté en curso.
+- Para un empate oficial, activá **=** entre filas consecutivas. Podés unir varios pilotos, separar un grupo por cualquiera de sus límites y ver el reparto antes de guardar. Para mover individualmente a un piloto empatado, primero separalo del grupo. Los demás pilotos pueden pasar por delante o por detrás del grupo completo.
 - Cuando todas las carreras estén completas, revisá los standings y confirmá el cierre. Si hay empate en el podio, confirmá que se conserve. Las posiciones empatadas siguen visibles en Historia.
 - Para eliminar una Copa creada en el portal, abrí su administración y escribí el nombre exacto en **Eliminar Copa**. Si está finalizada, confirmá también la pérdida de sus datos históricos. El servidor guarda un respaldo en `backups/` antes de borrar. Las ocho Copas oficiales están protegidas. El número de la próxima Copa se calcula a partir de la mayor edición que siga registrada.
 - En **Reglamento**, consultá la puntuación, la estructura de las Copas y las reglas deportivas de rotación y reserva que se gestionan manualmente. [Reglamento vigente](docs/reglamento.md).
+
+## Activación de los empates de carrera
+
+La migración `20261210030000_shared_race_positions` habilita el guardado de empates. Ya se aplicó a la base oficial mediante `prisma migrate deploy` con autorización y respaldo verificado. El arranque raíz `npm run dev` aplica migraciones pendientes y ejecuta el seed. [Respaldo, reconciliación y verificación](docs/validation/race-ties.md).
 
 - [Descripción del proyecto](docs/project-overview.md)
 - [Arquitectura y modelo](docs/architecture.md)

@@ -33,7 +33,20 @@ export const cupInput = calendarInput.extend({
     .array(z.object({ teamId: id, driverIds: z.array(id).length(driversPerTeam) }))
     .length(teamsPerCup),
 });
-export const resultInput = z.object({ driverIds: z.array(id).min(1) });
+export const resultInput = z
+  .union([
+    z.strictObject({
+      finishGroups: z.array(z.array(id).min(1).max(driversPerCup)).min(1).max(driversPerCup),
+    }),
+    z.strictObject({ driverIds: z.array(id).length(driversPerCup) }),
+  ])
+  .transform((input) =>
+    'finishGroups' in input ? input.finishGroups : input.driverIds.map((driverId) => [driverId]),
+  )
+  .refine((groups) => {
+    const drivers = groups.flat();
+    return drivers.length === driversPerCup && new Set(drivers).size === driversPerCup;
+  }, 'Ordená a los catorce pilotos inscritos una sola vez.');
 export const finishInput = z.object({ confirmTies: z.boolean() });
 export const deleteCupInput = z.object({
   name: z.string().min(1).max(100),
@@ -67,8 +80,19 @@ export type Ranked = { id: string; points: number; position: number; tied: boole
 export type DriverStanding = Ranked & { teamId: string };
 export type Standings = { drivers: DriverStanding[]; teams: Ranked[] };
 export type StandingCut = Standings & { round: number; race: number | null; partial?: boolean };
-export type RaceResult = { driverId: string; position: number; points: number };
-export type RaceView = { id: string; number: number; trackId: string; results: RaceResult[] };
+export type RaceResult = {
+  driverId: string;
+  finishOrder: number;
+  position: number;
+  points: number;
+};
+export type RaceView = {
+  id: string;
+  number: number;
+  trackId: string;
+  results: RaceResult[];
+  discardedPoints?: number;
+};
 export type Winner = { number: number; driverId: string; teamId: string; trackId: string | null };
 export type RoundView = {
   number: number;
@@ -110,6 +134,7 @@ export type CupView = {
 };
 
 export type CompetitionView = {
+  raceTiesEnabled?: boolean;
   drivers: CatalogDriver[];
   teams: CatalogTeam[];
   tracks: CatalogTrack[];

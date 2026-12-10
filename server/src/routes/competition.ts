@@ -53,9 +53,7 @@ export function createCompetitionRouter(database: PrismaClient, backupDirectory?
     );
   });
   router.put('/races/:id/results', async (request, response) => {
-    response.json(
-      await saveResults(database, request.params.id, resultInput.parse(request.body).driverIds),
-    );
+    response.json(await saveResults(database, request.params.id, resultInput.parse(request.body)));
   });
   router.delete('/races/:id/results', async (request, response) => {
     response.json(await removeResults(database, request.params.id));

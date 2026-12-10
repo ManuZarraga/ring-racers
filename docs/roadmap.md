@@ -33,3 +33,7 @@ La automatización de rotación ordinaria, reserva, sorteos y dinastía queda pa
 ## Calendario automático
 
 El calendario queda definido desde Ring Racers 2.4, con 30 Cups, 149 circuitos Race y sus headers locales. Administración configura las cinco Cups y el backend guarda sus carreras. Las Copas pendientes anteriores con calendario vacío se completan con respaldo previo y conservan sus inscripciones. [Catálogo](game-cup-catalog.md) · [Pruebas y capturas](validation/calendar.md).
+
+## Empates de carrera
+
+El artículo 9 y el editor permiten repartir puntos enteros entre pilotos empatados. Se verificaron la persistencia de la posición deportiva, el orden visual y los reconocimientos compartidos. El registro manual de empates quedó habilitado en la base oficial durante la Copa 9. [Verificación](validation/race-ties.md).

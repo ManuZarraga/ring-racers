@@ -10,6 +10,7 @@ import {
 } from './cup-calendar.js';
 import { buildCupView, cupViewInclude } from './cup-view.js';
 import { CompetitionError, verify } from './errors.js';
+import { hasRaceTieSchema } from './race-ties-schema.js';
 import { hasPodiumTie } from './standings.js';
 
 function unique(ids: string[]) {
@@ -134,7 +135,10 @@ export async function startCup(database: PrismaClient, id: string) {
 
 export async function finishCup(database: PrismaClient, id: string, confirmTies: boolean) {
   return database.$transaction(async (tx) => {
-    const cup = await tx.cup.findUnique({ where: { id }, include: cupViewInclude });
+    const cup = await tx.cup.findUnique({
+      where: { id },
+      include: cupViewInclude(await hasRaceTieSchema(tx)),
+    });
     verify(cup, 'Copa inexistente.', 404);
     verify(cup.status === 'IN_PROGRESS', 'La Copa debe estar en curso.', 409);
     const view = buildCupView(

@@ -251,8 +251,12 @@ function ParticipantHistory({
                         .filter((result) => result.driverId === id)
                         .map((result) => (
                           <li key={race.id}>
-                            {track(view, race.trackId)?.name} · P{result.position} · {result.points}{' '}
-                            pts
+                            {track(view, race.trackId)?.name} · P{result.position}
+                            {race.results.some(
+                              (other) =>
+                                other.driverId !== id && other.position === result.position,
+                            ) && ' compartido'}{' '}
+                            · {result.points} pts
                           </li>
                         )),
                     ),

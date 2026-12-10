@@ -70,13 +70,13 @@ describe('Navegación del campeonato', () => {
     expect(await screen.findByText('Speed Highway')).toBeInTheDocument();
   });
 
-  it('presenta los ocho artículos del Reglamento y su escala de puntuación', async () => {
+  it('presenta los nueve artículos, la escala y el reparto reglamentario de los empates', async () => {
     renderApp();
     fireEvent.click(screen.getByRole('link', { name: 'Reglamento' }));
     expect(screen.getByRole('heading', { name: 'Reglamento', level: 1 })).toBeInTheDocument();
     await screen.findByRole('heading', { name: /Artículo 1/ });
-    expect(screen.getAllByRole('heading', { name: /^Artículo \d/ })).toHaveLength(8);
-    const table = within(screen.getByRole('table'));
+    expect(screen.getAllByRole('heading', { name: /^Artículo \d/ })).toHaveLength(9);
+    const table = within(screen.getAllByRole('table')[0]!);
     expect(table.getAllByRole('cell').map((cell) => cell.textContent)).toEqual([
       '25',
       '18',
@@ -90,6 +90,8 @@ describe('Navegación del campeonato', () => {
       '1',
       '0',
     ]);
+    const ties = within(screen.getByRole('region', { name: /^Artículo 9/ }));
+    expect(ties.getByRole('row', { name: /P1-P2 .* 21/ })).toBeInTheDocument();
   });
 
   it('ofrece retorno al inicio desde una ruta desconocida', () => {

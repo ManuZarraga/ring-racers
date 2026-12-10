@@ -1,23 +1,39 @@
 import type { CupView, RaceView, Standings, Winner } from '@ring-racers/shared';
+import { groupFinishOrder, pointsByPlace, scoreRace } from '@ring-racers/shared';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { rankByPoints } from './standings.js';
 
-export const cupViewInclude = {
-  scoringSystem: { include: { positions: { orderBy: { position: 'asc' } } } },
-  teams: {
-    include: { drivers: { include: { standing: true } }, standing: true, doubleFinish: true },
-  },
-  rounds: {
-    orderBy: { number: 'asc' },
-    include: {
-      roundScores: true,
-      recordedWinners: { orderBy: { raceNumber: 'asc' } },
-      races: { orderBy: { number: 'asc' }, include: { results: { orderBy: { position: 'asc' } } } },
+export const cupViewInclude = (tiesEnabled: boolean) =>
+  ({
+    scoringSystem: { include: { positions: { orderBy: { position: 'asc' } } } },
+    teams: {
+      include: { drivers: { include: { standing: true } }, standing: true, doubleFinish: true },
     },
-  },
-} satisfies Prisma.CupInclude;
+    rounds: {
+      orderBy: { number: 'asc' },
+      include: {
+        roundScores: true,
+        recordedWinners: { orderBy: { raceNumber: 'asc' } },
+        races: {
+          orderBy: { number: 'asc' },
+          include: {
+            results: {
+              orderBy: tiesEnabled ? { finishOrder: 'asc' } : { position: 'asc' },
+              select: {
+                driverId: true,
+                teamId: true,
+                points: true,
+                position: true,
+                finishOrder: tiesEnabled,
+              },
+            },
+          },
+        },
+      },
+    },
+  }) satisfies Prisma.CupInclude;
 
-type CupRecord = Prisma.CupGetPayload<{ include: typeof cupViewInclude }>;
+type CupRecord = Prisma.CupGetPayload<{ include: ReturnType<typeof cupViewInclude> }>;
 
 export function buildCupView(
   cup: CupRecord,
@@ -25,6 +41,7 @@ export function buildCupView(
   teamName: (id: string) => string,
 ): CupView {
   const archive = cup.standingsSource === 'OFFICIAL_ARCHIVE';
+  const points = pointsByPlace(cup.scoringSystem.positions);
   const entries = cup.teams.flatMap((team) =>
     team.drivers.map(({ driverId, teamId }) => ({ driverId, teamId })),
   );
@@ -60,17 +77,19 @@ export function buildCupView(
   let totalRaces = 0;
   let previousRoundsComplete = true;
   const rounds = cup.rounds.map((round) => {
-    const winners = new Map<number, Winner>();
+    const winners = new Map<number, Winner[]>();
     const scores = new Map<string, number>();
     for (const winner of round.recordedWinners) {
       const teamId = teamsByDriver.get(winner.driverId);
       if (teamId)
-        winners.set(winner.raceNumber, {
-          number: winner.raceNumber,
-          driverId: winner.driverId,
-          teamId,
-          trackId: winner.trackId,
-        });
+        winners.set(winner.raceNumber, [
+          {
+            number: winner.raceNumber,
+            driverId: winner.driverId,
+            teamId,
+            trackId: winner.trackId,
+          },
+        ]);
     }
     const races: RaceView[] = round.races.map((race) => {
       totalRaces++;
@@ -84,29 +103,45 @@ export function buildCupView(
           if (result.position <= 3)
             driverRacePodiums[result.driverId] = (driverRacePodiums[result.driverId] ?? 0) + 1;
         }
-        const first = race.results.find((result) => result.position === 1);
-        const second = race.results.find((result) => result.position === 2);
-        if (first) {
-          winners.set(race.number, {
-            number: race.number,
-            driverId: first.driverId,
-            teamId: first.teamId,
-            trackId: race.trackId,
-          });
-          if (!archive && second?.teamId === first.teamId)
-            doubles[first.teamId] = (doubles[first.teamId] ?? 0) + 1;
+        const leaders = race.results.filter(({ position }) => position === 1);
+        if (leaders.length) {
+          winners.set(
+            race.number,
+            leaders.map(({ driverId, teamId }) => ({
+              number: race.number,
+              driverId,
+              teamId,
+              trackId: race.trackId,
+            })),
+          );
         }
+        const [first, second, third] = race.results;
+        if (
+          !archive &&
+          first?.position === 1 &&
+          second &&
+          second.position <= 2 &&
+          first.teamId === second.teamId &&
+          (!third || third.position > 2)
+        )
+          doubles[first.teamId] = (doubles[first.teamId] ?? 0) + 1;
         if (!archive) cuts.push({ round: round.number, race: race.number, ...standings() });
       }
+      const results = race.results.map(({ driverId, points, position, finishOrder }) => ({
+        driverId,
+        points,
+        position,
+        finishOrder: finishOrder ?? position,
+      }));
+      const groups = groupFinishOrder(results);
       return {
         id: race.id,
         number: race.number,
         trackId: race.trackId,
-        results: race.results.map(({ driverId, points, position }) => ({
-          driverId,
-          points,
-          position,
-        })),
+        results,
+        ...(groups.length < results.length
+          ? { discardedPoints: scoreRace(groups, points).discardedPoints }
+          : {}),
       };
     });
     for (const row of round.roundScores) {
@@ -114,9 +149,11 @@ export function buildCupView(
       scores.set(row.driverId, row.points);
       totals.set(row.driverId, (totals.get(row.driverId) ?? 0) + row.points);
     }
-    for (const { driverId, teamId } of winners.values()) {
-      driverWins[driverId] = (driverWins[driverId] ?? 0) + 1;
-      teamWins[teamId] = (teamWins[teamId] ?? 0) + 1;
+    for (const raceWinners of winners.values()) {
+      for (const { driverId } of raceWinners)
+        driverWins[driverId] = (driverWins[driverId] ?? 0) + 1;
+      for (const teamId of new Set(raceWinners.map((winner) => winner.teamId)))
+        teamWins[teamId] = (teamWins[teamId] ?? 0) + 1;
     }
     const completed =
       archive || (races.length > 0 && races.every((race) => race.results.length > 0));
@@ -134,7 +171,7 @@ export function buildCupView(
       name: round.name,
       gameCupId: round.gameCupId,
       races,
-      winners: [...winners.values()].sort((first, second) => first.number - second.number),
+      winners: [...winners.values()].flat().sort((first, second) => first.number - second.number),
       scores: [...scores].map(([driverId, points]) => ({ driverId, points })),
       completed,
     };
@@ -158,7 +195,6 @@ export function buildCupView(
     const lastCut = cuts.at(-1);
     if (lastCut) Object.assign(lastCut, final);
   }
-  const pointScale = cup.scoringSystem.positions;
   return {
     id: cup.id,
     number: cup.number,
@@ -169,10 +205,7 @@ export function buildCupView(
     rounds,
     standings: final,
     cuts,
-    points: Array.from(
-      { length: pointScale.at(-1)?.position ?? 0 },
-      (_, index) => pointScale.find((row) => row.position === index + 1)?.points ?? 0,
-    ),
+    points,
     stats: { driverWins, driverRacePodiums, teamWins, doubles, completedRaces, totalRaces },
   };
 }

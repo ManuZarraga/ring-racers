@@ -14,6 +14,7 @@ import { CupRounds } from './CupRounds';
 import { CupStatistics } from './CupStatistics';
 import { person, statusText, team } from './labels';
 import { Podiums } from './Podiums';
+import { RoundWinners } from './RoundWinners';
 import { standingComparison, standingCutKey } from './standing-cuts';
 import { StandingsTables } from './StandingsTables';
 import styles from './Competition.module.scss';
@@ -209,9 +210,14 @@ function CupDetail({ cup, view }: { cup: CupView; view: CompetitionView }) {
           <>
             {cup.status === 'FINISHED' && <Podiums view={view} cup={cup} />}
             <div className={styles.columns}>
-              <Section title="Rondas">
-                <CupRoundHeaders cup={cup} view={view} showStatus />
-              </Section>
+              <div className={styles.stack}>
+                <Section title="Rondas">
+                  <CupRoundHeaders cup={cup} view={view} showStatus />
+                </Section>
+                {cup.status === 'FINISHED' && !cup.archive && (
+                  <RoundWinners round={cup.rounds.at(-1)} view={view} />
+                )}
+              </div>
               <CupParticipants cup={cup} view={view} />
             </div>
             <div>

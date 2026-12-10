@@ -201,6 +201,7 @@ describe('Fundación de la API y SQLite', () => {
       cupId: oldCup.id,
       driverId: driver.id,
       teamId: firstTeam.id,
+      finishOrder: 1,
       position: 1,
       points: 25,
     };
@@ -211,7 +212,9 @@ describe('Fundación de la API y SQLite', () => {
     await database.cupEntry.create({
       data: { cupId: nextCup.id, driverId: otherDriver.id, teamId: secondTeam.id },
     });
-    await expect(database.result.create({ data: { ...data, position: 2 } })).rejects.toMatchObject({
+    await expect(
+      database.result.create({ data: { ...data, finishOrder: 2, position: 2 } }),
+    ).rejects.toMatchObject({
       code: 'P2002',
     });
     await expect(
@@ -219,7 +222,13 @@ describe('Fundación de la API y SQLite', () => {
     ).rejects.toMatchObject({ code: 'P2002' });
     await expect(
       database.result.create({
-        data: { ...data, driverId: otherDriver.id, position: 2, teamId: secondTeam.id },
+        data: {
+          ...data,
+          driverId: otherDriver.id,
+          finishOrder: 2,
+          position: 2,
+          teamId: secondTeam.id,
+        },
       }),
     ).rejects.toMatchObject({ code: 'P2003' });
     await expect(
@@ -228,6 +237,7 @@ describe('Fundación de la API y SQLite', () => {
           ...data,
           cupId: nextCup.id,
           driverId: otherDriver.id,
+          finishOrder: 2,
           position: 2,
           teamId: secondTeam.id,
         },

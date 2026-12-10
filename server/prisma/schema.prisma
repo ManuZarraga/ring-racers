@@ -198,13 +198,14 @@ model Result {
   cupId    String
   driverId String
   teamId   String
+  finishOrder Int
   position Int
   points   Int
   race     Race     @relation(fields: [raceId, cupId], references: [id, cupId], onDelete: Restrict, onUpdate: Restrict)
   entry    CupEntry @relation(fields: [cupId, driverId, teamId], references: [cupId, driverId, teamId], onDelete: Restrict, onUpdate: Restrict)
 
   @@unique([raceId, driverId])
-  @@unique([raceId, position])
+  @@unique([raceId, finishOrder])
   @@index([cupId, driverId, teamId])
 }
 

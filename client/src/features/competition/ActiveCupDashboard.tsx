@@ -6,6 +6,7 @@ import { DriverImage } from '../../components/DriverImage';
 import { GameCupHeader } from '../../components/GameCupHeader';
 import { Section } from '../../components/Section';
 import { orderedRaces, person, track } from './labels';
+import { RoundWinners } from './RoundWinners';
 import { standingComparison } from './standing-cuts';
 import { DriverStandings, TeamStandings } from './StandingsTables';
 import styles from './ActiveCupDashboard.module.scss';
@@ -20,7 +21,7 @@ function RaceHighlights({ cup, view }: DashboardProps) {
   const races = orderedRaces(cup);
   const last = races.filter((race) => race.results.length).at(-1);
   const next = races.find((race) => !race.results.length);
-  const winner = last?.results.find((result) => result.position === 1);
+  const winners = last?.results.filter(({ position }) => position === 1) ?? [];
   const nextTrack = next && track(view, next.trackId);
   const raceLabel = ({ number, round }: (typeof races)[number]) =>
     `Ronda ${round} · ${cup.rounds.find((item) => item.number === round)?.name ?? ''} · Carrera ${number}`;
@@ -33,15 +34,19 @@ function RaceHighlights({ cup, view }: DashboardProps) {
         </h3>
         {last ? (
           <>
-            {winner && (
-              <Link className={styles.winner} to={`/pilotos/${winner.driverId}`}>
-                <DriverImage driver={person(view, winner.driverId)} variant="portrait" alt="" />
-                <span>
-                  <small>Ganador</small>
-                  <strong>{person(view, winner.driverId).name}</strong>
-                </span>
-              </Link>
-            )}
+            {winners.length > 1 && <small className={styles.sharedWin}>Victoria compartida</small>}
+            {winners.map(({ driverId }) => {
+              const driver = person(view, driverId);
+              return (
+                <Link key={driverId} className={styles.winner} to={`/pilotos/${driverId}`}>
+                  <DriverImage driver={driver} variant="portrait" alt="" />
+                  <span>
+                    {winners.length === 1 && <small>Ganador</small>}
+                    <strong>{driver.name}</strong>
+                  </span>
+                </Link>
+              );
+            })}
             <small>
               {track(view, last.trackId)?.name} · {raceLabel(last)}
             </small>
@@ -120,8 +125,6 @@ function CupProgress({ cup, view }: DashboardProps) {
 
 function RoundProgress({ cup, view }: DashboardProps) {
   const roundInProgress = currentRound(cup);
-  const lastCompleted = cup.rounds.filter((round) => round.completed).at(-1);
-  const featured = lastCompleted ?? roundInProgress;
   return (
     <div className={styles.rounds}>
       <Section title="Progreso de la Copa" icon={<Flag size={17} />}>
@@ -175,41 +178,7 @@ function RoundProgress({ cup, view }: DashboardProps) {
           <ActionLink to="?tab=rounds">Ver rondas</ActionLink>
         </div>
       </Section>
-      <Section
-        icon={<FlagTriangleRight size={17} />}
-        title={
-          featured ? `Ganadores P1 · Ronda ${featured.number} · ${featured.name}` : 'Ganadores P1'
-        }
-      >
-        {featured && !lastCompleted && (
-          <p className={styles.noWinners}>Ronda en curso · resultados parciales</p>
-        )}
-        {!featured?.winners.length ? (
-          <p className={styles.noWinners}>Aún no hay ganadores en esta ronda.</p>
-        ) : (
-          <ol
-            className={styles.p1List}
-            aria-label={lastCompleted ? 'Última ronda completada' : 'Ronda en curso'}
-          >
-            {featured.winners.map((winner) => {
-              const driver = person(view, winner.driverId);
-              return (
-                <li key={winner.number}>
-                  <small>C{winner.number}</small>
-                  <DriverImage driver={driver} variant="minimap" alt="" />
-                  <Link to={`/pilotos/${winner.driverId}`}>{driver.name}</Link>
-                  <strong>P1</strong>
-                </li>
-              );
-            })}
-          </ol>
-        )}
-        {Boolean(featured?.winners.length) && (
-          <div className={styles.roundLink}>
-            <ActionLink to="?tab=rounds">Ver resultados de las rondas</ActionLink>
-          </div>
-        )}
-      </Section>
+      <RoundWinners round={roundInProgress ?? cup.rounds.at(-1)} view={view} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 export * from './competition.js';
+export * from './race-scoring.js';
 
 export const healthSchema = z.object({ status: z.literal('ok') });
 

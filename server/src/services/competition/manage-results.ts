@@ -1,5 +1,9 @@
-import type { Prisma, PrismaClient } from '../../generated/prisma/client.js';
-import { verify } from './errors.js';
+import { randomUUID } from 'node:crypto';
+import { driversPerCup, pointsByPlace, scoreRace } from '@ring-racers/shared';
+import { Prisma } from '../../generated/prisma/client.js';
+import type { PrismaClient } from '../../generated/prisma/client.js';
+import { CompetitionError, verify } from './errors.js';
+import { hasRaceTieSchema } from './race-ties-schema.js';
 
 async function editableRace(tx: Prisma.TransactionClient, id: string) {
   const race = await tx.race.findUnique({
@@ -18,33 +22,58 @@ async function editableRace(tx: Prisma.TransactionClient, id: string) {
   return { race, cup };
 }
 
-export async function saveResults(database: PrismaClient, id: string, driverIds: string[]) {
+export async function saveResults(database: PrismaClient, id: string, finishGroups: string[][]) {
   return database.$transaction(async (tx) => {
     const { race, cup } = await editableRace(tx, id);
     const entries = await tx.cupEntry.findMany({ where: { cupId: cup.id } });
     const teamIds = new Map(entries.map(({ driverId, teamId }) => [driverId, teamId]));
+    const driverIds = finishGroups.flat();
     verify(
-      driverIds.length === entries.length &&
-        new Set(driverIds).size === entries.length &&
+      entries.length === driversPerCup &&
+        driverIds.length === driversPerCup &&
+        new Set(driverIds).size === driversPerCup &&
+        finishGroups.every((group) => group.length > 0) &&
         driverIds.every((id) => teamIds.has(id)),
-      'Ordena a todos los pilotos inscritos una sola vez.',
+      'Ordená a los catorce pilotos inscritos una sola vez.',
     );
-    const points = new Map(
-      cup.scoringSystem.positions.map(({ position, points }) => [position, points]),
+    const tiesEnabled = await hasRaceTieSchema(tx);
+    if (!tiesEnabled && finishGroups.some((group) => group.length > 1)) {
+      throw new CompetitionError(
+        409,
+        'Los empates de carrera requieren aplicar la migración de resultados.',
+        'RACE_TIES_MIGRATION_REQUIRED',
+      );
+    }
+    const scoring = scoreRace(finishGroups, pointsByPlace(cup.scoringSystem.positions));
+    verify(
+      scoring.distributedPoints === scoring.availablePoints - scoring.discardedPoints &&
+        scoring.results.every(({ points }) => Number.isInteger(points) && points >= 0),
+      'La puntuación calculada no coincide con los puestos ocupados.',
+      500,
     );
+    const data = scoring.results.map((result) => ({
+      ...result,
+      raceId: race.id,
+      cupId: cup.id,
+      teamId: teamIds.get(result.driverId)!,
+    }));
     await tx.result.deleteMany({ where: { raceId: id } });
-    await tx.result.createMany({
-      data: driverIds.map((driverId, index) => ({
-        raceId: id,
-        cupId: cup.id,
-        driverId,
-        teamId: teamIds.get(driverId)!,
-        position: index + 1,
-        points: points.get(index + 1) ?? 0,
-      })),
-    });
+    if (tiesEnabled) {
+      await tx.result.createMany({ data });
+    } else {
+      // Keep the legacy schema usable while the race ties migration is pending.
+      const rows = data.map(
+        ({ raceId, cupId, driverId, teamId, position, points }) =>
+          Prisma.sql`(${randomUUID()}, ${raceId}, ${cupId}, ${driverId}, ${teamId}, ${position}, ${points})`,
+      );
+      await tx.$executeRaw`
+        INSERT INTO "Result" ("id", "raceId", "cupId", "driverId", "teamId", "position", "points")
+        VALUES ${Prisma.join(rows)}
+      `;
+    }
     await tx.race.update({ where: { id }, data: { completedAt: race.completedAt ?? new Date() } });
-    return { id };
+    const { availablePoints, distributedPoints, discardedPoints } = scoring;
+    return { id, availablePoints, distributedPoints, discardedPoints };
   });
 }
 

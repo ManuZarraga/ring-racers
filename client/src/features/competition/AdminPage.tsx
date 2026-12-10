@@ -68,7 +68,11 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
         </div>
         {race && (
           <RaceEditor
-            key={race.id + ':' + race.results.map(({ driverId }) => driverId).join(',')}
+            key={
+              race.id +
+              ':' +
+              race.results.map(({ driverId, position }) => `${driverId}:${position}`).join(',')
+            }
             race={race}
             cup={cup}
             view={view}

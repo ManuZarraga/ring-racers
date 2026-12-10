@@ -468,6 +468,100 @@ describe('Operación de una Copa', () => {
       .expect(200);
   });
 
+  it('contabiliza posiciones compartidas y recompone reconocimientos al corregir o eliminar el resultado', async () => {
+    const baseline = await getView();
+    expect(baseline.raceTiesEnabled).toBe(true);
+    const cup = last(baseline, 9);
+    const race = cup.rounds[1]!.races.at(-1)!; // Speed Highway is the final race of Flame Cup.
+    expect(baseline.tracks.find(({ id }) => id === race.trackId)?.name).toBe('Speed Highway');
+    const [first, teammate] = cup.entries;
+    const [other, otherTeammate] = cup.entries.filter(({ teamId }) => teamId !== first!.teamId);
+    const a = first!.driverId;
+    const b = teammate!.driverId;
+    const c = other!.driverId;
+    const d = otherTeammate!.driverId;
+    const url = `/api/races/${race.id}/results`;
+    const finish = (...groups: string[][]) => [
+      ...groups,
+      ...cup.entries
+        .filter(({ driverId }) => !groups.flat().includes(driverId))
+        .map(({ driverId }) => [driverId]),
+    ];
+    const official = finish([b, a], [c]);
+    const saved = await server().put(url).send({ finishGroups: official }).expect(200);
+    expect(saved.body).toEqual({
+      id: race.id,
+      availablePoints: 101,
+      distributedPoints: 100,
+      discardedPoints: 1,
+    });
+    const updated = async () => last(await getView(), 9);
+    const state = await updated();
+    expect(state.rounds[1]!.races.at(-1)).toMatchObject({
+      discardedPoints: 1,
+      results: expect.arrayContaining([
+        { driverId: b, finishOrder: 1, position: 1, points: 21 },
+        { driverId: a, finishOrder: 2, position: 1, points: 21 },
+        { driverId: c, finishOrder: 3, position: 3, points: 15 },
+      ]),
+    });
+    expect(state.rounds[1]!.winners.map(({ driverId }) => driverId)).toEqual([b, a]);
+    expect(state.stats).toMatchObject({
+      completedRaces: 1,
+      driverWins: { [a]: 1, [b]: 1 },
+      teamWins: { [first!.teamId]: 1 },
+      driverRacePodiums: { [a]: 1, [b]: 1, [c]: 1 },
+      doubles: { [first!.teamId]: 1 },
+    });
+    expect(state.standings.teams.find(({ id }) => id === first!.teamId)?.points).toBe(42);
+    expect(state.standings.teams.reduce((sum, team) => sum + team.points, 0)).toBe(100);
+    expect(state.cuts.filter(({ race }) => race !== null)).toHaveLength(1);
+    const awards = async () => (await getView()).awards.filter(({ cupId }) => cupId === cup.id);
+    for (const invalid of [
+      { finishGroups: [[a, a], ...official.slice(1)] },
+      { finishGroups: [[], ...official] },
+      { finishGroups: official.slice(1) },
+      { finishGroups: [['outsider', a], ...official.slice(1)] },
+      { finishGroups: official, points: [25, 25] },
+      { finishGroups: official, positions: [1, 1, 2] },
+      { finishGroups: official, finishOrder: [-1] },
+    ])
+      await server().put(url).send(invalid).expect(400);
+    expect(await updated()).toEqual(state);
+    await server().put(url).send({ finishGroups: official }).expect(200);
+    const recorded = await awards();
+    expect(recorded.map(({ driverId }) => driverId)).toEqual([b, a]);
+    expect(new Set(recorded.map(({ id }) => id)).size).toBe(2);
+
+    await server()
+      .put(url)
+      .send({ finishGroups: finish([a, c]) })
+      .expect(200);
+    expect((await updated()).stats.teamWins).toEqual({ [first!.teamId]: 1, [other!.teamId]: 1 });
+    expect((await updated()).stats.doubles).toEqual({});
+    expect((await awards()).map(({ driverId }) => driverId)).toEqual([a, c]);
+    await server()
+      .put(url)
+      .send({ finishGroups: finish([a], [b, c]) })
+      .expect(200);
+    expect((await updated()).stats.doubles).toEqual({});
+    expect((await awards()).map(({ driverId }) => driverId)).toEqual([a]);
+    await server()
+      .put(url)
+      .send({ finishGroups: finish([a, b, c]) })
+      .expect(200);
+    expect((await updated()).stats.doubles).toEqual({});
+    expect((await updated()).stats.driverRacePodiums).toEqual({ [a]: 1, [b]: 1, [c]: 1 });
+    await server()
+      .put(url)
+      .send({ finishGroups: finish([a], [c], [b, d]) })
+      .expect(200);
+    expect((await updated()).stats.driverRacePodiums).toEqual({ [a]: 1, [b]: 1, [c]: 1, [d]: 1 });
+
+    await server().delete(url).expect(200);
+    expect(await getView()).toEqual(baseline);
+  });
+
   it('recalcula puntuación, progresión, victorias, dobletes, galardones y cierre con empate', async () => {
     let view = await getView();
     let cup: CupView = last(view, 9);

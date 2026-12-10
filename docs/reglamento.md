@@ -71,6 +71,37 @@ Se registran victorias individuales, podios de carrera, victorias de constructor
 
 Las estadísticas y los dobletes no suman puntos.
 
+## Artículo 9 — Empates en resultados de carrera
+
+Cuando dos o más pilotos finalicen una carrera en la misma posición y el videojuego reconozca oficialmente dicho empate, se sumarán los puntos correspondientes a las posiciones involucradas y se dividirán equitativamente entre los pilotos empatados.
+
+En caso de que el reparto resulte en una puntuación fraccionaria, esta será redondeada hacia abajo al número entero inmediato inferior. Los puntos sobrantes serán descartados y no podrán ser reasignados a ningún participante ni escudería.
+
+Las posiciones posteriores respetarán los puestos ocupados por los pilotos empatados.
+
+Cuando el empate se produzca en la primera posición, todos los pilotos involucrados serán reconocidos como ganadores de la carrera. Cada escudería contabilizará un máximo de una victoria por carrera.
+
+Se reconocerá un doblete cuando los dos pilotos de una misma escudería ocupen de manera exclusiva las dos primeras plazas de llegada, incluso cuando ambos compartan oficialmente el primer puesto.
+
+Los empates en posiciones de podio y las victorias compartidas en circuitos emblemáticos otorgarán los reconocimientos correspondientes a todos los pilotos involucrados.
+
+El empate no constituirá motivo de reinicio ni anulación de una carrera.
+
+Como consecuencia del redondeo, la cantidad total de puntos repartidos en una carrera con posiciones compartidas podrá ser inferior a los 101 puntos habituales.
+
+### Ejemplos reglamentarios
+
+| Empate   | Cálculo                   | Puntos por piloto |
+| -------- | ------------------------- | ----------------: |
+| P1-P2    | Floor((25 + 18) / 2)      |                21 |
+| P3-P4    | Floor((15 + 12) / 2)      |                13 |
+| P5-P6    | Floor((10 + 8) / 2)       |                 9 |
+| P9-P10   | Floor((2 + 1) / 2)        |                 1 |
+| P10-P11  | Floor((1 + 0) / 2)        |                 0 |
+| P1-P2-P3 | Floor((25 + 18 + 15) / 3) |                19 |
+
+Esta regla entra en vigor durante la Copa 9. Las carreras previamente registradas conservan sus posiciones y puntuaciones.
+
 ## Aplicación en el portal
 
 Administración valida las siete escuderías y sus catorce pilotos. La rotación ordinaria, la reserva, los sorteos y la regla de dinastía se gestionan manualmente. Las ocho Copas del archivo conservan sus clasificaciones oficiales y los empates se muestran con una posición compartida.

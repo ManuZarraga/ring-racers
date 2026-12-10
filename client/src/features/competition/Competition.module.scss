@@ -170,6 +170,16 @@
   font-size: 0.82rem;
 }
 
+.winnerPilots {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.sharedRacePosition {
+  box-shadow: inset 2px 0 var(--accent);
+  background: color-mix(in srgb, var(--surface), var(--accent) 5%);
+}
+
 .cupRoundHeaders {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));

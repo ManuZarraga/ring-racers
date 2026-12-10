@@ -1,4 +1,4 @@
-import type { CompetitionView, CupView } from '@ring-racers/shared';
+import type { CompetitionView, CupView, Winner } from '@ring-racers/shared';
 import { Link } from 'react-router';
 import { DriverImage } from '../../components/DriverImage';
 import { GameCupHeader } from '../../components/GameCupHeader';
@@ -21,6 +21,12 @@ export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }
       {cup.rounds.map((round) => {
         const gameCup = view.gameCups.find(({ id }) => id === round.gameCupId);
         const cut = cup.cuts.find((entry) => entry.round === round.number && entry.race === null);
+        const winnersByRace = new Map<number, Winner[]>();
+        for (const winner of round.winners) {
+          const recorded = winnersByRace.get(winner.number);
+          if (recorded) recorded.push(winner);
+          else winnersByRace.set(winner.number, [winner]);
+        }
         return (
           <Section
             key={round.number}
@@ -40,16 +46,30 @@ export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }
                 <div>
                   <h3>Ganadores P1</h3>
                   <ol className={styles.winnerList}>
-                    {round.winners.map((winner) => {
-                      const driver = person(view, winner.driverId);
-                      return (
-                        <li key={winner.number}>
-                          <span className={styles.position}>C{winner.number}</span>
-                          <DriverImage driver={driver} variant="minimap" alt="" />
-                          <Link to={`/pilotos/${winner.driverId}`}>{driver.name}</Link>
-                        </li>
-                      );
-                    })}
+                    {Array.from(winnersByRace, ([number, winners]) => (
+                      <li key={number}>
+                        <span className={styles.position}>C{number}</span>
+                        <div className={styles.winnerPilots}>
+                          {winners.map(({ driverId }) => (
+                            <Link
+                              key={driverId}
+                              className={styles.compact}
+                              to={`/pilotos/${driverId}`}
+                            >
+                              <DriverImage
+                                driver={person(view, driverId)}
+                                variant="minimap"
+                                alt=""
+                              />
+                              {person(view, driverId).name}
+                            </Link>
+                          ))}
+                          {winners.length > 1 && (
+                            <small className={styles.position}>P1 compartido</small>
+                          )}
+                        </div>
+                      </li>
+                    ))}
                   </ol>
                 </div>
               )}

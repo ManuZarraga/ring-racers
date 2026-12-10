@@ -10,6 +10,18 @@ beforeEach(() => {
   fetchApi.mockReset().mockImplementation(async (path) => {
     if (path === '/api/health') return Response.json({ status: 'ok' });
     if (path === '/api/dashboard') return Response.json({ activeCup: null });
+    if (path === '/api/drivers') {
+      return Response.json([
+        {
+          id: 'sonic',
+          name: 'Sonic',
+          iconPath: null,
+          portraitPath: '/assets/characters/portraits/sonic.png',
+          rankingIconPath: '/assets/characters/ranking/sonic.png',
+          minimapIconPath: '/assets/characters/minimap/sonic.png',
+        },
+      ]);
+    }
     if (path === '/api/tracks/emblematic') {
       return Response.json([{ id: 'speed-highway', name: 'Speed Highway', imagePath: null }]);
     }
@@ -63,5 +75,23 @@ describe('Navegación del campeonato', () => {
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
     expect(screen.getByRole('heading', { name: 'Ring Racers Championship' })).toBeInTheDocument();
+  });
+
+  it('muestra el retrato en el catálogo y abre la ficha con los tres recursos', async () => {
+    const { container } = renderApp('/pilotos');
+    const card = await screen.findByRole('link', { name: 'Sonic' });
+    expect(card.querySelector('img')).toHaveAttribute(
+      'src',
+      '/assets/characters/portraits/sonic.png',
+    );
+    fireEvent.click(card);
+    expect(await screen.findByRole('heading', { name: 'Sonic', level: 1 })).toBeInTheDocument();
+    expect(
+      Array.from(container.querySelectorAll('main img'), (image) => image.getAttribute('src')),
+    ).toEqual([
+      '/assets/characters/portraits/sonic.png',
+      '/assets/characters/ranking/sonic.png',
+      '/assets/characters/minimap/sonic.png',
+    ]);
   });
 });

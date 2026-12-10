@@ -6,13 +6,17 @@
 | `server`  | Express y Prisma 7 con el adaptador local de SQLite. Las rutas exponen DTO, el acceso a datos vive en repositorios y la inicialización transaccional en un servicio. |
 | `shared`  | Esquemas Zod que validan los contratos HTTP y tipos inferidos para los dos consumidores.                                                                             |
 
-El cliente usa una ruta relativa `/api`. Vite redirige `/api` y `/assets` a Express en loopback. El servidor publica el directorio `assets/` existente y Vite reserva `/bundles` para su compilación. Los endpoints futuros con mutaciones compartirán el manejo de errores, el punto de validación de entradas y el lugar para instalar middleware de autenticación en el router.
+El cliente usa una ruta relativa `/api`. Vite redirige `/api` y `/assets` a Express en loopback. El servidor publica el directorio `assets/` existente y Vite reserva `/bundles` para su compilación. Las mutaciones validan entradas con Zod y usan transacciones de Prisma.
 
-| Lectura                      | Respuesta inicial                                                     |
-| ---------------------------- | --------------------------------------------------------------------- |
-| `GET /api/health`            | Estado de la API tras comprobar que SQLite tiene el esquema de copas. |
-| `GET /api/dashboard`         | Número y nombre de la copa en curso, o `activeCup: null`.             |
-| `GET /api/tracks/emblematic` | Identificadores, nombres e imágenes de los circuitos emblemáticos.    |
+| Lectura                      | Respuesta inicial                                                                                                             |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/health`            | Estado de la API tras comprobar que SQLite tiene el esquema de copas.                                                         |
+| `GET /api/dashboard`         | Número y nombre de la copa en curso, o `activeCup: null`.                                                                     |
+| `GET /api/tracks/emblematic` | Identificadores, nombres e imágenes de los circuitos emblemáticos.                                                            |
+| `GET /api/drivers`           | Identificadores, nombres y rutas de las tres variantes gráficas de cada piloto. Incluye `iconPath` para registros anteriores. |
+| `GET /api/competition`       | Catálogo, alineaciones, copas, cortes de clasificación, estadísticas y galardones.                                            |
+
+El router de competición expone `POST /api/cups` y `PUT /api/cups/:id` para configurar Copas pendientes, `POST /api/cups/:id/start` y `POST /api/cups/:id/finish` para cambiar de estado, y `PUT` y `DELETE /api/races/:id/results` para guardar o retirar el orden de llegada. Administración usa `POST /api/catalog/:kind` y `PUT /api/catalog/lineup/:id`.
 
 ## Entidades e integridad
 
@@ -28,7 +32,15 @@ El cliente usa una ruta relativa `/api`. Vite redirige `/api` y `/assets` a Expr
 
 Los campos `recordedName` admiten la denominación histórica del participante en la copa. Las claves foráneas restringen borrados y actualizaciones referenciados. Los `CHECK` de la migración hacen cumplir estados de copa, posiciones positivas y un destinatario por galardón.
 
-Para las copas cuyo origen es `RESULTS`, las clasificaciones se calcularán al leer resultados. Para `OFFICIAL_ARCHIVE`, se usará el archivo oficial. Futuras victorias emblemáticas se derivarán de la posición 1 y la asociación del circuito en la misma consulta de palmarés, con una sola victoria por carrera. Los podios de copas finalizadas se derivarán de las clasificaciones correspondientes.
+En `RESULTS`, el backend calcula las clasificaciones al leer resultados y deriva las victorias emblemáticas y los dobletes. En `OFFICIAL_ARCHIVE`, los puntos por ronda permiten reconstruir los cortes. Los resultados finales usan los standings oficiales. `HistoricalRaceWinner` conserva ganadores parciales con procedencia y circuito opcional. `HistoricalTeamDoubleFinish` conserva recuentos por Copa.
+
+`TeamLineup` vincula el catálogo actual y `CupEntry` conserva la participación histórica. `GameCup` guarda el orden de la rotación y `Round` conserva el nombre que tenía cada Cup al programarla. El índice parcial de SQLite admite una Copa en curso. Las posiciones empatadas comparten rango.
+
+## Gráficos de pilotos
+
+`Driver` tiene tres rutas opcionales, `portraitPath`, `rankingIconPath` y `minimapIconPath`. El seed coteja el manifiesto `assets/characters.json` con el árbol de archivos y completa las rutas disponibles. Las fichas usan estas rutas a través de Express, tanto en desarrollo como desde el build servido con `vite preview`.
+
+`DriverImage` usa la variante solicitada, prueba otra imagen del mismo piloto si falla, y luego consulta el `iconPath` anterior. Si se agotan las rutas, muestra una silueta accesible. La matriz de archivos está en el [reporte de importación](import-report.md).
 
 ## Entorno local
 

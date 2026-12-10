@@ -22,23 +22,47 @@ enum StandingsSource {
 model Driver {
   id               String            @id @default(cuid())
   name             String            @unique
+  catalogKey       String?           @unique
   iconPath         String?
+  portraitPath     String?
+  rankingIconPath  String?
+  minimapIconPath  String?
   color            String?
   active           Boolean           @default(true)
   notes            String?
   entries          CupEntry[]
   historicalAwards HistoricalAward[]
+  lineup           TeamLineup?
 }
 
 model Team {
   id               String            @id @default(cuid())
   name             String            @unique
+  catalogKey       String?           @unique
   logoPath         String?
   primaryColor     String?
   secondaryColor   String?
   active           Boolean           @default(true)
   entries          CupTeam[]
   historicalAwards HistoricalAward[]
+  lineup           TeamLineup[]
+}
+
+model TeamLineup {
+  driverId String @id
+  teamId   String
+  driver   Driver @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  team     Team   @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([teamId])
+}
+
+model GameCup {
+  id            String  @id @default(cuid())
+  name          String  @unique
+  imagePath     String?
+  rotationOrder Int?    @unique
+  rounds        Round[]
 }
 
 model ScoringSystem {
@@ -67,6 +91,7 @@ model Cup {
   finishedAt       DateTime?
   scoringSystemId  String
   standingsSource  StandingsSource   @default(RESULTS)
+  archiveSource    String?
   scoringSystem    ScoringSystem     @relation(fields: [scoringSystemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   teams            CupTeam[]
   rounds           Round[]
@@ -83,6 +108,7 @@ model CupTeam {
   team         Team                   @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   drivers      CupEntry[]
   standing     HistoricalTeamStanding?
+  doubleFinish HistoricalTeamDoubleFinish?
 
   @@id([cupId, teamId])
   @@index([teamId])
@@ -98,6 +124,7 @@ model CupEntry {
   results      Result[]
   standing     HistoricalDriverStanding?
   roundScores  HistoricalRoundScore[]
+  wins         HistoricalRaceWinner[]
 
   @@id([cupId, driverId])
   @@unique([cupId, driverId, teamId])
@@ -109,9 +136,12 @@ model Round {
   cupId        String
   number       Int
   name         String
+  gameCupId    String?
+  gameCup      GameCup?               @relation(fields: [gameCupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   cup          Cup                    @relation(fields: [cupId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   races        Race[]
   roundScores  HistoricalRoundScore[]
+  recordedWinners HistoricalRaceWinner[]
 
   @@id([cupId, number])
 }
@@ -119,11 +149,13 @@ model Round {
 model Track {
   id           String     @id @default(cuid())
   name         String     @unique
+  catalogKey   String?    @unique
   imagePath    String?
   isEmblematic Boolean    @default(false)
   awardTypeId  String?    @unique
   awardType    AwardType? @relation(fields: [awardTypeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   races        Race[]
+  historicalWinners HistoricalRaceWinner[]
 }
 
 model Race {
@@ -192,6 +224,31 @@ model HistoricalRoundScore {
 
   @@id([cupId, roundNumber, driverId])
   @@index([cupId, driverId])
+}
+
+model HistoricalRaceWinner {
+  cupId       String
+  roundNumber Int
+  raceNumber  Int
+  driverId    String
+  trackId     String?
+  sourceKey   String    @unique
+  round       Round     @relation(fields: [cupId, roundNumber], references: [cupId, number], onDelete: Restrict, onUpdate: Restrict)
+  entry       CupEntry  @relation(fields: [cupId, driverId], references: [cupId, driverId], onDelete: Restrict, onUpdate: Restrict)
+  track       Track?    @relation(fields: [trackId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([cupId, roundNumber, raceNumber])
+  @@index([cupId, driverId])
+}
+
+model HistoricalTeamDoubleFinish {
+  cupId    String
+  teamId   String
+  quantity Int
+  source   String
+  team     CupTeam @relation(fields: [cupId, teamId], references: [cupId, teamId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([cupId, teamId])
 }
 
 model AwardType {

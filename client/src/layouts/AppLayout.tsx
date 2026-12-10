@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Flag, Menu, X } from 'lucide-react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { matchPath, NavLink, Outlet, useLocation } from 'react-router';
 import { healthQuery } from '../services/championship';
 import { navigation } from './navigation';
 import styles from './AppLayout.module.scss';
 
 export function AppLayout() {
   const { pathname } = useLocation();
-  const title = navigation.find((item) => item.path === pathname)?.title ?? 'Página no encontrada';
+  const title =
+    navigation.find(({ path }) => matchPath({ path, end: path === '/' }, pathname))?.title ??
+    'Página no encontrada';
   const [menuOpen, setMenuOpen] = useState(false);
   const health = useQuery(healthQuery);
   const connection = health.isError

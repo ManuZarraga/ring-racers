@@ -3,14 +3,24 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+import { driversSchema } from '@ring-racers/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
+import { seedDriverAssets } from '../src/services/seed-driver-assets.js';
 import { seedFoundation } from '../src/services/seed-foundation.js';
 
 const migration = new URL(
   '../prisma/migrations/20261209000000_initial/migration.sql',
+  import.meta.url,
+);
+const imageMigration = new URL(
+  '../prisma/migrations/20261210000000_driver_image_variants/migration.sql',
+  import.meta.url,
+);
+const competitionMigration = new URL(
+  '../prisma/migrations/20261210010000_competition/migration.sql',
   import.meta.url,
 );
 
@@ -24,11 +34,17 @@ beforeAll(async () => {
   const sqlite = new DatabaseSync(file);
   try {
     sqlite.exec(await readFile(migration, 'utf8'));
+    sqlite
+      .prepare('INSERT INTO "Driver" ("id", "name", "iconPath") VALUES (?, ?, ?)')
+      .run('legacy-robotnik', 'Dr. Eggman', '/assets/legacy-robotnik.png');
+    sqlite.exec(await readFile(imageMigration, 'utf8'));
+    sqlite.exec(await readFile(competitionMigration, 'utf8'));
   } finally {
     sqlite.close();
   }
   database = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: file }) });
   await seedFoundation(database);
+  await seedDriverAssets(database);
 });
 
 afterAll(async () => {
@@ -64,6 +80,57 @@ describe('Fundación de la API y SQLite', () => {
       .get('/assets/tracks/RR_SpeedHighway_PICTURE.png')
       .expect('Content-Type', /image\/png/)
       .expect(200);
+  });
+
+  it('asocia los 78 sprites y conserva la identidad y el icono anteriores a la migración', async () => {
+    const api = request(createApp(database));
+    const response = await api.get('/api/drivers').expect(200);
+    const drivers = driversSchema.parse(response.body);
+    expect(drivers).toHaveLength(26);
+    expect(
+      drivers.every(
+        ({ portraitPath, rankingIconPath, minimapIconPath }) =>
+          portraitPath && rankingIconPath && minimapIconPath,
+      ),
+    ).toBe(true);
+    const robotnik = drivers.find((driver) => driver.name === 'Dr. Robotnik');
+    expect(robotnik).toEqual({
+      id: 'legacy-robotnik',
+      name: 'Dr. Robotnik',
+      iconPath: '/assets/legacy-robotnik.png',
+      portraitPath: '/assets/characters/portraits/dr-robotnik.png',
+      rankingIconPath: '/assets/characters/ranking/dr-robotnik.png',
+      minimapIconPath: '/assets/characters/minimap/dr-robotnik.png',
+    });
+
+    for (const variant of ['portraits', 'ranking', 'minimap']) {
+      await api
+        .get(`/assets/characters/${variant}/dr-robotnik.png`)
+        .expect('Content-Type', /image\/png/)
+        .expect(200);
+    }
+  });
+
+  it('repite la asociación de imágenes sin duplicar pilotos ni sustituir rutas asignadas', async () => {
+    const name = 'Sonic';
+    const customPath = '/assets/custom-sonic.png';
+    const driver = await database.driver.update({
+      where: { name },
+      data: { portraitPath: customPath },
+    });
+    try {
+      await seedDriverAssets(database);
+      expect(await database.driver.count()).toBe(26);
+      expect(await database.driver.findUnique({ where: { name } })).toMatchObject({
+        id: driver.id,
+        portraitPath: customPath,
+      });
+    } finally {
+      await database.driver.update({
+        where: { name },
+        data: { portraitPath: '/assets/characters/portraits/sonic.png' },
+      });
+    }
   });
 
   it('guarda la escala oficial una vez y preserva los cambios de catálogo al repetir el seed', async () => {

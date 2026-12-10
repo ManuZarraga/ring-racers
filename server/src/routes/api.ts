@@ -1,7 +1,14 @@
 import type { PrismaClient } from '../generated/prisma/client.js';
 import { Router } from 'express';
-import { dashboardSchema, emblematicTracksSchema, healthSchema } from '@ring-racers/shared';
+import {
+  dashboardSchema,
+  driversSchema,
+  emblematicTracksSchema,
+  healthSchema,
+} from '@ring-racers/shared';
 import { findActiveCup, listEmblematicTracks } from '../repositories/championship.js';
+import { listDrivers } from '../repositories/drivers.js';
+import { createCompetitionRouter } from './competition.js';
 
 export function createApiRouter(database: PrismaClient) {
   const router = Router();
@@ -21,5 +28,9 @@ export function createApiRouter(database: PrismaClient) {
     response.json(emblematicTracksSchema.parse(tracks));
   });
 
-  return router;
+  router.get('/drivers', async (_request, response) => {
+    response.json(driversSchema.parse(await listDrivers(database)));
+  });
+
+  return router.use(createCompetitionRouter(database));
 }

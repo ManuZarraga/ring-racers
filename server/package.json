@@ -9,6 +9,9 @@
     "start": "node dist/index.js",
     "test": "vitest run",
     "db:generate": "prisma generate",
+    "audit:driver-assets": "tsx prisma/report-driver-assets.ts",
+    "import:history:dry-run": "tsx prisma/import-history.ts",
+    "import:history": "tsx prisma/import-history.ts --apply",
     "db:setup": "prisma generate && tsx prisma/prepare-database.ts && prisma migrate deploy && tsx prisma/seed.ts"
   },
   "dependencies": {

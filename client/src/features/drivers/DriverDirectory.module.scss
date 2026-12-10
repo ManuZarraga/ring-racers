@@ -1,0 +1,64 @@
+.directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font: 700 1.35rem/1.12 var(--display-font);
+
+  > svg {
+    color: var(--muted);
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    > svg {
+      color: var(--accent);
+    }
+  }
+}
+
+.back {
+  margin-block-end: 1rem;
+}
+
+.history {
+  margin-block-start: 1rem;
+}
+
+.sprites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--border);
+
+  > div {
+    display: grid;
+    gap: 0.65rem;
+    justify-items: start;
+    align-content: start;
+    padding: 1.2rem;
+    background: var(--surface);
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  dd {
+    margin: 0;
+  }
+}

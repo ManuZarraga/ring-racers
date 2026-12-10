@@ -1,0 +1,39 @@
+.image {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--driver-image-size, var(--variant-size));
+  aspect-ratio: 1;
+  vertical-align: middle;
+
+  &[data-variant='portrait'] {
+    --variant-size: 64px;
+  }
+  &[data-variant='ranking'] {
+    --variant-size: 32px;
+  }
+  &[data-variant='minimap'] {
+    --variant-size: 24px;
+  }
+
+  img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--muted);
+  background: var(--surface-hover);
+
+  svg {
+    inline-size: 60%;
+    block-size: 60%;
+  }
+}

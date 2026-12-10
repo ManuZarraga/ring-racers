@@ -1,0 +1,5205 @@
+{
+  "sha256": "8ade5dd3bc2e55a07ba97a14eb2b9bb4008c39ab5a17bd2d2e670d80e451a197",
+  "cups": [
+    {
+      "number": 1,
+      "rounds": [
+        {
+          "name": "Ring Cup",
+          "rawName": "Ring Cup",
+          "source": "COPA 1!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Jet",
+              "source": "Standings COPA1!I3#6"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Fang",
+              "source": "Standings COPA1!I3#7"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Mecha Sonic",
+              "source": "Standings COPA1!I3#8"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Shadow",
+              "source": "Standings COPA1!J3#9"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Knuckles",
+              "source": "Standings COPA1!J3#11"
+            }
+          ]
+        },
+        {
+          "name": "Sneaker Cup",
+          "rawName": "Sneaker Cup",
+          "source": "COPA 1!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Tails",
+              "source": "Standings COPA1!I5#17"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Vector",
+              "source": "Standings COPA1!I6#18"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Silver",
+              "source": "Standings COPA1!I6#19"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Knuckles",
+              "source": "Standings COPA1!J6#20"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Blaze",
+              "source": "Standings COPA1!J6#21"
+            }
+          ]
+        },
+        {
+          "name": "Spring Cup",
+          "rawName": "Spring Cup",
+          "source": "COPA 1!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Jet",
+              "source": "Standings COPA1!I9#22"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Fang",
+              "source": "Standings COPA1!I9#24"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Tails",
+              "source": "Standings COPA1!I8#25"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Sonic",
+              "source": "Standings COPA1!J9#27"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Blaze",
+              "source": "Standings COPA1!J9#28"
+            }
+          ]
+        },
+        {
+          "name": "Barrier Cup",
+          "rawName": "Barrier Cup",
+          "source": "COPA 1!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Espio",
+              "source": "Standings COPA1!I12#10"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Vector",
+              "source": "Standings COPA1!I12#12"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Blaze",
+              "source": "Standings COPA1!I12#13"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Espio",
+              "source": "Standings COPA1!J12#14"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Metal Sonic",
+              "source": "Standings COPA1!J12#15"
+            }
+          ]
+        },
+        {
+          "name": "Invincible Cup",
+          "rawName": "Invincible Cup",
+          "source": "COPA 1!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Tails",
+              "source": "Standings COPA1!I15#26"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Blaze",
+              "source": "Standings COPA1!I15#29"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Espio",
+              "source": "Standings COPA1!I15#30"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Silver",
+              "source": "Standings COPA1!J15#31"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Vector",
+              "source": "Standings COPA1!J15#32"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 365,
+          "source": "COPA 1!J4",
+          "scores": [
+            {
+              "points": 68,
+              "source": "COPA 1!E4"
+            },
+            {
+              "points": 70,
+              "source": "COPA 1!F4"
+            },
+            {
+              "points": 67,
+              "source": "COPA 1!G4"
+            },
+            {
+              "points": 92,
+              "source": "COPA 1!H4"
+            },
+            {
+              "points": 68,
+              "source": "COPA 1!I4"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 349,
+          "source": "COPA 1!J18",
+          "scores": [
+            {
+              "points": 80,
+              "source": "COPA 1!E18"
+            },
+            {
+              "points": 74,
+              "source": "COPA 1!F18"
+            },
+            {
+              "points": 62,
+              "source": "COPA 1!G18"
+            },
+            {
+              "points": 32,
+              "source": "COPA 1!H18"
+            },
+            {
+              "points": 101,
+              "source": "COPA 1!I18"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 310,
+          "source": "COPA 1!J6",
+          "scores": [
+            {
+              "points": 30,
+              "source": "COPA 1!E6"
+            },
+            {
+              "points": 66,
+              "source": "COPA 1!F6"
+            },
+            {
+              "points": 88,
+              "source": "COPA 1!G6"
+            },
+            {
+              "points": 64,
+              "source": "COPA 1!H6"
+            },
+            {
+              "points": 62,
+              "source": "COPA 1!I6"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Metal Sonic",
+          "literal": "Metal Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 309,
+          "source": "COPA 1!J20",
+          "scores": [
+            {
+              "points": 61,
+              "source": "COPA 1!E20"
+            },
+            {
+              "points": 46,
+              "source": "COPA 1!F20"
+            },
+            {
+              "points": 50,
+              "source": "COPA 1!G20"
+            },
+            {
+              "points": 81,
+              "source": "COPA 1!H20"
+            },
+            {
+              "points": 71,
+              "source": "COPA 1!I20"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 306,
+          "source": "COPA 1!J12",
+          "scores": [
+            {
+              "points": 48,
+              "source": "COPA 1!E12"
+            },
+            {
+              "points": 55,
+              "source": "COPA 1!F12"
+            },
+            {
+              "points": 72,
+              "source": "COPA 1!G12"
+            },
+            {
+              "points": 55,
+              "source": "COPA 1!H12"
+            },
+            {
+              "points": 76,
+              "source": "COPA 1!I12"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 305,
+          "source": "COPA 1!J16",
+          "scores": [
+            {
+              "points": 84,
+              "source": "COPA 1!E16"
+            },
+            {
+              "points": 35,
+              "source": "COPA 1!F16"
+            },
+            {
+              "points": 63,
+              "source": "COPA 1!G16"
+            },
+            {
+              "points": 60,
+              "source": "COPA 1!H16"
+            },
+            {
+              "points": 63,
+              "source": "COPA 1!I16"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Sonic",
+          "literal": "Sonic",
+          "team": "Akcell",
+          "points": 305,
+          "source": "COPA 1!J8",
+          "scores": [
+            {
+              "points": 34,
+              "source": "COPA 1!E8"
+            },
+            {
+              "points": 64,
+              "source": "COPA 1!F8"
+            },
+            {
+              "points": 78,
+              "source": "COPA 1!G8"
+            },
+            {
+              "points": 55,
+              "source": "COPA 1!H8"
+            },
+            {
+              "points": 74,
+              "source": "COPA 1!I8"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Fang",
+          "literal": "Fang",
+          "team": "Huntersnatch",
+          "points": 298,
+          "source": "COPA 1!J26",
+          "scores": [
+            {
+              "points": 77,
+              "source": "COPA 1!E26"
+            },
+            {
+              "points": 69,
+              "source": "COPA 1!F26"
+            },
+            {
+              "points": 56,
+              "source": "COPA 1!G26"
+            },
+            {
+              "points": 55,
+              "source": "COPA 1!H26"
+            },
+            {
+              "points": 41,
+              "source": "COPA 1!I26"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Knuckles",
+          "literal": "Knuckles",
+          "team": "Huntersnatch",
+          "points": 292,
+          "source": "COPA 1!J24",
+          "scores": [
+            {
+              "points": 55,
+              "source": "COPA 1!E24"
+            },
+            {
+              "points": 70,
+              "source": "COPA 1!F24"
+            },
+            {
+              "points": 44,
+              "source": "COPA 1!G24"
+            },
+            {
+              "points": 76,
+              "source": "COPA 1!H24"
+            },
+            {
+              "points": 47,
+              "source": "COPA 1!I24"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Robotnik",
+          "team": "Xtreme Tech",
+          "points": 266,
+          "source": "COPA 1!J14",
+          "scores": [
+            {
+              "points": 57,
+              "source": "COPA 1!E14"
+            },
+            {
+              "points": 64,
+              "source": "COPA 1!F14"
+            },
+            {
+              "points": 43,
+              "source": "COPA 1!G14"
+            },
+            {
+              "points": 44,
+              "source": "COPA 1!H14"
+            },
+            {
+              "points": 58,
+              "source": "COPA 1!I14"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Jet",
+          "literal": "Jet",
+          "team": "Babylon",
+          "points": 266,
+          "source": "COPA 1!J28",
+          "scores": [
+            {
+              "points": 73,
+              "source": "COPA 1!E28"
+            },
+            {
+              "points": 63,
+              "source": "COPA 1!F28"
+            },
+            {
+              "points": 55,
+              "source": "COPA 1!G28"
+            },
+            {
+              "points": 45,
+              "source": "COPA 1!H28"
+            },
+            {
+              "points": 30,
+              "source": "COPA 1!I28"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Mighty",
+          "literal": "Mighty",
+          "team": "Babylon",
+          "points": 248,
+          "source": "COPA 1!J30",
+          "scores": [
+            {
+              "points": 53,
+              "source": "COPA 1!E30"
+            },
+            {
+              "points": 44,
+              "source": "COPA 1!F30"
+            },
+            {
+              "points": 29,
+              "source": "COPA 1!G30"
+            },
+            {
+              "points": 70,
+              "source": "COPA 1!H30"
+            },
+            {
+              "points": 52,
+              "source": "COPA 1!I30"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Mecha Sonic",
+          "literal": "Mecha Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 222,
+          "source": "COPA 1!J22",
+          "scores": [
+            {
+              "points": 38,
+              "source": "COPA 1!E22"
+            },
+            {
+              "points": 34,
+              "source": "COPA 1!F22"
+            },
+            {
+              "points": 64,
+              "source": "COPA 1!G22"
+            },
+            {
+              "points": 48,
+              "source": "COPA 1!H22"
+            },
+            {
+              "points": 38,
+              "source": "COPA 1!I22"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Shadow",
+          "literal": "Shadow",
+          "team": "Akcell",
+          "points": 185,
+          "source": "COPA 1!J10",
+          "scores": [
+            {
+              "points": 45,
+              "source": "COPA 1!E10"
+            },
+            {
+              "points": 46,
+              "source": "COPA 1!F10"
+            },
+            {
+              "points": 32,
+              "source": "COPA 1!G10"
+            },
+            {
+              "points": 38,
+              "source": "COPA 1!H10"
+            },
+            {
+              "points": 24,
+              "source": "COPA 1!I10"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Chaotix",
+          "points": 675,
+          "source": "COPA 1!L4",
+          "logoSource": "COPA 1!N4#47",
+          "position": 1
+        },
+        {
+          "name": "Futtur",
+          "points": 654,
+          "source": "COPA 1!L16",
+          "logoSource": "COPA 1!N15#2",
+          "position": 2
+        },
+        {
+          "name": "Huntersnatch",
+          "points": 590,
+          "source": "COPA 1!L24",
+          "logoSource": "COPA 1!N24#52",
+          "position": 3
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 572,
+          "source": "COPA 1!L12",
+          "logoSource": "COPA 1!N12#49",
+          "position": 4
+        },
+        {
+          "name": "Hi-Spec Robo",
+          "points": 531,
+          "source": "COPA 1!L20",
+          "logoSource": "COPA 1!N20#51",
+          "position": 5
+        },
+        {
+          "name": "Babylon",
+          "points": 514,
+          "source": "COPA 1!L28",
+          "logoSource": "COPA 1!N28#3",
+          "position": 6
+        },
+        {
+          "name": "Akcell",
+          "points": 490,
+          "source": "COPA 1!L8",
+          "logoSource": "COPA 1!N8#48",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Chaotix",
+          "sources": ["Standings COPA1!M2#2"]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "rounds": [
+        {
+          "name": "Emerald Cup",
+          "rawName": "Emerald Cup",
+          "source": "COPA 2!E2",
+          "winners": [
+            {
+              "raceNumber": 2,
+              "driver": "Emerl",
+              "source": "Standings COPA2!I3#76"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Vector",
+              "source": "Standings COPA2!I3#77"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Mecha Sonic",
+              "source": "Standings COPA2!J3#79"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Vector",
+              "source": "Standings COPA2!J3#80"
+            }
+          ]
+        },
+        {
+          "name": "Extra Cup",
+          "rawName": "Extra Cup",
+          "source": "COPA 2!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Blaze",
+              "source": "Standings COPA2!I6#84"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Mighty",
+              "source": "Standings COPA2!I6#85"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Metal Sonic",
+              "source": "Standings COPA2!I6#86"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Tails",
+              "source": "Standings COPA2!J6#87"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Emerl",
+              "source": "Standings COPA2!K6#88"
+            }
+          ]
+        },
+        {
+          "name": "SPB Cup",
+          "rawName": "SPB Cup",
+          "source": "COPA 2!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Emerl",
+              "source": "Standings COPA2!I9#91"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Mecha Sonic",
+              "source": "Standings COPA2!I9#90"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Espio",
+              "source": "Standings COPA2!I9#92"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Vector",
+              "source": "Standings COPA2!J9#93"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Mighty",
+              "source": "Standings COPA2!K9#94"
+            }
+          ]
+        },
+        {
+          "name": "Rocket Cup",
+          "rawName": "Rocket Cup",
+          "source": "COPA 2!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Vector",
+              "source": "Standings COPA2!I12#96"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Dr. Robotnik",
+              "source": "Standings COPA2!I12#97"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Emerl",
+              "source": "Standings COPA2!I12#98"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Blaze",
+              "source": "Standings COPA2!J12#99"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Fang",
+              "source": "Standings COPA2!K12#100"
+            }
+          ]
+        },
+        {
+          "name": "Aqua Cup",
+          "rawName": "Aqua Cup",
+          "source": "COPA 2!I2",
+          "winners": [
+            {
+              "raceNumber": 2,
+              "driver": "Espio",
+              "source": "Standings COPA2!I15#103"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Vector",
+              "source": "Standings COPA2!I15#105"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Vector",
+              "source": "Standings COPA2!J15#106"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Rouge",
+              "source": "Standings COPA2!K15#107"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 422,
+          "source": "COPA 2!J8",
+          "scores": [
+            {
+              "points": 69,
+              "source": "COPA 2!E8"
+            },
+            {
+              "points": 105,
+              "source": "COPA 2!F8"
+            },
+            {
+              "points": 81,
+              "source": "COPA 2!G8"
+            },
+            {
+              "points": 95,
+              "source": "COPA 2!H8"
+            },
+            {
+              "points": 72,
+              "source": "COPA 2!I8"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 412,
+          "source": "COPA 2!J6",
+          "scores": [
+            {
+              "points": 85,
+              "source": "COPA 2!E6"
+            },
+            {
+              "points": 63,
+              "source": "COPA 2!F6"
+            },
+            {
+              "points": 93,
+              "source": "COPA 2!G6"
+            },
+            {
+              "points": 77,
+              "source": "COPA 2!H6"
+            },
+            {
+              "points": 94,
+              "source": "COPA 2!I6"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Robotnik",
+          "team": "Xtreme Tech",
+          "points": 341,
+          "source": "COPA 2!J14",
+          "scores": [
+            {
+              "points": 57,
+              "source": "COPA 2!E14"
+            },
+            {
+              "points": 53,
+              "source": "COPA 2!F14"
+            },
+            {
+              "points": 82,
+              "source": "COPA 2!G14"
+            },
+            {
+              "points": 83,
+              "source": "COPA 2!H14"
+            },
+            {
+              "points": 66,
+              "source": "COPA 2!I14"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Mecha Sonic",
+          "literal": "Mecha Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 301,
+          "source": "COPA 2!J22",
+          "scores": [
+            {
+              "points": 56,
+              "source": "COPA 2!E22"
+            },
+            {
+              "points": 64,
+              "source": "COPA 2!F22"
+            },
+            {
+              "points": 77,
+              "source": "COPA 2!G22"
+            },
+            {
+              "points": 56,
+              "source": "COPA 2!H22"
+            },
+            {
+              "points": 48,
+              "source": "COPA 2!I22"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Knuckles",
+          "literal": "Knuckles",
+          "team": "Huntersnatch",
+          "points": 295,
+          "source": "COPA 2!J24",
+          "scores": [
+            {
+              "points": 76,
+              "source": "COPA 2!E24"
+            },
+            {
+              "points": 42,
+              "source": "COPA 2!F24"
+            },
+            {
+              "points": 58,
+              "source": "COPA 2!G24"
+            },
+            {
+              "points": 61,
+              "source": "COPA 2!H24"
+            },
+            {
+              "points": 58,
+              "source": "COPA 2!I24"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 291,
+          "source": "COPA 2!J10",
+          "scores": [
+            {
+              "points": 53,
+              "source": "COPA 2!E10"
+            },
+            {
+              "points": 78,
+              "source": "COPA 2!F10"
+            },
+            {
+              "points": 29,
+              "source": "COPA 2!G10"
+            },
+            {
+              "points": 49,
+              "source": "COPA 2!H10"
+            },
+            {
+              "points": 82,
+              "source": "COPA 2!I10"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 290,
+          "source": "COPA 2!J16",
+          "scores": [
+            {
+              "points": 48,
+              "source": "COPA 2!E16"
+            },
+            {
+              "points": 59,
+              "source": "COPA 2!F16"
+            },
+            {
+              "points": 80,
+              "source": "COPA 2!G16"
+            },
+            {
+              "points": 47,
+              "source": "COPA 2!H16"
+            },
+            {
+              "points": 56,
+              "source": "COPA 2!I16"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Fang",
+          "literal": "Fang",
+          "team": "Huntersnatch",
+          "points": 277,
+          "source": "COPA 2!J26",
+          "scores": [
+            {
+              "points": 46,
+              "source": "COPA 2!E26"
+            },
+            {
+              "points": 59,
+              "source": "COPA 2!F26"
+            },
+            {
+              "points": 55,
+              "source": "COPA 2!G26"
+            },
+            {
+              "points": 72,
+              "source": "COPA 2!H26"
+            },
+            {
+              "points": 45,
+              "source": "COPA 2!I26"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 270,
+          "source": "COPA 2!J4",
+          "scores": [
+            {
+              "points": 84,
+              "source": "COPA 2!E4"
+            },
+            {
+              "points": 28,
+              "source": "COPA 2!F4"
+            },
+            {
+              "points": 57,
+              "source": "COPA 2!G4"
+            },
+            {
+              "points": 44,
+              "source": "COPA 2!H4"
+            },
+            {
+              "points": 57,
+              "source": "COPA 2!I4"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 252,
+          "source": "COPA 2!J12",
+          "scores": [
+            {
+              "points": 63,
+              "source": "COPA 2!E12"
+            },
+            {
+              "points": 56,
+              "source": "COPA 2!F12"
+            },
+            {
+              "points": 40,
+              "source": "COPA 2!G12"
+            },
+            {
+              "points": 46,
+              "source": "COPA 2!H12"
+            },
+            {
+              "points": 47,
+              "source": "COPA 2!I12"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Mighty",
+          "literal": "Mighty",
+          "team": "Babylon",
+          "points": 244,
+          "source": "COPA 2!J30",
+          "scores": [
+            {
+              "points": 57,
+              "source": "COPA 2!E30"
+            },
+            {
+              "points": 62,
+              "source": "COPA 2!F30"
+            },
+            {
+              "points": 49,
+              "source": "COPA 2!G30"
+            },
+            {
+              "points": 30,
+              "source": "COPA 2!H30"
+            },
+            {
+              "points": 46,
+              "source": "COPA 2!I30"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Metal Sonic",
+          "literal": "Metal Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 243,
+          "source": "COPA 2!J20",
+          "scores": [
+            {
+              "points": 47,
+              "source": "COPA 2!E20"
+            },
+            {
+              "points": 46,
+              "source": "COPA 2!F20"
+            },
+            {
+              "points": 31,
+              "source": "COPA 2!G20"
+            },
+            {
+              "points": 53,
+              "source": "COPA 2!H20"
+            },
+            {
+              "points": 66,
+              "source": "COPA 2!I20"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Jet",
+          "literal": "Jet",
+          "team": "Babylon",
+          "points": 212,
+          "source": "COPA 2!J28",
+          "scores": [
+            {
+              "points": 16,
+              "source": "COPA 2!E28"
+            },
+            {
+              "points": 37,
+              "source": "COPA 2!F28"
+            },
+            {
+              "points": 28,
+              "source": "COPA 2!G28"
+            },
+            {
+              "points": 82,
+              "source": "COPA 2!H28"
+            },
+            {
+              "points": 49,
+              "source": "COPA 2!I28"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 191,
+          "source": "COPA 2!J18",
+          "scores": [
+            {
+              "points": 48,
+              "source": "COPA 2!E18"
+            },
+            {
+              "points": 53,
+              "source": "COPA 2!F18"
+            },
+            {
+              "points": 41,
+              "source": "COPA 2!G18"
+            },
+            {
+              "points": 30,
+              "source": "COPA 2!H18"
+            },
+            {
+              "points": 19,
+              "source": "COPA 2!I18"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Gyzoid",
+          "points": 713,
+          "source": "COPA 2!L8",
+          "logoSource": "COPA 2!N8#27",
+          "position": 1
+        },
+        {
+          "name": "Chaotix",
+          "points": 682,
+          "source": "COPA 2!L4",
+          "logoSource": "COPA 2!N4#17",
+          "position": 2
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 593,
+          "source": "COPA 2!L12",
+          "logoSource": "COPA 2!N12#28",
+          "position": 3
+        },
+        {
+          "name": "Huntersnatch",
+          "points": 572,
+          "source": "COPA 2!L24",
+          "logoSource": "COPA 2!N24#21",
+          "position": 4
+        },
+        {
+          "name": "Hi-Spec Robo",
+          "points": 544,
+          "source": "COPA 2!L20",
+          "logoSource": "COPA 2!N20#29",
+          "position": 5
+        },
+        {
+          "name": "Futtur",
+          "points": 481,
+          "source": "COPA 2!L16",
+          "logoSource": "COPA 2!N15#22",
+          "position": 6
+        },
+        {
+          "name": "Babylon",
+          "points": 456,
+          "source": "COPA 2!L28",
+          "logoSource": "COPA 2!N28#23",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Chaotix",
+          "sources": ["Standings COPA2!M3#104"]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "rounds": [
+        {
+          "name": "Lightning Cup",
+          "rawName": "Lightning Cup",
+          "source": "COPA 3!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Maruyama",
+              "source": "Standings COPA3!I3#8"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Maruyama",
+              "source": "Standings COPA3!I3#10"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Dr. Robotnik",
+              "source": "Standings COPA3!I3#11"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA3!J3#27"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Maruyama",
+              "source": "Standings COPA3!K3#36"
+            }
+          ]
+        },
+        {
+          "name": "Flame Cup",
+          "rawName": "Flame Cup",
+          "source": "COPA 3!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Fang",
+              "source": "Standings COPA3!I6#38"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Blaze",
+              "source": "Standings COPA3!I6#40"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA3!I6#41"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA3!J6#44"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Knuckles",
+              "source": "Standings COPA3!K6#45"
+            }
+          ]
+        },
+        {
+          "name": "Super Cup",
+          "rawName": "Super Cup",
+          "source": "COPA 3!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Silver",
+              "source": "Standings COPA3!I9#47"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Maruyama",
+              "source": "Standings COPA3!I9#48"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA3!I9#49"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Knuckles",
+              "source": "Standings COPA3!J9#50"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Metal Sonic",
+              "source": "Standings COPA3!K9#51"
+            }
+          ]
+        },
+        {
+          "name": "Egg Cup",
+          "rawName": "Egg Cup",
+          "source": "COPA 3!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Rouge",
+              "source": "Standings COPA3!I12#52"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Knuckles",
+              "source": "Standings COPA3!I12#54"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA3!J12#55"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Silver",
+              "source": "Standings COPA3!J12#56"
+            }
+          ]
+        },
+        {
+          "name": "Goggles Cup",
+          "rawName": "Goggles Cup",
+          "source": "COPA 3!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Blaze",
+              "source": "Standings COPA3!I15#58"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Dr. Robotnik",
+              "source": "Standings COPA3!I15#59"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Maruyama",
+              "source": "Standings COPA3!I15#61"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Blaze",
+              "source": "Standings COPA3!J15#62"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Vector",
+              "source": "Standings COPA3!J15#63"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 413,
+          "source": "COPA 3!J30",
+          "scores": [
+            {
+              "points": 83,
+              "source": "COPA 3!E30"
+            },
+            {
+              "points": 96,
+              "source": "COPA 3!F30"
+            },
+            {
+              "points": 89,
+              "source": "COPA 3!G30"
+            },
+            {
+              "points": 61,
+              "source": "COPA 3!H30"
+            },
+            {
+              "points": 84,
+              "source": "COPA 3!I30"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 389,
+          "source": "COPA 3!J28",
+          "scores": [
+            {
+              "points": 91,
+              "source": "COPA 3!E28"
+            },
+            {
+              "points": 82,
+              "source": "COPA 3!F28"
+            },
+            {
+              "points": 79,
+              "source": "COPA 3!G28"
+            },
+            {
+              "points": 36,
+              "source": "COPA 3!H28"
+            },
+            {
+              "points": 101,
+              "source": "COPA 3!I28"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 350,
+          "source": "COPA 3!J16",
+          "scores": [
+            {
+              "points": 75,
+              "source": "COPA 3!E16"
+            },
+            {
+              "points": 71,
+              "source": "COPA 3!F16"
+            },
+            {
+              "points": 65,
+              "source": "COPA 3!G16"
+            },
+            {
+              "points": 37,
+              "source": "COPA 3!H16"
+            },
+            {
+              "points": 102,
+              "source": "COPA 3!I16"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Knuckles",
+          "literal": "Knuckles",
+          "team": "Huntersnatch",
+          "points": 323,
+          "source": "COPA 3!J24",
+          "scores": [
+            {
+              "points": 47,
+              "source": "COPA 3!E24"
+            },
+            {
+              "points": 103,
+              "source": "COPA 3!F24"
+            },
+            {
+              "points": 59,
+              "source": "COPA 3!G24"
+            },
+            {
+              "points": 71,
+              "source": "COPA 3!H24"
+            },
+            {
+              "points": 43,
+              "source": "COPA 3!I24"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Eggman",
+          "team": "Xtreme Tech",
+          "points": 311,
+          "source": "COPA 3!J14",
+          "scores": [
+            {
+              "points": 50,
+              "source": "COPA 3!E14"
+            },
+            {
+              "points": 56,
+              "source": "COPA 3!F14"
+            },
+            {
+              "points": 66,
+              "source": "COPA 3!G14"
+            },
+            {
+              "points": 62,
+              "source": "COPA 3!H14"
+            },
+            {
+              "points": 77,
+              "source": "COPA 3!I14"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 286,
+          "source": "COPA 3!J12",
+          "scores": [
+            {
+              "points": 37,
+              "source": "COPA 3!E12"
+            },
+            {
+              "points": 45,
+              "source": "COPA 3!F12"
+            },
+            {
+              "points": 61,
+              "source": "COPA 3!G12"
+            },
+            {
+              "points": 62,
+              "source": "COPA 3!H12"
+            },
+            {
+              "points": 81,
+              "source": "COPA 3!I12"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 254,
+          "source": "COPA 3!J10",
+          "scores": [
+            {
+              "points": 76,
+              "source": "COPA 3!E10"
+            },
+            {
+              "points": 38,
+              "source": "COPA 3!F10"
+            },
+            {
+              "points": 60,
+              "source": "COPA 3!G10"
+            },
+            {
+              "points": 59,
+              "source": "COPA 3!H10"
+            },
+            {
+              "points": 21,
+              "source": "COPA 3!I10"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 245,
+          "source": "COPA 3!J8",
+          "scores": [
+            {
+              "points": 58,
+              "source": "COPA 3!E8"
+            },
+            {
+              "points": 58,
+              "source": "COPA 3!F8"
+            },
+            {
+              "points": 64,
+              "source": "COPA 3!G8"
+            },
+            {
+              "points": 48,
+              "source": "COPA 3!H8"
+            },
+            {
+              "points": 17,
+              "source": "COPA 3!I8"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 229,
+          "source": "COPA 3!J18",
+          "scores": [
+            {
+              "points": 46,
+              "source": "COPA 3!E18"
+            },
+            {
+              "points": 33,
+              "source": "COPA 3!F18"
+            },
+            {
+              "points": 53,
+              "source": "COPA 3!G18"
+            },
+            {
+              "points": 61,
+              "source": "COPA 3!H18"
+            },
+            {
+              "points": 36,
+              "source": "COPA 3!I18"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Fang",
+          "literal": "Fang",
+          "team": "Huntersnatch",
+          "points": 228,
+          "source": "COPA 3!J26",
+          "scores": [
+            {
+              "points": 53,
+              "source": "COPA 3!E26"
+            },
+            {
+              "points": 38,
+              "source": "COPA 3!F26"
+            },
+            {
+              "points": 35,
+              "source": "COPA 3!G26"
+            },
+            {
+              "points": 54,
+              "source": "COPA 3!H26"
+            },
+            {
+              "points": 48,
+              "source": "COPA 3!I26"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Metal Sonic",
+          "literal": "Metal Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 219,
+          "source": "COPA 3!J20",
+          "scores": [
+            {
+              "points": 30,
+              "source": "COPA 3!E20"
+            },
+            {
+              "points": 54,
+              "source": "COPA 3!F20"
+            },
+            {
+              "points": 51,
+              "source": "COPA 3!G20"
+            },
+            {
+              "points": 50,
+              "source": "COPA 3!H20"
+            },
+            {
+              "points": 34,
+              "source": "COPA 3!I20"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 217,
+          "source": "COPA 3!J4",
+          "scores": [
+            {
+              "points": 59,
+              "source": "COPA 3!E4"
+            },
+            {
+              "points": 45,
+              "source": "COPA 3!F4"
+            },
+            {
+              "points": 43,
+              "source": "COPA 3!G4"
+            },
+            {
+              "points": 7,
+              "source": "COPA 3!H4"
+            },
+            {
+              "points": 63,
+              "source": "COPA 3!I4"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 210,
+          "source": "COPA 3!J6",
+          "scores": [
+            {
+              "points": 36,
+              "source": "COPA 3!E6"
+            },
+            {
+              "points": 51,
+              "source": "COPA 3!F6"
+            },
+            {
+              "points": 46,
+              "source": "COPA 3!G6"
+            },
+            {
+              "points": 19,
+              "source": "COPA 3!H6"
+            },
+            {
+              "points": 58,
+              "source": "COPA 3!I6"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Mecha Sonic",
+          "literal": "Mecha Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 190,
+          "source": "COPA 3!J22",
+          "scores": [
+            {
+              "points": 64,
+              "source": "COPA 3!E22"
+            },
+            {
+              "points": 35,
+              "source": "COPA 3!F22"
+            },
+            {
+              "points": 34,
+              "source": "COPA 3!G22"
+            },
+            {
+              "points": 17,
+              "source": "COPA 3!H22"
+            },
+            {
+              "points": 40,
+              "source": "COPA 3!I22"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Treasure",
+          "points": 802,
+          "source": "COPA 3!L28",
+          "logoSource": "COPA 3!N28#27",
+          "position": 1
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 597,
+          "source": "COPA 3!L12",
+          "logoSource": "COPA 3!N12#23",
+          "position": 2
+        },
+        {
+          "name": "Futtur",
+          "points": 579,
+          "source": "COPA 3!L16",
+          "logoSource": "COPA 3!N15#17",
+          "position": 3
+        },
+        {
+          "name": "Huntersnatch",
+          "points": 551,
+          "source": "COPA 3!L24",
+          "logoSource": "COPA 3!N24#16",
+          "position": 4
+        },
+        {
+          "name": "Gyzoid",
+          "points": 499,
+          "source": "COPA 3!L8",
+          "logoSource": "COPA 3!N8#22",
+          "position": 5
+        },
+        {
+          "name": "Chaotix",
+          "points": 427,
+          "source": "COPA 3!L4",
+          "logoSource": "COPA 3!N4#15",
+          "position": 6
+        },
+        {
+          "name": "Hi-Spec Robo",
+          "points": 409,
+          "source": "COPA 3!L20",
+          "logoSource": "COPA 3!N20#24",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Treasure",
+          "sources": ["Standings COPA3!M3#7", "Standings COPA3!M3#53"]
+        },
+        {
+          "team": "Xtreme Tech",
+          "sources": ["Standings COPA3!N3#60"]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "rounds": [
+        {
+          "name": "Timer Cup",
+          "rawName": "Timer Cup",
+          "source": "COPA 4!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Rouge",
+              "source": "Standings COPA4!I3#75"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Silver",
+              "source": "Standings COPA4!I3#76"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Knuckles",
+              "source": "Standings COPA4!I3#77"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Silver",
+              "source": "Standings COPA4!J3#78"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Silver",
+              "source": "Standings COPA4!K3#79"
+            }
+          ]
+        },
+        {
+          "name": "Grow Cup",
+          "rawName": "Grow Cup",
+          "source": "COPA 4!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Knuckles",
+              "source": "Standings COPA4!I6#81"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Rouge",
+              "source": "Standings COPA4!I6#82"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Silver",
+              "source": "Standings COPA4!I6#83"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Silver",
+              "source": "Standings COPA4!J6#84"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Headdy",
+              "source": "Standings COPA4!K6#85"
+            }
+          ]
+        },
+        {
+          "name": "Chao Cup",
+          "rawName": "Chao Cup",
+          "source": "COPA 4!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bark",
+              "source": "Standings COPA4!I9#12"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Headdy",
+              "source": "Standings COPA4!I9#14"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA4!I9#20"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA4!J9#24"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Headdy",
+              "source": "Standings COPA4!K9#39"
+            }
+          ]
+        },
+        {
+          "name": "Wing Cup",
+          "rawName": "Wing Cup",
+          "source": "COPA 4!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bean",
+              "source": "Standings COPA4!I12#41"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bark",
+              "source": "Standings COPA4!I12#42"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bean",
+              "source": "Standings COPA4!I12#43"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA4!J12#44"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Silver",
+              "source": "Standings COPA4!K12#45"
+            }
+          ]
+        },
+        {
+          "name": "Mega Cup",
+          "rawName": "Mega Cup",
+          "source": "COPA 4!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Emerl",
+              "source": "Standings COPA4!I15#47"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Maruyama",
+              "source": "Standings COPA4!I15#48"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Maruyama",
+              "source": "Standings COPA4!I15#49"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Tails",
+              "source": "Standings COPA4!J15#50"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Tails",
+              "source": "Standings COPA4!J15#53"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 419,
+          "source": "COPA 4!J30",
+          "scores": [
+            {
+              "points": 70,
+              "source": "COPA 4!E30"
+            },
+            {
+              "points": 73,
+              "source": "COPA 4!F30"
+            },
+            {
+              "points": 120,
+              "source": "COPA 4!G30"
+            },
+            {
+              "points": 96,
+              "source": "COPA 4!H30"
+            },
+            {
+              "points": 60,
+              "source": "COPA 4!I30"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Bean",
+          "literal": "Bean",
+          "team": "Hooligans",
+          "points": 402,
+          "source": "COPA 4!J22",
+          "scores": [
+            {
+              "points": 77,
+              "source": "COPA 4!E22"
+            },
+            {
+              "points": 61,
+              "source": "COPA 4!F22"
+            },
+            {
+              "points": 84,
+              "source": "COPA 4!G22"
+            },
+            {
+              "points": 100,
+              "source": "COPA 4!H22"
+            },
+            {
+              "points": 80,
+              "source": "COPA 4!I22"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Bark",
+          "literal": "Bark",
+          "team": "Hooligans",
+          "points": 370,
+          "source": "COPA 4!J20",
+          "scores": [
+            {
+              "points": 50,
+              "source": "COPA 4!E20"
+            },
+            {
+              "points": 80,
+              "source": "COPA 4!F20"
+            },
+            {
+              "points": 93,
+              "source": "COPA 4!G20"
+            },
+            {
+              "points": 91,
+              "source": "COPA 4!H20"
+            },
+            {
+              "points": 56,
+              "source": "COPA 4!I20"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 331,
+          "source": "COPA 4!J18",
+          "scores": [
+            {
+              "points": 89,
+              "source": "COPA 4!E18"
+            },
+            {
+              "points": 98,
+              "source": "COPA 4!F18"
+            },
+            {
+              "points": 43,
+              "source": "COPA 4!G18"
+            },
+            {
+              "points": 50,
+              "source": "COPA 4!H18"
+            },
+            {
+              "points": 51,
+              "source": "COPA 4!I18"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 290,
+          "source": "COPA 4!J12",
+          "scores": [
+            {
+              "points": 64,
+              "source": "COPA 4!E12"
+            },
+            {
+              "points": 38,
+              "source": "COPA 4!F12"
+            },
+            {
+              "points": 66,
+              "source": "COPA 4!G12"
+            },
+            {
+              "points": 53,
+              "source": "COPA 4!H12"
+            },
+            {
+              "points": 69,
+              "source": "COPA 4!I12"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 289,
+          "source": "COPA 4!J8",
+          "scores": [
+            {
+              "points": 34,
+              "source": "COPA 4!E8"
+            },
+            {
+              "points": 43,
+              "source": "COPA 4!F8"
+            },
+            {
+              "points": 55,
+              "source": "COPA 4!G8"
+            },
+            {
+              "points": 66,
+              "source": "COPA 4!H8"
+            },
+            {
+              "points": 91,
+              "source": "COPA 4!I8"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 282,
+          "source": "COPA 4!J4",
+          "scores": [
+            {
+              "points": 61,
+              "source": "COPA 4!E4"
+            },
+            {
+              "points": 82,
+              "source": "COPA 4!F4"
+            },
+            {
+              "points": 40,
+              "source": "COPA 4!G4"
+            },
+            {
+              "points": 47,
+              "source": "COPA 4!H4"
+            },
+            {
+              "points": 52,
+              "source": "COPA 4!I4"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 257,
+          "source": "COPA 4!J28",
+          "scores": [
+            {
+              "points": 26,
+              "source": "COPA 4!E28"
+            },
+            {
+              "points": 51,
+              "source": "COPA 4!F28"
+            },
+            {
+              "points": 44,
+              "source": "COPA 4!G28"
+            },
+            {
+              "points": 60,
+              "source": "COPA 4!H28"
+            },
+            {
+              "points": 76,
+              "source": "COPA 4!I28"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 256,
+          "source": "COPA 4!J6",
+          "scores": [
+            {
+              "points": 62,
+              "source": "COPA 4!E6"
+            },
+            {
+              "points": 48,
+              "source": "COPA 4!F6"
+            },
+            {
+              "points": 50,
+              "source": "COPA 4!G6"
+            },
+            {
+              "points": 33,
+              "source": "COPA 4!H6"
+            },
+            {
+              "points": 63,
+              "source": "COPA 4!I6"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 251,
+          "source": "COPA 4!J16",
+          "scores": [
+            {
+              "points": 78,
+              "source": "COPA 4!E16"
+            },
+            {
+              "points": 60,
+              "source": "COPA 4!F16"
+            },
+            {
+              "points": 32,
+              "source": "COPA 4!G16"
+            },
+            {
+              "points": 64,
+              "source": "COPA 4!H16"
+            },
+            {
+              "points": 17,
+              "source": "COPA 4!I16"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Knuckles",
+          "literal": "Knuckles",
+          "team": "Huntersnatch",
+          "points": 249,
+          "source": "COPA 4!J24",
+          "scores": [
+            {
+              "points": 73,
+              "source": "COPA 4!E24"
+            },
+            {
+              "points": 53,
+              "source": "COPA 4!F24"
+            },
+            {
+              "points": 51,
+              "source": "COPA 4!G24"
+            },
+            {
+              "points": 16,
+              "source": "COPA 4!H24"
+            },
+            {
+              "points": 56,
+              "source": "COPA 4!I24"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Eggman",
+          "team": "Xtreme Tech",
+          "points": 226,
+          "source": "COPA 4!J14",
+          "scores": [
+            {
+              "points": 49,
+              "source": "COPA 4!E14"
+            },
+            {
+              "points": 31,
+              "source": "COPA 4!F14"
+            },
+            {
+              "points": 26,
+              "source": "COPA 4!G14"
+            },
+            {
+              "points": 58,
+              "source": "COPA 4!H14"
+            },
+            {
+              "points": 62,
+              "source": "COPA 4!I14"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 209,
+          "source": "COPA 4!J10",
+          "scores": [
+            {
+              "points": 52,
+              "source": "COPA 4!E10"
+            },
+            {
+              "points": 49,
+              "source": "COPA 4!F10"
+            },
+            {
+              "points": 45,
+              "source": "COPA 4!G10"
+            },
+            {
+              "points": 32,
+              "source": "COPA 4!H10"
+            },
+            {
+              "points": 31,
+              "source": "COPA 4!I10"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Fang",
+          "literal": "Fang",
+          "team": "Huntersnatch",
+          "points": 186,
+          "source": "COPA 4!J26",
+          "scores": [
+            {
+              "points": 20,
+              "source": "COPA 4!E26"
+            },
+            {
+              "points": 40,
+              "source": "COPA 4!F26"
+            },
+            {
+              "points": 56,
+              "source": "COPA 4!G26"
+            },
+            {
+              "points": 29,
+              "source": "COPA 4!H26"
+            },
+            {
+              "points": 41,
+              "source": "COPA 4!I26"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Hooligans",
+          "points": 772,
+          "source": "COPA 4!L20",
+          "logoSource": "COPA 4!N20#28",
+          "position": 1
+        },
+        {
+          "name": "Treasure",
+          "points": 676,
+          "source": "COPA 4!L28",
+          "logoSource": "COPA 4!N28#24",
+          "position": 2
+        },
+        {
+          "name": "Futtur",
+          "points": 582,
+          "source": "COPA 4!L16",
+          "logoSource": "COPA 4!N15#15",
+          "position": 3
+        },
+        {
+          "name": "Chaotix",
+          "points": 538,
+          "source": "COPA 4!L4",
+          "logoSource": "COPA 4!N4#13",
+          "position": 4
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 516,
+          "source": "COPA 4!L12",
+          "logoSource": "COPA 4!N12#20",
+          "position": 5
+        },
+        {
+          "name": "Gyzoid",
+          "points": 498,
+          "source": "COPA 4!L8",
+          "logoSource": "COPA 4!N8#19",
+          "position": 6
+        },
+        {
+          "name": "Huntersnatch",
+          "points": 435,
+          "source": "COPA 4!L24",
+          "logoSource": "COPA 4!N24#14",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Hooligans",
+          "sources": ["Standings COPA4!M3#5"]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "rounds": [
+        {
+          "name": "Phantom Cup",
+          "rawName": "Phantom Cup",
+          "source": "COPA 5!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bean",
+              "source": "Standings COPA5!I3#74"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bark",
+              "source": "Standings COPA5!I3#75"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA5!I3#76"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bark",
+              "source": "Standings COPA5!J3#79"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Silver",
+              "source": "Standings COPA5!K3#81"
+            }
+          ]
+        },
+        {
+          "name": "Flash Cup",
+          "rawName": "Flash Cup",
+          "source": "COPA 5!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Tails",
+              "source": "Standings COPA5!I6#84"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Silver",
+              "source": "Standings COPA5!I6#85"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Dr. Robotnik",
+              "source": "Standings COPA5!I6#86"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bark",
+              "source": "Standings COPA5!J6#87"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Tails",
+              "source": "Standings COPA5!K6#88"
+            }
+          ]
+        },
+        {
+          "name": "Swap Cup",
+          "rawName": "Swap Cup",
+          "source": "COPA 5!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Sonic",
+              "source": "Standings COPA5!I9#9"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bark",
+              "source": "Standings COPA5!I9#12"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bean",
+              "source": "Standings COPA5!I9#15"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA5!J9#20"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Emerl",
+              "source": "Standings COPA5!K9#40"
+            }
+          ]
+        },
+        {
+          "name": "Shrink Cup",
+          "rawName": "Shrink Cup",
+          "source": "COPA 5!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Headdy",
+              "source": "Standings COPA5!I12#42"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bean",
+              "source": "Standings COPA5!I12#43"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA5!I12#44"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Vector",
+              "source": "Standings COPA5!J12#45"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bean",
+              "source": "Standings COPA5!K12#46"
+            }
+          ]
+        },
+        {
+          "name": "Bomb Cup",
+          "rawName": "Bomb Cup",
+          "source": "COPA 5!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Headdy",
+              "source": "Standings COPA5!I15#48"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Tails",
+              "source": "Standings COPA5!I15#49"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Rouge",
+              "source": "Standings COPA5!I15#50"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bean",
+              "source": "Standings COPA5!J15#51"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Tails",
+              "source": "Standings COPA5!K15#52"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Bean",
+          "literal": "Bean",
+          "team": "Hooligans",
+          "points": 419,
+          "source": "COPA 5!J22",
+          "scores": [
+            {
+              "points": 92,
+              "source": "COPA 5!E22"
+            },
+            {
+              "points": 62,
+              "source": "COPA 5!F22"
+            },
+            {
+              "points": 82,
+              "source": "COPA 5!G22"
+            },
+            {
+              "points": 96,
+              "source": "COPA 5!H22"
+            },
+            {
+              "points": 87,
+              "source": "COPA 5!I22"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Bark",
+          "literal": "Bark",
+          "team": "Hooligans",
+          "points": 409,
+          "source": "COPA 5!J20",
+          "scores": [
+            {
+              "points": 88,
+              "source": "COPA 5!E20"
+            },
+            {
+              "points": 69,
+              "source": "COPA 5!F20"
+            },
+            {
+              "points": 71,
+              "source": "COPA 5!G20"
+            },
+            {
+              "points": 101,
+              "source": "COPA 5!H20"
+            },
+            {
+              "points": 80,
+              "source": "COPA 5!I20"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 351,
+          "source": "COPA 5!J18",
+          "scores": [
+            {
+              "points": 73,
+              "source": "COPA 5!E18"
+            },
+            {
+              "points": 70,
+              "source": "COPA 5!F18"
+            },
+            {
+              "points": 74,
+              "source": "COPA 5!G18"
+            },
+            {
+              "points": 64,
+              "source": "COPA 5!H18"
+            },
+            {
+              "points": 70,
+              "source": "COPA 5!I18"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 332,
+          "source": "COPA 5!J30",
+          "scores": [
+            {
+              "points": 39,
+              "source": "COPA 5!E30"
+            },
+            {
+              "points": 63,
+              "source": "COPA 5!F30"
+            },
+            {
+              "points": 72,
+              "source": "COPA 5!G30"
+            },
+            {
+              "points": 79,
+              "source": "COPA 5!H30"
+            },
+            {
+              "points": 79,
+              "source": "COPA 5!I30"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 314,
+          "source": "COPA 5!J8",
+          "scores": [
+            {
+              "points": 79,
+              "source": "COPA 5!E8"
+            },
+            {
+              "points": 48,
+              "source": "COPA 5!F8"
+            },
+            {
+              "points": 74,
+              "source": "COPA 5!G8"
+            },
+            {
+              "points": 60,
+              "source": "COPA 5!H8"
+            },
+            {
+              "points": 53,
+              "source": "COPA 5!I8"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 288,
+          "source": "COPA 5!J12",
+          "scores": [
+            {
+              "points": 41,
+              "source": "COPA 5!E12"
+            },
+            {
+              "points": 78,
+              "source": "COPA 5!F12"
+            },
+            {
+              "points": 33,
+              "source": "COPA 5!G12"
+            },
+            {
+              "points": 55,
+              "source": "COPA 5!H12"
+            },
+            {
+              "points": 81,
+              "source": "COPA 5!I12"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Sonic",
+          "literal": "Sonic",
+          "team": "Akcell",
+          "points": 284,
+          "source": "COPA 5!J24",
+          "scores": [
+            {
+              "points": 69,
+              "source": "COPA 5!E24"
+            },
+            {
+              "points": 25,
+              "source": "COPA 5!F24"
+            },
+            {
+              "points": 95,
+              "source": "COPA 5!G24"
+            },
+            {
+              "points": 58,
+              "source": "COPA 5!H24"
+            },
+            {
+              "points": 37,
+              "source": "COPA 5!I24"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 283,
+          "source": "COPA 5!J16",
+          "scores": [
+            {
+              "points": 52,
+              "source": "COPA 5!E16"
+            },
+            {
+              "points": 82,
+              "source": "COPA 5!F16"
+            },
+            {
+              "points": 43,
+              "source": "COPA 5!G16"
+            },
+            {
+              "points": 49,
+              "source": "COPA 5!H16"
+            },
+            {
+              "points": 57,
+              "source": "COPA 5!I16"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 279,
+          "source": "COPA 5!J10",
+          "scores": [
+            {
+              "points": 51,
+              "source": "COPA 5!E10"
+            },
+            {
+              "points": 54,
+              "source": "COPA 5!F10"
+            },
+            {
+              "points": 60,
+              "source": "COPA 5!G10"
+            },
+            {
+              "points": 41,
+              "source": "COPA 5!H10"
+            },
+            {
+              "points": 73,
+              "source": "COPA 5!I10"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Eggman",
+          "team": "Xtreme Tech",
+          "points": 272,
+          "source": "COPA 5!J14",
+          "scores": [
+            {
+              "points": 63,
+              "source": "COPA 5!E14"
+            },
+            {
+              "points": 79,
+              "source": "COPA 5!F14"
+            },
+            {
+              "points": 44,
+              "source": "COPA 5!G14"
+            },
+            {
+              "points": 48,
+              "source": "COPA 5!H14"
+            },
+            {
+              "points": 38,
+              "source": "COPA 5!I14"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 217,
+          "source": "COPA 5!J6",
+          "scores": [
+            {
+              "points": 48,
+              "source": "COPA 5!E6"
+            },
+            {
+              "points": 33,
+              "source": "COPA 5!F6"
+            },
+            {
+              "points": 33,
+              "source": "COPA 5!G6"
+            },
+            {
+              "points": 62,
+              "source": "COPA 5!H6"
+            },
+            {
+              "points": 41,
+              "source": "COPA 5!I6"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Shadow",
+          "literal": "Shadow",
+          "team": "Akcell",
+          "points": 212,
+          "source": "COPA 5!J26",
+          "scores": [
+            {
+              "points": 46,
+              "source": "COPA 5!E26"
+            },
+            {
+              "points": 39,
+              "source": "COPA 5!F26"
+            },
+            {
+              "points": 64,
+              "source": "COPA 5!G26"
+            },
+            {
+              "points": 26,
+              "source": "COPA 5!H26"
+            },
+            {
+              "points": 37,
+              "source": "COPA 5!I26"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 196,
+          "source": "COPA 5!J28",
+          "scores": [
+            {
+              "points": 50,
+              "source": "COPA 5!E28"
+            },
+            {
+              "points": 51,
+              "source": "COPA 5!F28"
+            },
+            {
+              "points": 29,
+              "source": "COPA 5!G28"
+            },
+            {
+              "points": 27,
+              "source": "COPA 5!H28"
+            },
+            {
+              "points": 39,
+              "source": "COPA 5!I28"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 185,
+          "source": "COPA 5!J4",
+          "scores": [
+            {
+              "points": 31,
+              "source": "COPA 5!E4"
+            },
+            {
+              "points": 52,
+              "source": "COPA 5!F4"
+            },
+            {
+              "points": 31,
+              "source": "COPA 5!G4"
+            },
+            {
+              "points": 38,
+              "source": "COPA 5!H4"
+            },
+            {
+              "points": 33,
+              "source": "COPA 5!I4"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Hooligans",
+          "points": 828,
+          "source": "COPA 5!L20",
+          "logoSource": "COPA 5!N20#24",
+          "position": 1
+        },
+        {
+          "name": "Futtur",
+          "points": 634,
+          "source": "COPA 5!L16",
+          "logoSource": "COPA 5!N15#13",
+          "position": 2
+        },
+        {
+          "name": "Gyzoid",
+          "points": 593,
+          "source": "COPA 5!L8",
+          "logoSource": "COPA 5!N8#17",
+          "position": 3
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 560,
+          "source": "COPA 5!L12",
+          "logoSource": "COPA 5!N12#18",
+          "position": 4
+        },
+        {
+          "name": "Treasure",
+          "points": 528,
+          "source": "COPA 5!L28",
+          "logoSource": "COPA 5!N28#21",
+          "position": 5
+        },
+        {
+          "name": "Akcell",
+          "points": 496,
+          "source": "COPA 5!L24",
+          "logoSource": "COPA 5!N24#28",
+          "position": 6
+        },
+        {
+          "name": "Chaotix",
+          "points": 402,
+          "source": "COPA 5!L4",
+          "logoSource": "COPA 5!N4#11",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Hooligans",
+          "sources": ["Standings COPA5!M3#77", "Standings COPA5!M3#78", "Standings COPA5!N3#80"]
+        },
+        {
+          "team": "Xtreme Tech",
+          "sources": ["Standings COPA5!N3#83"]
+        },
+        {
+          "team": "Akcell",
+          "sources": ["Standings COPA5!N3#5"]
+        },
+        {
+          "team": "Gyzoid",
+          "sources": ["Standings COPA5!O3#39"]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "rounds": [
+        {
+          "name": "Power Cup",
+          "rawName": "Power Cup",
+          "source": "COPA 6!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bean",
+              "source": "Standings COPA6!I3#49"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bean",
+              "source": "Standings COPA6!I3#51"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Tails",
+              "source": "Standings COPA6!I3#52"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Mighty",
+              "source": "Standings COPA6!J3#53"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bean",
+              "source": "Standings COPA6!J3#54"
+            }
+          ]
+        },
+        {
+          "name": "Genesis Cup",
+          "rawName": "Genesis Cup",
+          "source": "COPA 6!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bean",
+              "source": "Standings COPA6!I6#56"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Rouge",
+              "source": "Standings COPA6!I6#57"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA6!I6#58"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bean",
+              "source": "Standings COPA6!J6#59"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bean",
+              "source": "Standings COPA6!J6#60"
+            }
+          ]
+        },
+        {
+          "name": "Skate Cup",
+          "rawName": "Skate Cup",
+          "source": "COPA 6!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bark",
+              "source": "Standings COPA6!I9#62"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bark",
+              "source": "Standings COPA6!I9#64"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Mecha Sonic",
+              "source": "Standings COPA6!I9#66"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA6!J9#67"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bark",
+              "source": "Standings COPA6!J9#69"
+            }
+          ]
+        },
+        {
+          "name": "Recycle Cup A",
+          "rawName": "Recycle Cup A",
+          "source": "COPA 6!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bark",
+              "source": "Standings COPA6!I12#72"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Headdy",
+              "source": "Standings COPA6!I12#73"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA6!I12#74"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bark",
+              "source": "Standings COPA6!J12#75"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bean",
+              "source": "Standings COPA6!K12#76"
+            }
+          ]
+        },
+        {
+          "name": "Recycle Cup B",
+          "rawName": "Recycle Cup B",
+          "source": "COPA 6!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Headdy",
+              "source": "Standings COPA6!I15#78"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Headdy",
+              "source": "Standings COPA6!I15#79"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA6!I15#80"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Emerl",
+              "source": "Standings COPA6!J15#81"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Headdy",
+              "source": "Standings COPA6!J15#82"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Bark",
+          "literal": "Bark",
+          "team": "Hooligans",
+          "points": 458,
+          "source": "COPA 6!J20",
+          "scores": [
+            {
+              "points": 104,
+              "source": "COPA 6!E20"
+            },
+            {
+              "points": 54,
+              "source": "COPA 6!F20"
+            },
+            {
+              "points": 98,
+              "source": "COPA 6!G20"
+            },
+            {
+              "points": 105,
+              "source": "COPA 6!H20"
+            },
+            {
+              "points": 97,
+              "source": "COPA 6!I20"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Bean",
+          "literal": "Bean",
+          "team": "Hooligans",
+          "points": 416,
+          "source": "COPA 6!J22",
+          "scores": [
+            {
+              "points": 107,
+              "source": "COPA 6!E22"
+            },
+            {
+              "points": 113,
+              "source": "COPA 6!F22"
+            },
+            {
+              "points": 42,
+              "source": "COPA 6!G22"
+            },
+            {
+              "points": 75,
+              "source": "COPA 6!H22"
+            },
+            {
+              "points": 79,
+              "source": "COPA 6!I22"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 407,
+          "source": "COPA 6!J30",
+          "scores": [
+            {
+              "points": 66,
+              "source": "COPA 6!E30"
+            },
+            {
+              "points": 91,
+              "source": "COPA 6!F30"
+            },
+            {
+              "points": 83,
+              "source": "COPA 6!G30"
+            },
+            {
+              "points": 64,
+              "source": "COPA 6!H30"
+            },
+            {
+              "points": 103,
+              "source": "COPA 6!I30"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 286,
+          "source": "COPA 6!J10",
+          "scores": [
+            {
+              "points": 47,
+              "source": "COPA 6!E10"
+            },
+            {
+              "points": 70,
+              "source": "COPA 6!F10"
+            },
+            {
+              "points": 62,
+              "source": "COPA 6!G10"
+            },
+            {
+              "points": 63,
+              "source": "COPA 6!H10"
+            },
+            {
+              "points": 44,
+              "source": "COPA 6!I10"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Mighty",
+          "literal": "Mighty",
+          "team": "Babylon",
+          "points": 284,
+          "source": "COPA 6!J24",
+          "scores": [
+            {
+              "points": 85,
+              "source": "COPA 6!E24"
+            },
+            {
+              "points": 50,
+              "source": "COPA 6!F24"
+            },
+            {
+              "points": 47,
+              "source": "COPA 6!G24"
+            },
+            {
+              "points": 43,
+              "source": "COPA 6!H24"
+            },
+            {
+              "points": 59,
+              "source": "COPA 6!I24"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 262,
+          "source": "COPA 6!J18",
+          "scores": [
+            {
+              "points": 38,
+              "source": "COPA 6!E18"
+            },
+            {
+              "points": 76,
+              "source": "COPA 6!F18"
+            },
+            {
+              "points": 52,
+              "source": "COPA 6!G18"
+            },
+            {
+              "points": 45,
+              "source": "COPA 6!H18"
+            },
+            {
+              "points": 51,
+              "source": "COPA 6!I18"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 255,
+          "source": "COPA 6!J16",
+          "scores": [
+            {
+              "points": 52,
+              "source": "COPA 6!E16"
+            },
+            {
+              "points": 48,
+              "source": "COPA 6!F16"
+            },
+            {
+              "points": 38,
+              "source": "COPA 6!G16"
+            },
+            {
+              "points": 57,
+              "source": "COPA 6!H16"
+            },
+            {
+              "points": 60,
+              "source": "COPA 6!I16"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 253,
+          "source": "COPA 6!J28",
+          "scores": [
+            {
+              "points": 50,
+              "source": "COPA 6!E28"
+            },
+            {
+              "points": 52,
+              "source": "COPA 6!F28"
+            },
+            {
+              "points": 50,
+              "source": "COPA 6!G28"
+            },
+            {
+              "points": 74,
+              "source": "COPA 6!H28"
+            },
+            {
+              "points": 27,
+              "source": "COPA 6!I28"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Eggman",
+          "team": "Xtreme Tech",
+          "points": 252,
+          "source": "COPA 6!J14",
+          "scores": [
+            {
+              "points": 41,
+              "source": "COPA 6!E14"
+            },
+            {
+              "points": 58,
+              "source": "COPA 6!F14"
+            },
+            {
+              "points": 54,
+              "source": "COPA 6!G14"
+            },
+            {
+              "points": 47,
+              "source": "COPA 6!H14"
+            },
+            {
+              "points": 52,
+              "source": "COPA 6!I14"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Jet",
+          "literal": "Jet",
+          "team": "Babylon",
+          "points": 245,
+          "source": "COPA 6!J26",
+          "scores": [
+            {
+              "points": 60,
+              "source": "COPA 6!E26"
+            },
+            {
+              "points": 57,
+              "source": "COPA 6!F26"
+            },
+            {
+              "points": 44,
+              "source": "COPA 6!G26"
+            },
+            {
+              "points": 44,
+              "source": "COPA 6!H26"
+            },
+            {
+              "points": 40,
+              "source": "COPA 6!I26"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 240,
+          "source": "COPA 6!J12",
+          "scores": [
+            {
+              "points": 73,
+              "source": "COPA 6!E12"
+            },
+            {
+              "points": 40,
+              "source": "COPA 6!F12"
+            },
+            {
+              "points": 65,
+              "source": "COPA 6!G12"
+            },
+            {
+              "points": 43,
+              "source": "COPA 6!H12"
+            },
+            {
+              "points": 19,
+              "source": "COPA 6!I12"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 233,
+          "source": "COPA 6!J8",
+          "scores": [
+            {
+              "points": 32,
+              "source": "COPA 6!E8"
+            },
+            {
+              "points": 35,
+              "source": "COPA 6!F8"
+            },
+            {
+              "points": 44,
+              "source": "COPA 6!G8"
+            },
+            {
+              "points": 35,
+              "source": "COPA 6!H8"
+            },
+            {
+              "points": 87,
+              "source": "COPA 6!I8"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Metal Sonic",
+          "literal": "Metal Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 229,
+          "source": "COPA 6!J4",
+          "scores": [
+            {
+              "points": 14,
+              "source": "COPA 6!E4"
+            },
+            {
+              "points": 37,
+              "source": "COPA 6!F4"
+            },
+            {
+              "points": 68,
+              "source": "COPA 6!G4"
+            },
+            {
+              "points": 70,
+              "source": "COPA 6!H4"
+            },
+            {
+              "points": 40,
+              "source": "COPA 6!I4"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Mecha Sonic",
+          "literal": "Mecha Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 205,
+          "source": "COPA 6!J6",
+          "scores": [
+            {
+              "points": 36,
+              "source": "COPA 6!E6"
+            },
+            {
+              "points": 24,
+              "source": "COPA 6!F6"
+            },
+            {
+              "points": 58,
+              "source": "COPA 6!G6"
+            },
+            {
+              "points": 40,
+              "source": "COPA 6!H6"
+            },
+            {
+              "points": 47,
+              "source": "COPA 6!I6"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Hooligans",
+          "points": 874,
+          "source": "COPA 6!L20",
+          "logoSource": "COPA 6!N20#21",
+          "position": 1
+        },
+        {
+          "name": "Treasure",
+          "points": 660,
+          "source": "COPA 6!L28",
+          "logoSource": "COPA 6!N28#18",
+          "position": 2
+        },
+        {
+          "name": "Babylon",
+          "points": 529,
+          "source": "COPA 6!L24",
+          "logoSource": "COPA 6!N24#25",
+          "position": 3
+        },
+        {
+          "name": "Gyzoid",
+          "points": 519,
+          "source": "COPA 6!L8",
+          "logoSource": "COPA 6!N8#14",
+          "position": 4
+        },
+        {
+          "name": "Futtur",
+          "points": 517,
+          "source": "COPA 6!L16",
+          "logoSource": "COPA 6!N15#10",
+          "position": 5
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 492,
+          "source": "COPA 6!L12",
+          "logoSource": "COPA 6!N12#15",
+          "position": 6
+        },
+        {
+          "name": "Hi-Spec Robo",
+          "points": 434,
+          "source": "COPA 6!L4",
+          "logoSource": "COPA 6!N4#26",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Hooligans",
+          "sources": ["Standings COPA6!M3#50", "Standings COPA6!M3#63", "Standings COPA6!N3#71"]
+        },
+        {
+          "team": "Hi-Spec Robo",
+          "sources": ["Standings COPA6!M3#65"]
+        },
+        {
+          "team": "Treasure",
+          "sources": ["Standings COPA6!N3#68"]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "rounds": [
+        {
+          "name": "Ring Cup",
+          "rawName": "Ring Cup",
+          "source": "COPA 7!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bean",
+              "source": "Standings COPA7!I3#3"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Headdy",
+              "source": "Standings COPA7!I3#5"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA7!I3#7"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA7!J3#9"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Headdy",
+              "source": "Standings COPA7!J3#10"
+            }
+          ]
+        },
+        {
+          "name": "Sneaker Cup",
+          "rawName": "Sneaker Cup",
+          "source": "COPA 7!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Headdy",
+              "source": "Standings COPA7!I6#29"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bean",
+              "source": "Standings COPA7!I6#33"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Knuckles",
+              "source": "Standings COPA7!I6#34"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bean",
+              "source": "Standings COPA7!J6#37"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bark",
+              "source": "Standings COPA7!J6#38"
+            }
+          ]
+        },
+        {
+          "name": "Spring Cup",
+          "rawName": "Spring Cup",
+          "source": "COPA 7!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bark",
+              "source": "Standings COPA7!I9#40"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bean",
+              "source": "Standings COPA7!I9#41"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA7!I9#42"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Headdy",
+              "source": "Standings COPA7!J9#43"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Sonic",
+              "source": "Standings COPA7!K9#44"
+            }
+          ]
+        },
+        {
+          "name": "Barrier Cup",
+          "rawName": "Barrier Cup",
+          "source": "COPA 7!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Maruyama",
+              "source": "Standings COPA7!I12#50"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Shadow",
+              "source": "Standings COPA7!I12#51"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bark",
+              "source": "Standings COPA7!I12#52"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Bean",
+              "source": "Standings COPA7!J12#53"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bark",
+              "source": "Standings COPA7!K12#55"
+            }
+          ]
+        },
+        {
+          "name": "Invincible Cup",
+          "rawName": "Invincible Cup",
+          "source": "COPA 7!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Bark",
+              "source": "Standings COPA7!I15#57"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Bark",
+              "source": "Standings COPA7!I15#59"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Bean",
+              "source": "Standings COPA7!I15#60"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Maruyama",
+              "source": "Standings COPA7!J15#61"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Bark",
+              "source": "Standings COPA7!K15#63"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Bean",
+          "literal": "Bean",
+          "team": "Hooligans",
+          "points": 386,
+          "source": "COPA 7!J22",
+          "scores": [
+            {
+              "points": 58,
+              "source": "COPA 7!E22"
+            },
+            {
+              "points": 95,
+              "source": "COPA 7!F22"
+            },
+            {
+              "points": 69,
+              "source": "COPA 7!G22"
+            },
+            {
+              "points": 88,
+              "source": "COPA 7!H22"
+            },
+            {
+              "points": 76,
+              "source": "COPA 7!I22"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Bark",
+          "literal": "Bark",
+          "team": "Hooligans",
+          "points": 358,
+          "source": "COPA 7!J20",
+          "scores": [
+            {
+              "points": 49,
+              "source": "COPA 7!E20"
+            },
+            {
+              "points": 67,
+              "source": "COPA 7!F20"
+            },
+            {
+              "points": 69,
+              "source": "COPA 7!G20"
+            },
+            {
+              "points": 73,
+              "source": "COPA 7!H20"
+            },
+            {
+              "points": 100,
+              "source": "COPA 7!I20"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 277,
+          "source": "COPA 7!J30",
+          "scores": [
+            {
+              "points": 118,
+              "source": "COPA 7!E30"
+            },
+            {
+              "points": 55,
+              "source": "COPA 7!F30"
+            },
+            {
+              "points": 68,
+              "source": "COPA 7!G30"
+            },
+            {
+              "points": 10,
+              "source": "COPA 7!H30"
+            },
+            {
+              "points": 26,
+              "source": "COPA 7!I30"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 213,
+          "source": "COPA 7!J28",
+          "scores": [
+            {
+              "points": 26,
+              "source": "COPA 7!E28"
+            },
+            {
+              "points": 28,
+              "source": "COPA 7!F28"
+            },
+            {
+              "points": 20,
+              "source": "COPA 7!G28"
+            },
+            {
+              "points": 54,
+              "source": "COPA 7!H28"
+            },
+            {
+              "points": 85,
+              "source": "COPA 7!I28"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Mighty",
+          "literal": "Mighty",
+          "team": "Babylon",
+          "points": 154,
+          "source": "COPA 7!J24",
+          "scores": [
+            {
+              "points": 36,
+              "source": "COPA 7!E24"
+            },
+            {
+              "points": 22,
+              "source": "COPA 7!F24"
+            },
+            {
+              "points": 14,
+              "source": "COPA 7!G24"
+            },
+            {
+              "points": 38,
+              "source": "COPA 7!H24"
+            },
+            {
+              "points": 44,
+              "source": "COPA 7!I24"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 146,
+          "source": "COPA 7!J8",
+          "scores": [
+            {
+              "points": 2,
+              "source": "COPA 7!E8"
+            },
+            {
+              "points": 40,
+              "source": "COPA 7!F8"
+            },
+            {
+              "points": 51,
+              "source": "COPA 7!G8"
+            },
+            {
+              "points": 41,
+              "source": "COPA 7!H8"
+            },
+            {
+              "points": 12,
+              "source": "COPA 7!I8"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 144,
+          "source": "COPA 7!J10",
+          "scores": [
+            {
+              "points": 34,
+              "source": "COPA 7!E10"
+            },
+            {
+              "points": 44,
+              "source": "COPA 7!F10"
+            },
+            {
+              "points": 25,
+              "source": "COPA 7!G10"
+            },
+            {
+              "points": 24,
+              "source": "COPA 7!H10"
+            },
+            {
+              "points": 17,
+              "source": "COPA 7!I10"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Shadow",
+          "literal": "Shadow",
+          "team": "Akcell",
+          "points": 139,
+          "source": "COPA 7!J6",
+          "scores": [
+            {
+              "points": 24,
+              "source": "COPA 7!E6"
+            },
+            {
+              "points": 20,
+              "source": "COPA 7!F6"
+            },
+            {
+              "points": 39,
+              "source": "COPA 7!G6"
+            },
+            {
+              "points": 46,
+              "source": "COPA 7!H6"
+            },
+            {
+              "points": 10,
+              "source": "COPA 7!I6"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Sonic",
+          "literal": "Sonic",
+          "team": "Akcell",
+          "points": 137,
+          "source": "COPA 7!J4",
+          "scores": [
+            {
+              "points": 41,
+              "source": "COPA 7!E4"
+            },
+            {
+              "points": 5,
+              "source": "COPA 7!F4"
+            },
+            {
+              "points": 35,
+              "source": "COPA 7!G4"
+            },
+            {
+              "points": 47,
+              "source": "COPA 7!H4"
+            },
+            {
+              "points": 9,
+              "source": "COPA 7!I4"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Knuckles",
+          "literal": "Knuckles",
+          "team": "Huntersnatch",
+          "points": 136,
+          "source": "COPA 7!J12",
+          "scores": [
+            {
+              "points": 28,
+              "source": "COPA 7!E12"
+            },
+            {
+              "points": 40,
+              "source": "COPA 7!F12"
+            },
+            {
+              "points": 26,
+              "source": "COPA 7!G12"
+            },
+            {
+              "points": 10,
+              "source": "COPA 7!H12"
+            },
+            {
+              "points": 32,
+              "source": "COPA 7!I12"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Silver",
+          "literal": "Silver",
+          "team": "Futtur",
+          "points": 120,
+          "source": "COPA 7!J18",
+          "scores": [
+            {
+              "points": 14,
+              "source": "COPA 7!E18"
+            },
+            {
+              "points": 33,
+              "source": "COPA 7!F18"
+            },
+            {
+              "points": 30,
+              "source": "COPA 7!G18"
+            },
+            {
+              "points": 0,
+              "source": "COPA 7!H18"
+            },
+            {
+              "points": 43,
+              "source": "COPA 7!I18"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Jet",
+          "literal": "Jet",
+          "team": "Babylon",
+          "points": 118,
+          "source": "COPA 7!J26",
+          "scores": [
+            {
+              "points": 42,
+              "source": "COPA 7!E26"
+            },
+            {
+              "points": 17,
+              "source": "COPA 7!F26"
+            },
+            {
+              "points": 18,
+              "source": "COPA 7!G26"
+            },
+            {
+              "points": 20,
+              "source": "COPA 7!H26"
+            },
+            {
+              "points": 21,
+              "source": "COPA 7!I26"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Blaze",
+          "literal": "Blaze",
+          "team": "Futtur",
+          "points": 106,
+          "source": "COPA 7!J16",
+          "scores": [
+            {
+              "points": 3,
+              "source": "COPA 7!E16"
+            },
+            {
+              "points": 15,
+              "source": "COPA 7!F16"
+            },
+            {
+              "points": 28,
+              "source": "COPA 7!G16"
+            },
+            {
+              "points": 42,
+              "source": "COPA 7!H16"
+            },
+            {
+              "points": 18,
+              "source": "COPA 7!I16"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Fang",
+          "literal": "Fang",
+          "team": "Huntersnatch",
+          "points": 97,
+          "source": "COPA 7!J14",
+          "scores": [
+            {
+              "points": 30,
+              "source": "COPA 7!E14"
+            },
+            {
+              "points": 14,
+              "source": "COPA 7!F14"
+            },
+            {
+              "points": 23,
+              "source": "COPA 7!G14"
+            },
+            {
+              "points": 18,
+              "source": "COPA 7!H14"
+            },
+            {
+              "points": 12,
+              "source": "COPA 7!I14"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Hooligans",
+          "points": 744,
+          "source": "COPA 7!L20",
+          "logoSource": "COPA 7!N20#18",
+          "position": 1
+        },
+        {
+          "name": "Treasure",
+          "points": 490,
+          "source": "COPA 7!L28",
+          "logoSource": "COPA 7!N28#15",
+          "position": 2
+        },
+        {
+          "name": "Gyzoid",
+          "points": 290,
+          "source": "COPA 7!L8",
+          "logoSource": "COPA 7!N8#33",
+          "position": 3
+        },
+        {
+          "name": "Akcell",
+          "points": 276,
+          "source": "COPA 7!L4",
+          "logoSource": "COPA 7!N4#30",
+          "position": 4
+        },
+        {
+          "name": "Babylon",
+          "points": 272,
+          "source": "COPA 7!L24",
+          "logoSource": "COPA 7!N24#19",
+          "position": 5
+        },
+        {
+          "name": "Huntersnatch",
+          "points": 233,
+          "source": "COPA 7!L12",
+          "logoSource": "COPA 7!N12#32",
+          "position": 6
+        },
+        {
+          "name": "Futtur",
+          "points": 226,
+          "source": "COPA 7!L16",
+          "logoSource": "COPA 7!N15#7",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Hooligans",
+          "sources": ["Standings COPA7!M3#54", "Standings COPA7!M3#58"]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "rounds": [
+        {
+          "name": "Emerald Cup",
+          "rawName": "Emeral Cup",
+          "source": "COPA 8!E2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Headdy",
+              "source": "Standings COPA8!I3#84"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Tails",
+              "source": "Standings COPA8!I3#87"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!I3#88"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Tails",
+              "source": "Standings COPA8!J3#89"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Rouge",
+              "source": "Standings COPA8!J3#90"
+            }
+          ]
+        },
+        {
+          "name": "Extra Cup",
+          "rawName": "Extra Cup",
+          "source": "COPA 8!F2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!I6#92"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Tails",
+              "source": "Standings COPA8!I6#93"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Mighty",
+              "source": "Standings COPA8!I6#94"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Rouge",
+              "source": "Standings COPA8!J6#3"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Tails",
+              "source": "Standings COPA8!K6#4"
+            }
+          ]
+        },
+        {
+          "name": "SPB Cup",
+          "rawName": "S.P.B Cup",
+          "source": "COPA 8!G2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Rouge",
+              "source": "Standings COPA8!I9#12"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Dr. Robotnik",
+              "source": "Standings COPA8!I9#19"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Rouge",
+              "source": "Standings COPA8!I9#20"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!J9#21"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!K9#22"
+            }
+          ]
+        },
+        {
+          "name": "Rocket Cup",
+          "rawName": "Rocket Cup",
+          "source": "COPA 8!H2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Emerl",
+              "source": "Standings COPA8!I12#32"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Emerl",
+              "source": "Standings COPA8!I12#33"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Emerl",
+              "source": "Standings COPA8!I12#36"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Rouge",
+              "source": "Standings COPA8!J12#37"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!K12#38"
+            }
+          ]
+        },
+        {
+          "name": "Aqua Cup",
+          "rawName": "Aqua Cup",
+          "source": "COPA 8!I2",
+          "winners": [
+            {
+              "raceNumber": 1,
+              "driver": "Vector",
+              "source": "Standings COPA8!I15#45"
+            },
+            {
+              "raceNumber": 2,
+              "driver": "Emerl",
+              "source": "Standings COPA8!I15#46"
+            },
+            {
+              "raceNumber": 3,
+              "driver": "Headdy",
+              "source": "Standings COPA8!I15#47"
+            },
+            {
+              "raceNumber": 4,
+              "driver": "Tails",
+              "source": "Standings COPA8!J15#49"
+            },
+            {
+              "raceNumber": 5,
+              "driver": "Maruyama",
+              "source": "Standings COPA8!K15#50"
+            }
+          ]
+        }
+      ],
+      "drivers": [
+        {
+          "name": "Maruyama",
+          "literal": "Maruyama",
+          "team": "Treasure",
+          "points": 402,
+          "source": "COPA 8!J28",
+          "scores": [
+            {
+              "points": 74,
+              "source": "COPA 8!E28"
+            },
+            {
+              "points": 78,
+              "source": "COPA 8!F28"
+            },
+            {
+              "points": 80,
+              "source": "COPA 8!G28"
+            },
+            {
+              "points": 91,
+              "source": "COPA 8!H28"
+            },
+            {
+              "points": 79,
+              "source": "COPA 8!I28"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "name": "Emerl",
+          "literal": "Emerl",
+          "team": "Gyzoid",
+          "points": 321,
+          "source": "COPA 8!J8",
+          "scores": [
+            {
+              "points": 39,
+              "source": "COPA 8!E8"
+            },
+            {
+              "points": 32,
+              "source": "COPA 8!F8"
+            },
+            {
+              "points": 60,
+              "source": "COPA 8!G8"
+            },
+            {
+              "points": 105,
+              "source": "COPA 8!H8"
+            },
+            {
+              "points": 85,
+              "source": "COPA 8!I8"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "name": "Rouge",
+          "literal": "Rouge",
+          "team": "Gyzoid",
+          "points": 291,
+          "source": "COPA 8!J10",
+          "scores": [
+            {
+              "points": 50,
+              "source": "COPA 8!E10"
+            },
+            {
+              "points": 58,
+              "source": "COPA 8!F10"
+            },
+            {
+              "points": 86,
+              "source": "COPA 8!G10"
+            },
+            {
+              "points": 64,
+              "source": "COPA 8!H10"
+            },
+            {
+              "points": 33,
+              "source": "COPA 8!I10"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "name": "Tails",
+          "literal": "Tails",
+          "team": "Xtreme Tech",
+          "points": 228,
+          "source": "COPA 8!J12",
+          "scores": [
+            {
+              "points": 82,
+              "source": "COPA 8!E12"
+            },
+            {
+              "points": 79,
+              "source": "COPA 8!F12"
+            },
+            {
+              "points": 22,
+              "source": "COPA 8!G12"
+            },
+            {
+              "points": 6,
+              "source": "COPA 8!H12"
+            },
+            {
+              "points": 39,
+              "source": "COPA 8!I12"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "name": "Dr. Robotnik",
+          "literal": "Dr. Eggman",
+          "team": "Xtreme Tech",
+          "points": 223,
+          "source": "COPA 8!J14",
+          "scores": [
+            {
+              "points": 35,
+              "source": "COPA 8!E14"
+            },
+            {
+              "points": 46,
+              "source": "COPA 8!F14"
+            },
+            {
+              "points": 42,
+              "source": "COPA 8!G14"
+            },
+            {
+              "points": 41,
+              "source": "COPA 8!H14"
+            },
+            {
+              "points": 59,
+              "source": "COPA 8!I14"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "name": "Headdy",
+          "literal": "Headdy",
+          "team": "Treasure",
+          "points": 183,
+          "source": "COPA 8!J30",
+          "scores": [
+            {
+              "points": 43,
+              "source": "COPA 8!E30"
+            },
+            {
+              "points": 6,
+              "source": "COPA 8!F30"
+            },
+            {
+              "points": 55,
+              "source": "COPA 8!G30"
+            },
+            {
+              "points": 26,
+              "source": "COPA 8!H30"
+            },
+            {
+              "points": 53,
+              "source": "COPA 8!I30"
+            }
+          ],
+          "position": 6
+        },
+        {
+          "name": "Metal Sonic",
+          "literal": "Metal Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 130,
+          "source": "COPA 8!J20",
+          "scores": [
+            {
+              "points": 22,
+              "source": "COPA 8!E20"
+            },
+            {
+              "points": 29,
+              "source": "COPA 8!F20"
+            },
+            {
+              "points": 26,
+              "source": "COPA 8!G20"
+            },
+            {
+              "points": 36,
+              "source": "COPA 8!H20"
+            },
+            {
+              "points": 17,
+              "source": "COPA 8!I20"
+            }
+          ],
+          "position": 7
+        },
+        {
+          "name": "Mighty",
+          "literal": "Mighty",
+          "team": "Babylon",
+          "points": 125,
+          "source": "COPA 8!J24",
+          "scores": [
+            {
+              "points": 59,
+              "source": "COPA 8!E24"
+            },
+            {
+              "points": 36,
+              "source": "COPA 8!F24"
+            },
+            {
+              "points": 4,
+              "source": "COPA 8!G24"
+            },
+            {
+              "points": 1,
+              "source": "COPA 8!H24"
+            },
+            {
+              "points": 25,
+              "source": "COPA 8!I24"
+            }
+          ],
+          "position": 8
+        },
+        {
+          "name": "Vector",
+          "literal": "Vector",
+          "team": "Chaotix",
+          "points": 123,
+          "source": "COPA 8!J18",
+          "scores": [
+            {
+              "points": 20,
+              "source": "COPA 8!E18"
+            },
+            {
+              "points": 16,
+              "source": "COPA 8!F18"
+            },
+            {
+              "points": 22,
+              "source": "COPA 8!G18"
+            },
+            {
+              "points": 24,
+              "source": "COPA 8!H18"
+            },
+            {
+              "points": 41,
+              "source": "COPA 8!I18"
+            }
+          ],
+          "position": 9
+        },
+        {
+          "name": "Mecha Sonic",
+          "literal": "Mecha Sonic",
+          "team": "Hi-Spec Robo",
+          "points": 114,
+          "source": "COPA 8!J22",
+          "scores": [
+            {
+              "points": 28,
+              "source": "COPA 8!E22"
+            },
+            {
+              "points": 14,
+              "source": "COPA 8!F22"
+            },
+            {
+              "points": 18,
+              "source": "COPA 8!G22"
+            },
+            {
+              "points": 12,
+              "source": "COPA 8!H22"
+            },
+            {
+              "points": 42,
+              "source": "COPA 8!I22"
+            }
+          ],
+          "position": 10
+        },
+        {
+          "name": "Shadow",
+          "literal": "Shadow",
+          "team": "Akcell",
+          "points": 111,
+          "source": "COPA 8!J6",
+          "scores": [
+            {
+              "points": 15,
+              "source": "COPA 8!E6"
+            },
+            {
+              "points": 21,
+              "source": "COPA 8!F6"
+            },
+            {
+              "points": 12,
+              "source": "COPA 8!G6"
+            },
+            {
+              "points": 51,
+              "source": "COPA 8!H6"
+            },
+            {
+              "points": 12,
+              "source": "COPA 8!I6"
+            }
+          ],
+          "position": 11
+        },
+        {
+          "name": "Jet",
+          "literal": "Jet",
+          "team": "Babylon",
+          "points": 94,
+          "source": "COPA 8!J26",
+          "scores": [
+            {
+              "points": 18,
+              "source": "COPA 8!E26"
+            },
+            {
+              "points": 24,
+              "source": "COPA 8!F26"
+            },
+            {
+              "points": 32,
+              "source": "COPA 8!G26"
+            },
+            {
+              "points": 2,
+              "source": "COPA 8!H26"
+            },
+            {
+              "points": 18,
+              "source": "COPA 8!I26"
+            }
+          ],
+          "position": 12
+        },
+        {
+          "name": "Sonic",
+          "literal": "Sonic",
+          "team": "Akcell",
+          "points": 91,
+          "source": "COPA 8!J4",
+          "scores": [
+            {
+              "points": 6,
+              "source": "COPA 8!E4"
+            },
+            {
+              "points": 27,
+              "source": "COPA 8!F4"
+            },
+            {
+              "points": 16,
+              "source": "COPA 8!G4"
+            },
+            {
+              "points": 28,
+              "source": "COPA 8!H4"
+            },
+            {
+              "points": 14,
+              "source": "COPA 8!I4"
+            }
+          ],
+          "position": 13
+        },
+        {
+          "name": "Espio",
+          "literal": "Espio",
+          "team": "Chaotix",
+          "points": 77,
+          "source": "COPA 8!J16",
+          "scores": [
+            {
+              "points": 4,
+              "source": "COPA 8!E16"
+            },
+            {
+              "points": 21,
+              "source": "COPA 8!F16"
+            },
+            {
+              "points": 28,
+              "source": "COPA 8!G16"
+            },
+            {
+              "points": 18,
+              "source": "COPA 8!H16"
+            },
+            {
+              "points": 6,
+              "source": "COPA 8!I16"
+            }
+          ],
+          "position": 14
+        }
+      ],
+      "teams": [
+        {
+          "name": "Gyzoid",
+          "points": 612,
+          "source": "COPA 8!L8",
+          "logoSource": "COPA 8!N8#23",
+          "position": 1
+        },
+        {
+          "name": "Treasure",
+          "points": 585,
+          "source": "COPA 8!L28",
+          "logoSource": "COPA 8!N28#10",
+          "position": 2
+        },
+        {
+          "name": "Xtreme Tech",
+          "points": 451,
+          "source": "COPA 8!L12",
+          "logoSource": "COPA 8!N12#25",
+          "position": 3
+        },
+        {
+          "name": "Hi-Spec Robo",
+          "points": 244,
+          "source": "COPA 8!L20",
+          "logoSource": "COPA 8!N20#33",
+          "position": 4
+        },
+        {
+          "name": "Babylon",
+          "points": 219,
+          "source": "COPA 8!L24",
+          "logoSource": "COPA 8!N24#14",
+          "position": 5
+        },
+        {
+          "name": "Akcell",
+          "points": 202,
+          "source": "COPA 8!L4",
+          "logoSource": "COPA 8!N4#21",
+          "position": 6
+        },
+        {
+          "name": "Chaotix",
+          "points": 200,
+          "source": "COPA 8!L16",
+          "logoSource": "COPA 8!N16#28",
+          "position": 7
+        }
+      ],
+      "doubleFinishes": [
+        {
+          "team": "Treasure",
+          "sources": ["Standings COPA8!M3#85"]
+        },
+        {
+          "team": "Xtreme Tech",
+          "sources": ["Standings COPA8!M3#86", "Standings COPA8!N3#48"]
+        },
+        {
+          "team": "Gyzoid",
+          "sources": ["Standings COPA8!N3#13"]
+        }
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "track": "City Scape",
+      "driver": "Fang",
+      "source": "Historia!J10#9"
+    },
+    {
+      "track": "Speed Highway",
+      "driver": "Knuckles",
+      "source": "Historia!K10#34"
+    },
+    {
+      "track": "Death Egg",
+      "driver": "Silver",
+      "source": "Historia!N10#41"
+    },
+    {
+      "track": "Las Vegas",
+      "driver": "Bean",
+      "source": "Historia!Q10#70"
+    },
+    {
+      "track": "City Scape",
+      "driver": "Maruyama",
+      "source": "Historia!J10#24"
+    }
+  ],
+  "issues": [
+    "Standings COPA2!I1: posición gráfica vacía para la carrera 1 de la ronda 1.",
+    "Standings COPA2!I14: posición gráfica vacía para la carrera 1 de la ronda 5."
+  ]
+}

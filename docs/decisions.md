@@ -13,11 +13,13 @@
 
 En este entorno Windows, Prisma 7.10.1 pudo aplicar la migración cuando el archivo SQLite ya existía. El arranque abre el archivo con el adaptador local antes de aplicar migraciones. Se fija Effect 3.22.6 dentro del CLI de Prisma para resolver la alerta de su versión transitiva original.
 
-## Decisiones pendientes
+## Decisiones del campeonato funcional
 
-- Confirmar la puntuación de Bark en la Copa 6, el alias Dr. Robotnik / Dr. Eggman y el conteo de trofeos en Palmarés durante la revisión de migración.
-- Confirmar el contexto de los iconos de victorias emblemáticas y la equivalencia del nombre de archivo CityEscape.
-- Definir el criterio deportivo de desempate y la política para finalizar una copa con igualdad relevante. Mientras tanto se conserva el empate.
-- Definir el método de backup y restauración junto al importador, y las operaciones habilitadas sobre datos históricos.
+- Las ocho Copas históricas están finalizadas con `OFFICIAL_ARCHIVE`. El manifiesto conserva la huella del libro y referencias a celdas y dibujos.
+- Bark conserva 458 puntos en Copa 6 y Dr. Robotnik es la identidad canónica. Los cinco galardones históricos quedan vinculados a su piloto y circuito confirmado.
+- La rotación propone cinco Cups. Los circuitos y el orden de las carreras los confirma el usuario antes de activar la Copa.
+- Para cerrar una Copa se requieren resultados completos. Las posiciones empatadas comparten rango. El cierre con empate en el podio exige confirmación y conserva esos puestos sin adjudicar en el palmarés.
+- Sólo puede haber una Copa en curso. Sus resultados se pueden corregir antes del cierre. Las alineaciones generales se gestionan por separado en `TeamLineup`.
+- El respaldo utiliza `VACUUM INTO` de SQLite y se guarda en `backups/`. La importación escribe en una transacción y protege Copas de otro origen.
 
 La auditoría contiene anclas y controles por copa. [Análisis del Excel](excel-analysis.md).

@@ -1,5 +1,10 @@
 import { queryOptions } from '@tanstack/react-query';
-import { dashboardSchema, emblematicTracksSchema, healthSchema } from '@ring-racers/shared';
+import {
+  dashboardSchema,
+  driversSchema,
+  emblematicTracksSchema,
+  healthSchema,
+} from '@ring-racers/shared';
 
 async function getJson(path: string, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(`/api${path}`, { signal });
@@ -25,4 +30,9 @@ export const emblematicTracksQuery = queryOptions({
   queryKey: ['tracks', 'emblematic'],
   queryFn: async ({ signal }) =>
     emblematicTracksSchema.parse(await getJson('/tracks/emblematic', signal)),
+});
+
+export const driversQuery = queryOptions({
+  queryKey: ['drivers'],
+  queryFn: async ({ signal }) => driversSchema.parse(await getJson('/drivers', signal)),
 });

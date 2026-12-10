@@ -78,7 +78,7 @@ Whisper, Surge, Tikal, Chaos Zero, Vectorman y Pulseman figuran en `ESCUDERÍAS!
 |     6 | Power Cup, Genesis Cup, Skate Cup, Recycle Cup A, Recycle Cup B |
 |     8 | Emeral Cup, Extra Cup, S.P.B Cup, Rocket Cup, Aqua Cup          |
 
-## Hallazgos pendientes de decisión
+## Hallazgos de la auditoría inicial
 
 | Evidencia                                                 | Hallazgo                                                                                                                                                                                                                                                                       | Tratamiento propuesto                                                                                                            |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -101,4 +101,14 @@ El workspace contiene 26 archivos de logos de escuderías, cuatro imágenes de c
 4. Incorporar los galardones con procedencia confirmada y mantener las fechas ausentes como nulas. Las clasificaciones históricas pueden existir con cero filas de resultados de carrera.
 5. Generar un reporte por copa, tratar discrepancias con el usuario, respaldar SQLite y aplicar en una transacción con claves de origen reproducibles. Las entradas manuales requieren autorización explícita para su sustitución.
 
-En la Fase 1 se preparó el esquema. La implementación y prueba del importador corresponden a la Fase 6.
+## Reconciliación aplicada
+
+- Bark obtuvo 458 puntos en la Copa 6 según la confirmación del usuario, la hoja de la Copa y sus standings. `Historia!C15` conserva los 409 de origen en el Excel.
+- Dr. Eggman se vincula a Dr. Robotnik con la grafía fuente preservada en la inscripción. Las cabeceras «Emeral Cup» y «S.P.B Cup» se presentan como Emerald Cup y SPB Cup. El manifiesto conserva las cabeceras originales.
+- Los recortes de RONDA P1 identifican al ganador de cada carrera. Se cotejó el identificador multimedia y el rectángulo de recorte con las filas etiquetadas de ESCUDERÍAS. Se ordenaron los dibujos por columna y desplazamiento horizontal. En la Copa 2, la primera posición gráfica de las rondas 1 y 5 está vacía. La cuarta ronda de Copa 3 tiene cuatro dibujos distribuidos regularmente.
+- Los logos de PODIOS 1-2 aportan cantidades de dobletes por Copa y escudería. Los pictogramas de eliminación se excluyeron según la aclaración del usuario.
+- Los cinco galardones se atribuyen al piloto y al circuito confirmado. Cada galardón conserva su origen y deja la Copa y carrera sin identificar.
+
+Se cotejaron 630 cantidades en las 30 capturas de standings acumulados disponibles, con OCR y revisión visual de las lecturas dudosas. Las cantidades coinciden con los acumulados de las hojas COPA. Faltan la tercera captura de la Copa 3 y la primera de la Copa 7. En la primera ronda de Copa 8, Xtreme Tech y Treasure aparecen con 117 puntos y conservan el empate en la aplicación.
+
+El libro original se leyó sin guardarlo. [Recuentos, fuentes y verificación de la carga](import-report.md).

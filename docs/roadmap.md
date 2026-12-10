@@ -9,7 +9,7 @@
 5. Construir el layout responsive y las nueve rutas en español. Conectar el inicio al estado de la base y reutilizar los recursos de circuito disponibles.
 6. Comprobar instalación limpia, aplicación de migraciones, seed, API, navegación y compilación. Verificar la huella del Excel.
 
-## Próximas fases
+## Plan previo al campeonato funcional
 
 | Fase                    | Alcance                                                                                     | Verificación principal                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -19,3 +19,7 @@
 | 5. Historia y palmarés  | Finalización, podios, campeones y galardones emblemáticos.                                  | Una corrección o eliminación actualiza el galardón derivado.             |
 | 6. Migración histórica  | Importador reproducible, simulación, reporte y backup/restauración.                         | Reconciliación de fuentes y revisión de discrepancias antes de escribir. |
 | 7. Pulido               | Estadísticas, gráficos, animaciones y assets definitivos.                                   | Evaluación responsive, accesibilidad y flujos completos.                 |
+
+## Campeonato funcional
+
+El catálogo y los perfiles, la creación de Copas, la carga de resultados y la consulta de Historia y Palmarés están conectados a SQLite. La base principal tiene ocho Copas de archivo y ofrece crear la Copa 9 desde Administración. Las pruebas de la Copa 9 usan una base temporal. [Reporte de importación](import-report.md).

@@ -1,9 +1,7 @@
-import { Flag, Route, Timer, Trophy, UsersRound } from 'lucide-react';
+import { Route } from 'lucide-react';
 import { ActionLink } from '../components/ActionLink';
-import { AssetMark } from '../components/AssetMark';
-import { EmptyState } from '../components/EmptyState';
 import { Section } from '../components/Section';
-import { ActiveCupSummary } from '../features/cups/ActiveCupSummary';
+import { CompetitionOverview } from '../features/competition/CompetitionOverview';
 import { EmblematicTracks } from '../features/tracks/EmblematicTracks';
 import styles from './Home.module.scss';
 
@@ -22,27 +20,7 @@ export function Home() {
         </div>
       </header>
 
-      <Section title="Copa en curso" icon={<Flag size={17} />}>
-        <ActiveCupSummary link />
-      </Section>
-
-      <div className={styles.overview}>
-        <Section title="Pilotos" icon={<UsersRound size={17} />}>
-          <EmptyState
-            icon={<AssetMark kind="driver" label="Piloto" />}
-            title="Sin clasificación disponible"
-          />
-        </Section>
-        <Section title="Constructores" icon={<Trophy size={17} />}>
-          <EmptyState
-            icon={<AssetMark kind="team" label="Escudería" />}
-            title="Sin clasificación disponible"
-          />
-        </Section>
-        <Section title="Carreras" icon={<Timer size={17} />}>
-          <EmptyState title="Calendario por publicar" />
-        </Section>
-      </div>
+      <CompetitionOverview />
 
       <Section
         title="Circuitos emblemáticos"

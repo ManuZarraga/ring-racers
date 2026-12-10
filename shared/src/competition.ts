@@ -1,0 +1,99 @@
+import { z } from 'zod';
+import type { Driver } from './index.js';
+
+export const cupStatus = z.enum(['PENDING', 'IN_PROGRESS', 'FINISHED']);
+export const roundsPerCup = 5;
+export const catalogKind = z.enum(['drivers', 'teams', 'game-cups', 'tracks']);
+const id = z.string().min(1);
+const name = z.string().trim().min(1).max(100);
+const imagePath = z
+  .string()
+  .regex(/^\/assets\/[\w./%-]+$/)
+  .nullable();
+
+export const lineupInput = z.object({ teamId: id.nullable() });
+export const catalogInput = z.object({
+  id: id.optional(),
+  name,
+  imagePath,
+  rankingIconPath: imagePath.optional(),
+  minimapIconPath: imagePath.optional(),
+  active: z.boolean().optional(),
+  isEmblematic: z.boolean().optional(),
+});
+export const cupInput = z.object({
+  name,
+  teams: z.array(z.object({ teamId: id, driverIds: z.array(id).min(1) })).min(1),
+  rounds: z.array(z.object({ gameCupId: id, trackIds: z.array(id) })).length(roundsPerCup),
+});
+export const resultInput = z.object({ driverIds: z.array(id).min(1) });
+export const finishInput = z.object({ confirmTies: z.boolean() });
+
+export type CupInput = z.infer<typeof cupInput>;
+export type CatalogInput = z.infer<typeof catalogInput>;
+export type CatalogKind = z.infer<typeof catalogKind>;
+export type CupStatus = z.infer<typeof cupStatus>;
+
+export type CatalogDriver = Driver & { active: boolean; teamId: string | null };
+export type CatalogTeam = { id: string; name: string; logoPath: string | null; active: boolean };
+export type CatalogTrack = {
+  id: string;
+  name: string;
+  imagePath: string | null;
+  isEmblematic: boolean;
+};
+export type GameCup = { id: string; name: string; imagePath: string | null };
+export type Ranked = { id: string; points: number; position: number; tied: boolean };
+export type DriverStanding = Ranked & { teamId: string };
+export type Standings = { drivers: DriverStanding[]; teams: Ranked[] };
+export type StandingCut = Standings & { round: number; race: number | null };
+export type RaceResult = { driverId: string; position: number; points: number };
+export type RaceView = { id: string; number: number; trackId: string; results: RaceResult[] };
+export type Winner = { number: number; driverId: string; teamId: string; trackId: string | null };
+export type RoundView = {
+  number: number;
+  name: string;
+  gameCupId: string | null;
+  races: RaceView[];
+  winners: Winner[];
+  scores: { driverId: string; points: number }[];
+  completed: boolean;
+};
+
+export type CompetitionAward = {
+  id: string;
+  driverId: string;
+  trackId: string;
+  cupId: string | null;
+};
+
+export type CupView = {
+  id: string;
+  number: number;
+  name: string;
+  status: CupStatus;
+  archive: boolean;
+  entries: { driverId: string; teamId: string }[];
+  rounds: RoundView[];
+  standings: Standings;
+  cuts: StandingCut[];
+  points: number[];
+  stats: {
+    driverWins: Record<string, number>;
+    driverRacePodiums: Record<string, number>;
+    teamWins: Record<string, number>;
+    doubles: Record<string, number>;
+    completedRaces: number;
+    totalRaces: number;
+  };
+};
+
+export type CompetitionView = {
+  drivers: CatalogDriver[];
+  teams: CatalogTeam[];
+  tracks: CatalogTrack[];
+  gameCups: GameCup[];
+  cups: CupView[];
+  awards: CompetitionAward[];
+  nextCup: { number: number; gameCupIds: string[] };
+};

@@ -25,9 +25,30 @@ Los valores predeterminados permiten arrancar directamente. Para personalizarlos
 | `npm run format:check` | Verifica el formato con Prettier.                                                    |
 | `npm run db:setup`     | Aplica migraciones pendientes y carga la configuración inicial de forma idempotente. |
 
-## Alcance actual
+## Catálogo gráfico
 
-La Fase 1 entrega el inicio conectado, las nueve rutas, el catálogo emblemático y el modelo relacional. La creación de copas y la carga de resultados se incorporan en sus fases. La base inicial contiene sólo la escala autorizada y los cuatro circuitos emblemáticos.
+La sección Pilotos muestra los 26 pilotos y sus fichas gráficas. `npm run db:setup` aplica la migración y asocia los sprites del manifiesto `assets/characters.json`. Para obtener la matriz de disponibilidad, ejecutá `npm run --silent audit:driver-assets`. [Reporte de importación](docs/import-report.md).
+
+## Carga del archivo histórico
+
+La base local de este workspace ya contiene las ocho Copas. Para preparar otra base, ejecutá desde la raíz:
+
+```bash
+npm run db:setup
+npm run import:history:dry-run
+npm run import:history
+```
+
+La simulación verifica la huella del Excel y muestra el recuento por Copa. El comando de escritura crea una copia consistente de SQLite en `backups/`, aplica la carga en una transacción y omite las Copas ya importadas desde el mismo libro. Si una numeración corresponde a una Copa de otro origen, la transacción se revierte. [Reporte de importación](docs/import-report.md).
+
+Para abrir un respaldo, detené los procesos, copiá el archivo a un nombre de trabajo nuevo y apuntá `DATABASE_URL` a esa copia. Por ejemplo, si copiás a `server/prisma/restored.db`, usá `file:./prisma/restored.db` en `.env`. Luego arrancá con `npm run dev`.
+
+## Operar el campeonato
+
+- En **Copas**, abrí una edición para consultar su resumen, standings por ronda o carrera registrada, ganadores y estadísticas.
+- En **Administración**, elegí **Crear Copa 9**, confirmá los participantes, revisá las cinco Cups sugeridas y configurá las carreras. Guardá la Copa como pendiente e iniciá la competición cuando su calendario esté completo.
+- En la Copa en curso, ordená los pilotos por llegada con arrastre, teclado o botones. Los puntos, clasificaciones y estadísticas se calculan al guardar. Podés corregir o retirar un resultado mientras la Copa esté en curso.
+- Cuando todas las carreras estén completas, revisá los standings y confirmá el cierre. Si hay empate en el podio, confirmá que se conserve. Las posiciones empatadas siguen visibles en Historia.
 
 - [Descripción del proyecto](docs/project-overview.md)
 - [Arquitectura y modelo](docs/architecture.md)

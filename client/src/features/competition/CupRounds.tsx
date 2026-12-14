@@ -1,5 +1,6 @@
 import type { CompetitionView, CupView, Winner } from '@ring-racers/shared';
-import { Link } from 'react-router';
+import { Star } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router';
 import { DriverImage } from '../../components/DriverImage';
 import { GameCupHeader } from '../../components/GameCupHeader';
 import { Section } from '../../components/Section';
@@ -10,6 +11,7 @@ import { StandingsTables } from './StandingsTables';
 import styles from './Competition.module.scss';
 
 export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }) {
+  const [params] = useSearchParams();
   return (
     <div className={styles.stack}>
       {cup.archive && (
@@ -74,12 +76,32 @@ export function CupRounds({ cup, view }: { cup: CupView; view: CompetitionView }
                 </div>
               )}
               {round.races.map((race) => (
-                <details key={race.id}>
+                <details
+                  key={`${race.id}:${params.get('race') === race.id}`}
+                  open={params.get('race') === race.id || undefined}
+                >
                   <summary>
                     Carrera {race.number} · {track(view, race.trackId)?.name} ·{' '}
                     {race.results.length ? 'Resultado registrado' : 'Pendiente'}
+                    {track(view, race.trackId)?.isEmblematic && (
+                      <Star
+                        size={13}
+                        className={styles.position}
+                        aria-label="Circuito emblemático"
+                      />
+                    )}
                   </summary>
                   <RaceResults race={race} cup={cup} view={view} />
+                  {view.awards
+                    .filter(({ raceId }) => raceId === race.id)
+                    .map((award) => (
+                      <p className={styles.muted} key={award.id}>
+                        Galardón emblemático ·{' '}
+                        <Link to={`/pilotos/${award.driverId}`}>
+                          {person(view, award.driverId).name}
+                        </Link>
+                      </p>
+                    ))}
                 </details>
               ))}
               {round.scores.length > 0 && (

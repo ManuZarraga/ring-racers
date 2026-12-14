@@ -1,5 +1,6 @@
 import type { PrismaClient } from '../../generated/prisma/client.js';
 import { emblematicTracks } from '../seed-foundation.js';
+import { activateDefaultTracks } from '../emblematic/default-tracks.js';
 import { seedGameCupCatalog } from './seed-game-cup-catalog.js';
 
 export const rotation = [
@@ -67,4 +68,5 @@ export async function seedCompetitionCatalog(database: PrismaClient) {
     { timeout: 15_000 },
   );
   await seedGameCupCatalog(database, rotation.flat());
+  await activateDefaultTracks(database, true);
 }

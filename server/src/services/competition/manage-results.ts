@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { driversPerCup, pointsByPlace, scoreRace } from '@ring-racers/shared';
 import { Prisma } from '../../generated/prisma/client.js';
 import type { PrismaClient } from '../../generated/prisma/client.js';
+import { hasEmblematicSchema } from '../emblematic/catalog.js';
+import { reconcileRaceVictories } from '../emblematic/automatic-awards.js';
 import { CompetitionError, verify } from './errors.js';
 import { hasRaceTieSchema } from './race-ties-schema.js';
 
@@ -72,6 +74,7 @@ export async function saveResults(database: PrismaClient, id: string, finishGrou
       `;
     }
     await tx.race.update({ where: { id }, data: { completedAt: race.completedAt ?? new Date() } });
+    if (await hasEmblematicSchema(tx)) await reconcileRaceVictories(tx, id, race.trackId);
     const { availablePoints, distributedPoints, discardedPoints } = scoring;
     return { id, availablePoints, distributedPoints, discardedPoints };
   });
@@ -79,9 +82,10 @@ export async function saveResults(database: PrismaClient, id: string, finishGrou
 
 export async function removeResults(database: PrismaClient, id: string) {
   return database.$transaction(async (tx) => {
-    await editableRace(tx, id);
+    const { race } = await editableRace(tx, id);
     await tx.result.deleteMany({ where: { raceId: id } });
     await tx.race.update({ where: { id }, data: { completedAt: null } });
+    if (await hasEmblematicSchema(tx)) await reconcileRaceVictories(tx, id, race.trackId);
     return { id };
   });
 }

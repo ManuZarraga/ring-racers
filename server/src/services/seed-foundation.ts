@@ -39,11 +39,20 @@ export async function seedFoundation(database: PrismaClient) {
       },
     });
     for (const track of emblematicTracks) {
-      if (await transaction.track.findUnique({ where: { catalogKey: track.catalogKey } })) continue;
-      await transaction.track.upsert({
-        where: { name: track.name },
-        update: { catalogKey: track.catalogKey },
-        create: { ...track, isEmblematic: true },
+      const existing = await transaction.track.findUnique({
+        where: { catalogKey: track.catalogKey },
+      });
+      const saved =
+        existing ??
+        (await transaction.track.upsert({
+          where: { name: track.name },
+          update: { catalogKey: track.catalogKey },
+          create: { ...track, isEmblematic: true },
+        }));
+      await transaction.emblematicTrack.upsert({
+        where: { trackId: saved.id },
+        update: {},
+        create: { trackId: saved.id, displayName: saved.name, assetPath: saved.imagePath },
       });
     }
   });

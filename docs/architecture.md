@@ -44,6 +44,14 @@ La validación de Copas nuevas exige siete escuderías activas y catorce pilotos
 
 `GameCupTrack` relaciona las Cups del juego y sus circuitos con posición única dentro de cada Cup. `Track.mapId` conserva la identidad del juego. `GameCup.catalogKey` identifica la entrada del manifiesto y `headerPath` conserva el PNG original como recurso separado de `imagePath`.
 
+### Circuitos emblemáticos
+
+`EmblematicTrack` extiende la pista por su ID y conserva el nombre de presentación, el orden, la imagen y el estado. `Track` mantiene su nombre canónico y sus relaciones de calendario. `GET /api/tracks/emblematic` devuelve los activos para Inicio y Reglamento. `GET /api/competition` incluye el catálogo completo, las estrellas de calendario y los galardones visibles.
+
+`CircuitVictory` une cada P1 oficial y su escudería con la carrera. El guardado y el borrado de resultados reconcilian esos registros automáticos dentro de la transacción deportiva. Al retirar una pista se conservan los galardones ya obtenidos. Las correcciones aplicadas después siguen los puestos oficiales existentes y quedan documentadas en `CircuitAwardOverride` y `CircuitAwardEvent`. Se conserva `HistoricalAward` como fuente de la importación. La API combina las tres fuentes por carrera y piloto e incluye los registros históricos sin Copa identificada.
+
+`POST` y `PUT /api/tracks/emblematic/:trackId` gestionan la configuración. La ruta `GET .../:trackId/recovery` anticipa los ganadores recuperables. Bajo `.../:trackId/awards`, las operaciones guardan, anulan y restauran galardones con motivos auditables. Las imágenes cargadas se validan, decodifican y guardan por huella en `TrackImage` en la misma transacción que su referencia. Express las sirve por `/api/track-images/:id`. `VACUUM INTO` respalda los datos y estas imágenes juntos. [Verificación](validation/emblematic-tracks.md).
+
 `POST /api/cups` y `PUT /api/cups/:id` reciben cinco objetos `{ gameCupId }`. El servidor valida el catálogo y materializa los `Round` y `Race` efectivos en la misma transacción que guarda la Copa. Las rondas cuyo calendario sigue igual conservan sus carreras. La fecha de inicio y los resultados quedan asociados al calendario materializado.
 
 `GET /api/competition` devuelve la lista ordenada de `trackIds` por Cup y el estado de calendario de cada Copa pendiente. El seed completa únicamente las pendientes con cinco Cups válidas y sin carreras. `POST /api/cups/:id/regenerate-calendar` recibe cinco Cups y reemplaza el calendario de una pendiente previa confirmación, con respaldo SQLite y sin reescribir sus inscripciones.

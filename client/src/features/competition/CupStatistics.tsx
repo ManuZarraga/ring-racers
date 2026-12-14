@@ -156,7 +156,8 @@ export function CupStatistics({ cup, view }: { cup: CupView; view: CompetitionVi
               .map((award) => (
                 <li key={award.id}>
                   {person(view, award.driverId).name} ·{' '}
-                  {view.tracks.find(({ id }) => id === award.trackId)?.name}
+                  {view.emblematicTracks?.find(({ id }) => id === award.trackId)?.name ??
+                    view.tracks.find(({ id }) => id === award.trackId)?.name}
                 </li>
               ))}
           </ul>

@@ -9,6 +9,7 @@ import {
 import { findActiveCup, listEmblematicTracks } from '../repositories/championship.js';
 import { listDrivers } from '../repositories/drivers.js';
 import { createCompetitionRouter } from './competition.js';
+import { createEmblematicRouter } from './emblematic.js';
 
 export function createApiRouter(database: PrismaClient, backupDirectory?: string) {
   const router = Router();
@@ -32,5 +33,8 @@ export function createApiRouter(database: PrismaClient, backupDirectory?: string
     response.json(driversSchema.parse(await listDrivers(database)));
   });
 
-  return router.use(createCompetitionRouter(database, backupDirectory));
+  return router.use(
+    createEmblematicRouter(database),
+    createCompetitionRouter(database, backupDirectory),
+  );
 }

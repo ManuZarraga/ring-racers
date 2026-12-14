@@ -3,7 +3,7 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { verify } from './errors.js';
 
 export async function saveCatalog(database: PrismaClient, kind: CatalogKind, input: CatalogInput) {
-  const { id, name, imagePath, active, isEmblematic } = input;
+  const { id, name, imagePath, active } = input;
   switch (kind) {
     case 'drivers': {
       const data = {
@@ -28,7 +28,7 @@ export async function saveCatalog(database: PrismaClient, kind: CatalogKind, inp
         : database.gameCup.create({ data });
     }
     case 'tracks': {
-      const data = { name, imagePath, isEmblematic };
+      const data = { name, imagePath };
       return id ? database.track.update({ where: { id }, data }) : database.track.create({ data });
     }
   }

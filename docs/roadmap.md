@@ -37,3 +37,7 @@ El calendario queda definido desde Ring Racers 2.4, con 30 Cups, 149 circuitos R
 ## Empates de carrera
 
 El artículo 9 y el editor permiten repartir puntos enteros entre pilotos empatados. Se verificaron la persistencia de la posición deportiva, el orden visual y los reconocimientos compartidos. El registro manual de empates quedó habilitado en la base oficial durante la Copa 9. [Verificación](validation/race-ties.md).
+
+## Circuitos emblemáticos administrables
+
+La ampliación de diez circuitos, la recuperación de galardones y la galería se verificaron en una copia de la Copa 10. La migración y la activación quedaron aplicadas a la base oficial, con dos galardones incorporados y las clasificaciones preservadas. [Verificación](validation/emblematic-tracks.md).

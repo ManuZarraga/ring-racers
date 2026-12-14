@@ -1,4 +1,5 @@
 import type { PrismaClient } from '../generated/prisma/client.js';
+import { hasEmblematicSchema, listCircuitSettings } from '../services/emblematic/catalog.js';
 
 export function findActiveCup(database: PrismaClient) {
   return database.cup.findFirst({
@@ -8,10 +9,7 @@ export function findActiveCup(database: PrismaClient) {
   });
 }
 
-export function listEmblematicTracks(database: PrismaClient) {
-  return database.track.findMany({
-    where: { isEmblematic: true },
-    orderBy: { name: 'asc' },
-    select: { id: true, name: true, imagePath: true },
-  });
+export async function listEmblematicTracks(database: PrismaClient) {
+  const tracks = await listCircuitSettings(database, await hasEmblematicSchema(database));
+  return tracks.filter((track) => track.active);
 }

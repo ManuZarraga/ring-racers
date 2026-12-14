@@ -16,7 +16,7 @@ function CatalogForm({
 }) {
   const command = useCompetitionCommand();
   const [form, setForm] = useState<CatalogInput>(
-    item ?? { name: '', imagePath: null, active: true, isEmblematic: false },
+    item ?? { name: '', imagePath: null, active: true },
   );
   return (
     <form
@@ -78,16 +78,6 @@ function CatalogForm({
             onChange={(event) => setForm({ ...form, active: event.target.checked })}
           />
           Disponible para nuevas Copas
-        </label>
-      )}
-      {kind === 'tracks' && (
-        <label className={styles.compact}>
-          <input
-            type="checkbox"
-            checked={form.isEmblematic ?? false}
-            onChange={(event) => setForm({ ...form, isEmblematic: event.target.checked })}
-          />
-          Circuito emblemático
         </label>
       )}
       {command.error && (

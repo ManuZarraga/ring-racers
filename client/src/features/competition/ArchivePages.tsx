@@ -3,51 +3,12 @@ import { Link } from 'react-router';
 import { AssetMark } from '../../components/AssetMark';
 import { DriverImage } from '../../components/DriverImage';
 import { Section } from '../../components/Section';
+import { CircuitAwards } from '../tracks/CircuitCards';
 import { SectionPage } from '../../pages/SectionPage';
 import { CompetitionData } from './CompetitionData';
-import { medalCount, person } from './labels';
+import { medalCount } from './labels';
 import { Podiums } from './Podiums';
 import styles from './Competition.module.scss';
-
-export function CircuitAwards({ view, driverId }: { view: CompetitionView; driverId?: string }) {
-  const awards = view.awards.filter((award) => !driverId || award.driverId === driverId);
-  const tracks = view.tracks.filter((track) => awards.some(({ trackId }) => trackId === track.id));
-  if (!awards.length) return <p className={styles.muted}>Sin galardones registrados.</p>;
-  return (
-    <div className={styles.cards}>
-      {tracks.map((track) => (
-        <Section key={track.id} title={track.name}>
-          {track.imagePath && (
-            <img className={styles.trackImage} src={track.imagePath} alt="" loading="lazy" />
-          )}
-          <ul className={styles.medals}>
-            {awards
-              .filter(({ trackId }) => trackId === track.id)
-              .map((award) => {
-                const pilot = person(view, award.driverId);
-                const cup = view.cups.find(({ id }) => id === award.cupId);
-                return (
-                  <li key={award.id}>
-                    <DriverImage driver={pilot} variant="portrait" alt="" />
-                    <Link className={styles.titleLink} to={`/pilotos/${pilot.id}`}>
-                      {pilot.name}
-                    </Link>
-                    {cup ? (
-                      <Link className={styles.muted} to={`/copas/${cup.number}`}>
-                        {cup.name}
-                      </Link>
-                    ) : (
-                      <span className={styles.muted}>Copa sin identificar</span>
-                    )}
-                  </li>
-                );
-              })}
-          </ul>
-        </Section>
-      ))}
-    </div>
-  );
-}
 
 export function HistoryPage() {
   return (

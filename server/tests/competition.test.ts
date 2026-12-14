@@ -1,9 +1,15 @@
-import { mkdtemp, readdir, rm, rmdir } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, rmdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
-import type { CompetitionView, CupInput, CupView } from '@ring-racers/shared';
+import type {
+  AwardManagement,
+  CompetitionView,
+  CupInput,
+  CupView,
+  RecoverableWinner,
+} from '@ring-racers/shared';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readHistoryManifest } from '../prisma/history-manifest.js';
@@ -311,10 +317,16 @@ describe('Operación de una Copa', () => {
         .filter(({ isEmblematic }) => isEmblematic)
         .map(({ name, mapId }) => [name, mapId]),
     ).toEqual([
+      ['Abyss Garden Zone', 'RR_AbyssGarden'],
+      ['Azure Axiom Zone', 'RR_AzureAxiom'],
+      ['Blue Mountain Zone 2', 'RR_BlueMountain2'],
       ['City Scape', 'RR_CityEscape'],
+      ['Crimson Core Zone', 'RR_CrimsonCore'],
       ['Death Egg', 'RR_DeathEgg'],
       ['Las Vegas', 'RR_LasVegas'],
+      ["Operator's Overspace", 'RR_OperatorsOverspace'],
       ['Speed Highway', 'RR_SpeedHighway'],
+      ['Thunder Piston Zone', 'RR_ThunderPiston'],
     ]);
     await seedCompetitionCatalog(database);
     expect(await getView()).toEqual(before);
@@ -640,7 +652,7 @@ describe('Operación de una Copa', () => {
       [1, 516, true],
       [1, 516, true],
     ]);
-    expect(view.awards.filter((award) => award.cupId === cup.id)).toHaveLength(2);
+    expect(view.awards.filter((award) => award.cupId === cup.id)).toHaveLength(3);
     const warning = await server()
       .post(`/api/cups/${cup.id}/finish`)
       .send({ confirmTies: false })
@@ -728,5 +740,184 @@ describe('Operación de una Copa', () => {
     expect((await getView()).nextCup.number).toBe(11);
     await server().delete(`/api/cups/${later.id}`).send({ name: 'Copa 10' }).expect(200);
     expect((await getView()).nextCup).toEqual(view.nextCup);
+  });
+});
+
+describe('Administración de circuitos emblemáticos', () => {
+  it('sirve las diez imágenes del catálogo desde las pistas existentes', async () => {
+    const view = await getView();
+    const tracks = view.emblematicTracks!;
+    expect(tracks).toHaveLength(10);
+    expect(new Set(tracks.map(({ id }) => id)).size).toBe(10);
+    expect(tracks.find(({ id }) => id === 'RR_AzureAxiom')?.name).toBe('Azure Axiom');
+    expect(view.tracks.find(({ id }) => id === 'RR_AzureAxiom')?.name).toBe('Azure Axiom Zone');
+    for (const track of tracks)
+      await server()
+        .get(track.imagePath!)
+        .expect(200)
+        .expect('Content-Type', /image\/png/);
+  });
+
+  it('valida imagen y recuperación, reconcilia P1 compartidos y audita correcciones y retiros', async () => {
+    const created = await server()
+      .post('/api/cups')
+      .send(cupInput(await getView()))
+      .expect(201);
+    const cup = last(await getView(), 9);
+    await server().post(`/api/cups/${created.body.id}/start`).expect(200);
+    const race = cup.rounds[0]!.races[0]!;
+    const otherRace = cup.rounds[0]!.races[1]!;
+    const [a, b, c, ...remaining] = cup.entries.map(({ driverId }) => driverId);
+    const results = `/api/races/${race.id}/results`;
+    const path = `/api/tracks/emblematic/${race.trackId}`;
+    const awards = `${path}/awards`;
+    const groups = [[a, b], [c], ...remaining.map((id) => [id])];
+    const readAwards = async () => (await server().get(awards).expect(200)).body as AwardManagement;
+    const upload = async (filename: string) => ({
+      filename,
+      base64: (
+        await readFile(new URL(`../../assets/tracks/${filename}`, import.meta.url))
+      ).toString('base64'),
+    });
+    const image = await upload('RR_CityEscape_PICTURE.png');
+    const settings = {
+      displayName: 'Circuito de prueba',
+      active: true,
+      sortOrder: 80,
+      recover: true,
+      image,
+    };
+
+    await server().put(results).send({ finishGroups: groups }).expect(200);
+    const preview = (await server().get(`${path}/recovery`).expect(200))
+      .body as RecoverableWinner[];
+    expect(preview.map(({ driverId, willAdd }) => [driverId, willAdd])).toEqual(
+      expect.arrayContaining([
+        [a, true],
+        [b, true],
+      ]),
+    );
+    const before = last(await getView(), 9);
+    for (const invalid of [
+      { ...image, filename: '../imagen.png' },
+      { ...image, filename: 'otro.webp' },
+      { filename: 'archivo.png', base64: Buffer.from('<svg/>').toString('base64') },
+      { ...image, base64: image.base64.slice(0, 32) },
+    ])
+      await server()
+        .post(path)
+        .send({ ...settings, image: invalid })
+        .expect(400);
+    await server().post(path).send(settings).expect(201);
+    await server().post(path).send(settings).expect(409);
+    expect(last(await getView(), 9)).toEqual(before);
+    const imageUrl = (await getView()).emblematicTracks?.find(
+      ({ id }) => id === race.trackId,
+    )?.imagePath;
+    expect(imageUrl).toMatch(/^\/api\/track-images\/[a-f0-9]{64}$/);
+    await server()
+      .get(imageUrl!)
+      .expect(200)
+      .expect('Content-Type', /image\/png/);
+    const replacement = await upload('RR_DeathEgg_PICTURE.png');
+    await server()
+      .put(path)
+      .send({ ...settings, image: replacement })
+      .expect(200);
+    const newUrl = (await getView()).emblematicTracks?.find(
+      ({ id }) => id === race.trackId,
+    )?.imagePath;
+    expect(newUrl).not.toBe(imageUrl);
+    await request(createApp(database)).get(newUrl!).expect(200);
+    await server().get(imageUrl!).expect(200);
+    const automatic = (await readAwards()).awards.find(({ driverId }) => driverId === a)!;
+    expect(automatic).toMatchObject({ origin: 'AUTOMATIC', raceId: race.id, cupId: cup.id });
+    expect((await readAwards()).awards.map(({ driverId }) => driverId)).toEqual([a, b]);
+    const autoPath = `${awards}/${encodeURIComponent(automatic.id)}`;
+    const correction = {
+      driverId: c,
+      cupId: cup.id,
+      raceId: race.id,
+      note: 'Corrección documentada de prueba',
+      acknowledgeMismatch: true,
+    };
+    await server()
+      .post(awards)
+      .send({ ...correction, raceId: otherRace.id })
+      .expect(400);
+    await server()
+      .post(awards)
+      .send({ ...correction, driverId: a })
+      .expect(409);
+    await server()
+      .put(autoPath)
+      .send({ ...correction, acknowledgeMismatch: false })
+      .expect(409);
+    await server().put(autoPath).send(correction).expect(200);
+    await server().put(results).send({ finishGroups: groups }).expect(200);
+    expect((await readAwards()).awards).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ driverId: c, origin: 'CORRECTION', canRestore: true }),
+      ]),
+    );
+    expect(last(await getView(), 9)).toEqual(before);
+    await server().post(`${autoPath}/void`).send({ note: 'Anulación comprobada' }).expect(200);
+    await server().put(results).send({ finishGroups: groups }).expect(200);
+    expect(
+      (await getView()).awards
+        .filter(({ raceId }) => raceId === race.id)
+        .map(({ driverId }) => driverId),
+    ).toEqual([b]);
+    await server().post(`${autoPath}/restore`).send({ note: 'Restaurar P1 oficial' }).expect(200);
+    expect((await readAwards()).awards.map(({ driverId }) => driverId)).toEqual([a, b]);
+
+    const manual = await server()
+      .post(awards)
+      .send({ ...correction, raceId: null, cupId: null, note: 'Acta histórica de prueba' })
+      .expect(201);
+    const manualPath = `${awards}/${encodeURIComponent(manual.body.id)}`;
+    await server().post(`${manualPath}/void`).send({ note: 'Verificar el acta' }).expect(200);
+    await server().post(`${manualPath}/restore`).send({ note: 'Acta verificada' }).expect(200);
+    await server()
+      .put(path)
+      .send({ ...settings, active: false, image: undefined })
+      .expect(200);
+    expect((await getView()).tracks.find(({ id }) => id === race.trackId)?.isEmblematic).toBe(
+      false,
+    );
+    expect((await readAwards()).awards.filter(({ raceId }) => raceId === race.id)).toHaveLength(2);
+    await server().put(autoPath).send(correction).expect(200);
+    await server().delete(results).expect(200);
+    await server()
+      .put(results)
+      .send({ driverIds: [b, a, c, ...remaining] })
+      .expect(200);
+    expect((await readAwards()).awards.filter(({ raceId }) => raceId === race.id)).toEqual([
+      expect.objectContaining({ driverId: c, origin: 'CORRECTION', canRestore: false }),
+    ]);
+    await server()
+      .put(path)
+      .send({ ...settings, image: undefined })
+      .expect(200);
+    const after = await readAwards();
+    expect(after.awards).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ driverId: b, origin: 'AUTOMATIC' }),
+        expect.objectContaining({ driverId: c, origin: 'MANUAL', cupId: null }),
+      ]),
+    );
+    expect(after.history).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          action: 'CORRECT',
+          note: correction.note,
+          before: expect.objectContaining({ driverId: a }),
+          after: expect.objectContaining({ driverId: c }),
+        }),
+        expect.objectContaining({ action: 'VOID', note: 'Anulación comprobada' }),
+        expect.objectContaining({ action: 'RESTORE', note: 'Restaurar P1 oficial' }),
+      ]),
+    );
+    expect(await database.historicalAward.count()).toBe(5);
   });
 });

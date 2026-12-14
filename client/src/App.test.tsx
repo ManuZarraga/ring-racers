@@ -25,6 +25,34 @@ beforeEach(() => {
     if (path === '/api/tracks/emblematic') {
       return Response.json([{ id: 'speed-highway', name: 'Speed Highway', imagePath: null }]);
     }
+    if (path === '/api/competition') {
+      return Response.json({
+        drivers: [],
+        teams: [],
+        tracks: [],
+        gameCups: [],
+        cups: [],
+        awards: [],
+        nextCup: { number: 1, gameCupIds: [] },
+        emblematicAdminEnabled: true,
+        emblematicTracks: [
+          {
+            id: 'speed-highway',
+            name: 'Speed Highway',
+            imagePath: null,
+            active: true,
+            sortOrder: 0,
+          },
+          {
+            id: 'retired',
+            name: 'Circuito retirado',
+            imagePath: null,
+            active: false,
+            sortOrder: 10,
+          },
+        ],
+      });
+    }
     return new Response(null, { status: 404 });
   });
   vi.stubGlobal('fetch', fetchApi);
@@ -68,6 +96,8 @@ describe('Navegación del campeonato', () => {
     expect(tracks).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('heading', { name: 'Circuitos', level: 1 })).toBeInTheDocument();
     expect(await screen.findByText('Speed Highway')).toBeInTheDocument();
+    expect(screen.getByText('Circuito retirado')).toBeInTheDocument();
+    expect(screen.getAllByText('Sin ganadores registrados')).toHaveLength(2);
   });
 
   it('presenta los nueve artículos, la escala y el reparto reglamentario de los empates', async () => {
@@ -92,6 +122,9 @@ describe('Navegación del campeonato', () => {
     ]);
     const ties = within(screen.getByRole('region', { name: /^Artículo 9/ }));
     expect(ties.getByRole('row', { name: /P1-P2 .* 21/ })).toBeInTheDocument();
+    const circuits = within(screen.getByRole('region', { name: /^Artículo 7/ }));
+    expect(await circuits.findByText('Speed Highway')).toBeInTheDocument();
+    expect(circuits.queryByText('Blue Mountain Zone 2')).not.toBeInTheDocument();
   });
 
   it('ofrece retorno al inicio desde una ruta desconocida', () => {

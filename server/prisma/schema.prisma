@@ -32,6 +32,8 @@ model Driver {
   notes            String?
   entries          CupEntry[]
   historicalAwards HistoricalAward[]
+  circuitVictories CircuitVictory[]
+  circuitAwardOverrides CircuitAwardOverride[]
   lineup           TeamLineup?
 }
 
@@ -45,6 +47,8 @@ model Team {
   active           Boolean           @default(true)
   entries          CupTeam[]
   historicalAwards HistoricalAward[]
+  circuitVictories CircuitVictory[]
+  circuitAwardOverrides CircuitAwardOverride[]
   lineup           TeamLineup[]
 }
 
@@ -111,6 +115,7 @@ model Cup {
   teams            CupTeam[]
   rounds           Round[]
   historicalAwards HistoricalAward[]
+  circuitAwardOverrides CircuitAwardOverride[]
 
   @@index([status, number])
 }
@@ -173,6 +178,7 @@ model Track {
   races        Race[]
   gameCups     GameCupTrack[]
   historicalWinners HistoricalRaceWinner[]
+  emblematic EmblematicTrack?
 }
 
 model Race {
@@ -186,6 +192,8 @@ model Race {
   round        Round     @relation(fields: [cupId, roundNumber], references: [cupId, number], onDelete: Restrict, onUpdate: Restrict)
   track        Track     @relation(fields: [trackId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   results      Result[]
+  circuitVictories CircuitVictory[]
+  circuitAwardOverrides CircuitAwardOverride[]
 
   @@unique([cupId, roundNumber, number])
   @@unique([id, cupId])
@@ -293,4 +301,74 @@ model HistoricalAward {
   @@index([driverId])
   @@index([teamId])
   @@index([cupId])
+}
+
+model EmblematicTrack {
+  trackId     String   @id
+  displayName String
+  assetPath   String?
+  imageId     String?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  addedAt     DateTime @default(now())
+  track       Track    @relation(fields: [trackId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  image       TrackImage? @relation(fields: [imageId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  overrides   CircuitAwardOverride[]
+  audit       CircuitAwardEvent[]
+
+  @@index([active, sortOrder])
+}
+
+model TrackImage {
+  id       String @id
+  mimeType String
+  contents Bytes
+  tracks   EmblematicTrack[]
+}
+
+model CircuitVictory {
+  raceId   String
+  driverId String
+  teamId   String
+  race     Race   @relation(fields: [raceId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  driver   Driver @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  team     Team   @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([raceId, driverId])
+}
+
+model CircuitAwardOverride {
+  id        String @id
+  trackId   String
+  driverId  String
+  teamId    String?
+  cupId     String?
+  raceId    String?
+  origin    String
+  voided    Boolean @default(false)
+  note      String
+  original  Json?
+  track     EmblematicTrack @relation(fields: [trackId], references: [trackId], onDelete: Restrict, onUpdate: Restrict)
+  driver    Driver @relation(fields: [driverId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  team      Team? @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  cup       Cup? @relation(fields: [cupId], references: [id], onDelete: SetNull, onUpdate: Restrict)
+  race      Race? @relation(fields: [raceId], references: [id], onDelete: SetNull, onUpdate: Restrict)
+
+  @@index([trackId])
+  @@index([cupId])
+  @@index([raceId])
+}
+
+model CircuitAwardEvent {
+  id        String   @id @default(cuid())
+  trackId   String
+  awardId   String
+  action    String
+  note      String
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+  track     EmblematicTrack @relation(fields: [trackId], references: [trackId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([trackId, createdAt])
 }

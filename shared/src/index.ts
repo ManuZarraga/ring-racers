@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export * from './emblematic.js';
 export * from './competition.js';
 export * from './race-scoring.js';
 

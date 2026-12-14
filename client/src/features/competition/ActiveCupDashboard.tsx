@@ -23,6 +23,9 @@ function RaceHighlights({ cup, view }: DashboardProps) {
   const next = races.find((race) => !race.results.length);
   const winners = last?.results.filter(({ position }) => position === 1) ?? [];
   const nextTrack = next && track(view, next.trackId);
+  const nextImage =
+    view.emblematicTracks?.find(({ id }) => id === nextTrack?.id)?.imagePath ??
+    nextTrack?.imagePath;
   const raceLabel = ({ number, round }: (typeof races)[number]) =>
     `Ronda ${round} · ${cup.rounds.find((item) => item.number === round)?.name ?? ''} · Carrera ${number}`;
 
@@ -61,7 +64,7 @@ function RaceHighlights({ cup, view }: DashboardProps) {
         </h3>
         {next ? (
           <div className={styles.next}>
-            {nextTrack?.imagePath && <img src={nextTrack.imagePath} alt="" />}
+            {nextImage && <img src={nextImage} alt="" />}
             <div>
               <strong>{nextTrack?.name ?? 'Circuito pendiente'}</strong>
               <small>{raceLabel(next)}</small>

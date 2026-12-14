@@ -6,7 +6,7 @@ import { AssetMark } from '../../components/AssetMark';
 import { DriverImage } from '../../components/DriverImage';
 import { Section } from '../../components/Section';
 import { SectionPage } from '../../pages/SectionPage';
-import { CircuitAwards } from './ArchivePages';
+import { CircuitAwards } from '../tracks/CircuitCards';
 import { CompetitionData } from './CompetitionData';
 import { competingCups, medalCount, person, team, track } from './labels';
 import styles from './Competition.module.scss';
@@ -53,6 +53,9 @@ export function TeamsPage() {
                     </div>
                   </Section>
                   <ParticipantHistory view={view} id={teamId} category="teams" />
+                  <Section title="Galardones emblemáticos de sus pilotos">
+                    <CircuitAwards view={view} teamId={teamId} />
+                  </Section>
                 </div>
               ) : (
                 <p>Escudería inexistente.</p>

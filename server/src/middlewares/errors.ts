@@ -16,6 +16,12 @@ export const handleError: ErrorRequestHandler = (error: unknown, _request, respo
     response.status(error.status).json({ error: { code: error.code, message: error.message } });
     return;
   }
+  if (error instanceof Error && 'status' in error && error.status === 413) {
+    response.status(413).json({
+      error: { code: 'PAYLOAD_TOO_LARGE', message: 'El archivo supera el tamaño permitido.' },
+    });
+    return;
+  }
   if (
     error instanceof ZodError ||
     (error instanceof SyntaxError && 'status' in error && error.status === 400)

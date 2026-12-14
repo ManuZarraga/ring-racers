@@ -30,3 +30,10 @@ En este entorno Windows, Prisma 7.10.1 pudo aplicar la migración cuando el arch
 - La migración de posiciones compartidas se verificó en SQLite temporal y luego se aplicó a la base oficial con autorización y respaldo verificado. La aplicación admite consultas y cargas de posiciones únicas en copias que todavía usan el esquema anterior. [Reconciliación](validation/race-ties.md).
 
 La auditoría contiene anclas y controles por copa. [Análisis del Excel](excel-analysis.md).
+
+## Administración emblemática
+
+- La configuración se vincula por ID de pista. Los nombres de presentación y las imágenes de la galería se editan fuera del calendario. La activación inicial reconoce los seis `mapId` existentes.
+- Las llegadas completas generan un galardón por P1, incluidas las victorias compartidas. La recuperación requiere la relación verificable entre carrera, circuito y piloto. Los ganadores de archivo sin circuito o sin edición mantienen su alcance original.
+- Las correcciones y anulaciones guardan una referencia estable y un registro de cambios. Una anulación automática permanece al volver a guardar su llegada. Una corrección permanece aunque cambie el resultado que la originó. Sólo se restaura un galardón automático si su P1 original sigue reconocido.
+- Las imágenes administrativas viven en SQLite por huella. El mismo respaldo incluye datos e imágenes. Las referencias viejas se pueden conservar para restauración sin afectar a otra pista que comparta el recurso. Los assets originales quedan en el repositorio.

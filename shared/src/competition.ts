@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Driver } from './index.js';
+import type { AwardOrigin, CircuitSetting } from './emblematic.js';
 
 export const cupStatus = z.enum(['PENDING', 'IN_PROGRESS', 'FINISHED']);
 export const roundsPerCup = 5;
@@ -22,7 +23,6 @@ export const catalogInput = z.object({
   rankingIconPath: imagePath.optional(),
   minimapIconPath: imagePath.optional(),
   active: z.boolean().optional(),
-  isEmblematic: z.boolean().optional(),
 });
 export const calendarInput = z.object({
   rounds: z.array(z.strictObject({ gameCupId: id })).length(roundsPerCup),
@@ -109,6 +109,9 @@ export type CompetitionAward = {
   driverId: string;
   trackId: string;
   cupId: string | null;
+  raceId?: string | null;
+  teamId?: string | null;
+  origin?: AwardOrigin;
 };
 
 export type CupView = {
@@ -135,6 +138,8 @@ export type CupView = {
 
 export type CompetitionView = {
   raceTiesEnabled?: boolean;
+  emblematicAdminEnabled?: boolean;
+  emblematicTracks?: CircuitSetting[];
   drivers: CatalogDriver[];
   teams: CatalogTeam[];
   tracks: CatalogTrack[];

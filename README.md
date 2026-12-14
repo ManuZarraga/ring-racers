@@ -58,6 +58,14 @@ Para abrir un respaldo, detené los procesos, copiá el archivo a un nombre de t
 
 La migración `20261210030000_shared_race_positions` habilita el guardado de empates. Ya se aplicó a la base oficial mediante `prisma migrate deploy` con autorización y respaldo verificado. El arranque raíz `npm run dev` aplica migraciones pendientes y ejecuta el seed. [Respaldo, reconciliación y verificación](docs/validation/race-ties.md).
 
+## Circuitos emblemáticos
+
+En **Administración → Circuitos emblemáticos**, elegí una pista existente del catálogo general, ajustá su nombre de presentación y cargá una imagen PNG, JPEG o WebP de hasta 10 MB. La vista previa de recuperación lista las llegadas completas y los galardones que se incorporarán. Editar, retirar y reactivar conservan la identidad en el calendario. **Gestionar ganadores** permite añadir registros con evidencia, corregirlos, anularlos y restaurarlos con un motivo auditado.
+
+Las imágenes cargadas se guardan dentro de SQLite. Usá un respaldo consistente de la base para recuperar esas imágenes junto con la configuración y sus galardones. Conservá además el directorio del proyecto `assets/tracks/`, que contiene los PNG originales referenciados por ruta. Para restaurar, abrí una copia nueva del respaldo con `DATABASE_URL` y conservá esos recursos en el proyecto.
+
+La base oficial ya tiene los diez circuitos activos. La ampliación se aplicó por separado mediante `prisma migrate deploy` y el activador de circuitos. Conservá las pruebas de edición y carga en copias temporales de SQLite. [Activación y comprobaciones](docs/validation/emblematic-tracks.md).
+
 - [Descripción del proyecto](docs/project-overview.md)
 - [Arquitectura y modelo](docs/architecture.md)
 - [Auditoría del Excel](docs/excel-analysis.md)

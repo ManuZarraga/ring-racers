@@ -1,11 +1,33 @@
 import rules from '../../../docs/reglamento.md?raw';
+import { useQuery } from '@tanstack/react-query';
+import { emblematicTracksQuery } from '../services/championship';
 import { Section } from '../components/Section';
 import { SectionPage } from './SectionPage';
 import styles from './RulesPage.module.scss';
 
-const [, ...articles] = rules.replace(/\r\n/g, '\n').trim().split(/^## /m);
+const catalogMarker = '<!-- emblematic-catalog -->';
+const [, ...articles] = rules
+  .replace(/\r\n/g, '\n')
+  .replace(/<!-- emblematic-catalog -->[\s\S]*?<!-- end-emblematic-catalog -->/, catalogMarker)
+  .trim()
+  .split(/^## /m);
+
+function CurrentCircuits() {
+  const tracks = useQuery(emblematicTracksQuery);
+  if (tracks.isPending) return <p>Cargando circuitos…</p>;
+  if (tracks.isError) return <p>No se pudo consultar el catálogo de circuitos.</p>;
+  if (!tracks.data.length) return <p>Sin circuitos emblemáticos activos.</p>;
+  return (
+    <ul>
+      {tracks.data.map(({ id, name }) => (
+        <li key={id}>{name}</li>
+      ))}
+    </ul>
+  );
+}
 
 function RuleBlock({ block }: { block: string }) {
+  if (block === catalogMarker) return <CurrentCircuits />;
   if (block.startsWith('### ')) return <h3>{block.slice(4)}</h3>;
   if (block.startsWith('|')) {
     const [header = [], , ...rows] = block.split('\n').map((line) =>

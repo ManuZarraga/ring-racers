@@ -58,12 +58,28 @@ La rotación completa de Cups y pistas sigue un ciclo de seis Copas del campeona
 
 ## Artículo 7 — Circuitos emblemáticos
 
-- City Scape.
-- Las Vegas.
-- Death Egg.
-- Speed Highway.
+<!-- emblematic-catalog -->
 
-Una victoria en cualquiera de estos circuitos concede al piloto el galardón histórico correspondiente. Los galardones no suman puntos.
+- City Scape.
+- Death Egg.
+- Las Vegas.
+- Speed Highway.
+- Blue Mountain Zone 2.
+- Azure Axiom.
+- Abyss Garden Zone.
+- Crimson Core Zone.
+- Operator's Overspace.
+- Thunder Piston Zone.
+
+<!-- end-emblematic-catalog -->
+
+El campeonato distingue estos circuitos por su prestigio, extensión, exigencia técnica, imprevisibilidad, calidad o identidad en el videojuego. El catálogo admite circuitos de una o varias vueltas.
+
+Cada victoria concede un galardón al piloto ganador. Si hay un empate oficial en P1, todos los ganadores lo reciben. Los galardones no suman puntos a los campeonatos de pilotos ni de constructores.
+
+Administración permite incorporar, editar, retirar y reactivar circuitos, preservando los galardones históricos. Un circuito retirado deja de conceder galardones automáticos. Se pueden recuperar victorias anteriores cuando la relación entre pista, carrera y piloto está verificada.
+
+Las correcciones y anulaciones administrativas conservan un motivo y un historial de cambios. Los resultados deportivos se gestionan por separado.
 
 ## Artículo 8 — Estadísticas deportivas
 

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { CompetitionView, CupView } from '@ring-racers/shared';
 import { ActionLink } from '../../components/ActionLink';
 import { EmptyState } from '../../components/EmptyState';
 import { Section } from '../../components/Section';
 import { SectionPage } from '../../pages/SectionPage';
+import { EmblematicAdmin } from '../tracks/EmblematicAdmin';
 import { useCompetitionCommand } from './api';
 import { CatalogEditor } from './CatalogEditor';
 import { CompetitionData } from './CompetitionData';
@@ -17,16 +18,31 @@ import { StandingsTables } from './StandingsTables';
 import styles from './Competition.module.scss';
 
 function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) {
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('race');
   const [selectedRound, setSelectedRound] = useState<number>();
   const [selectedRace, setSelectedRace] = useState<string>();
   const round =
+    cup.rounds.find((round) => round.races.some(({ id }) => id === requested)) ??
     cup.rounds.find((round) => round.number === selectedRound) ??
     cup.rounds.find((round) => !round.completed) ??
     cup.rounds.at(-1);
   const race =
+    round?.races.find((race) => race.id === requested) ??
     round?.races.find((race) => race.id === selectedRace) ??
     round?.races.find((race) => !race.results.length) ??
     round?.races.at(-1);
+
+  function clearRequestedRace() {
+    if (!requested) return;
+    setParams(
+      (current) => {
+        current.delete('race');
+        return current;
+      },
+      { replace: true },
+    );
+  }
 
   return (
     <Section title="Resultados">
@@ -37,6 +53,7 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
             <select
               value={round?.number ?? ''}
               onChange={(event) => {
+                clearRequestedRace();
                 setSelectedRound(Number(event.target.value));
                 setSelectedRace(undefined);
               }}
@@ -53,6 +70,7 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
             <select
               value={race?.id ?? ''}
               onChange={(event) => {
+                clearRequestedRace();
                 setSelectedRound(round?.number);
                 setSelectedRace(event.target.value);
               }}
@@ -77,6 +95,7 @@ function RaceManagement({ view, cup }: { view: CompetitionView; cup: CupView }) 
             cup={cup}
             view={view}
             onFirstSave={() => {
+              clearRequestedRace();
               setSelectedRound(undefined);
               setSelectedRace(undefined);
             }}
@@ -286,6 +305,7 @@ export default function AdminPage() {
                   </div>
                 ))}
               <CatalogEditor view={view} />
+              <EmblematicAdmin view={view} />
             </div>
           </SectionPage>
         );
